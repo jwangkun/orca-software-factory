@@ -2,11 +2,11 @@
 
 一套直接跑在现有 Orca 多 Bot 体系上的软件交付协议：把一项跨角色、跨仓库的工作，按 **Step 0 建队 → Frame → Fan out → Verify → Merge → Writeback → Correct** 走完，每一步都有明确出口条件与可复跑证据。
 
-不新增调度层、不擅自新建 Bot、不改现有 Bot 的 SOUL 与自动化 prompt；若目标环境缺少所需角色，先按 Step 0 提议补建或起一次性 worker，再执行六步。
+不新增调度层、不擅自新建 Bot、不改现有 Bot 的既有 SOUL 与自动化 prompt；Prompt 以独立分配包安装到各 Bot 的 `prompts/` 目录（见 §10）。若目标环境缺少所需角色，先按 Step 0 提议补建或起一次性 worker，再执行六步。
 
-- 状态：已在真实任务中完整跑通一轮六步，附机器闸门输出与踩坑记录。
-- 许可：MIT。
-- 适用范围：代码仓开发、自动化流程改造、知识库批量整理、需跨 2 个以上角色协作的交付。
+- 状态：已在真实任务中完整跑通一轮六步，附机器闸门输出与踩坑记录；**v1.1 起作为 Prompt 基础设施仓库**，收录 60 个 pstack Skill、poteto 全套上游提示词、Obsidian 软件工厂三篇笔记与 11 个 Bot 的分配清单。
+- 许可：MIT（第三方 vendored 内容按各自原许可，见 [`prompts/INDEX.md`](prompts/INDEX.md)）。
+- 适用范围：代码仓开发、自动化流程改造、知识库批量整理、需跨 2 个以上角色协作的交付；以及**创建 / 改造 Bot 时的提示词装配**。
 
 ---
 
@@ -21,6 +21,7 @@
 - [7. 权限表与质量闸门](#7-权限表与质量闸门)
 - [8. 模板、示例与实跑证据](#8-模板示例与实跑证据)
 - [9. 边界与常见问题](#9-边界与常见问题)
+- [10. Prompt 与 Bot 分配基础设施](#10-prompt-与-bot-分配基础设施)
 
 ---
 
@@ -397,3 +398,43 @@ build_bootstrap.py --all   → 四角色全部在 token 预算内
 - **为什么不把外部范例的战绩数字写进来？** 未在本机复核的数字不构成承诺；本包只写可复跑的机制和真实执行证据。
 
 许可见 [`LICENSE`](LICENSE)。复用时请保留来源说明；不要把任何密钥、令牌、口令或内网 IP 写入产物。
+
+---
+
+## 10. Prompt 与 Bot 分配基础设施
+
+这个仓库是**以后搭建所有基础设施的底座**：协议、Prompt、Bot 分配、验证规则、记忆结构都放在同一处，不从聊天记录里找。
+
+### 10.1 资产总览
+
+| 目录 | 内容 | 数量 |
+| --- | --- | --- |
+| `prompts/core/` | Orca 原生：主协议、分派卡、验证铁律、Correct 阶梯、记忆回流、夜班契约 | 6 组 |
+| `prompts/pstack/` | `cursor/plugins/pstack` v0.15.51 全量：60 Skill（24 原则 + 36 技能）、2 subagent、10 篇官方 Guide | 626 文件 |
+| `prompts/upstream/` | `poteto/noodle`、`poteto/brainmaxxing`、`poteto/how`、`verification-skill-example`、Playwright/Bombadil 用法卡 | 83 文件 |
+| `prompts/vault/` | Obsidian 知识库 6 个 Skill（含本协议的 vault 版） | 6 组 |
+| `references/obsidian/` | 软件工厂三篇笔记、库规则、记忆工厂 SOP、模板、14 个校验/分发脚本 | 50 文件 |
+| `bots/` | 11 个真实 Orca Bot 的分配卡 + `manifest.json` | 12 文件 |
+| `templates/` | 分派卡、验证骨架、**Bot 创建装配模板**、**Bot 分配卡模板** | 9 文件 |
+| `scripts/` | `install-prompts.sh`、`verify-repo.sh`、`sync-upstream.sh` | 3 脚本 |
+
+完整逐项目录见 [`prompts/INDEX.md`](prompts/INDEX.md)。
+
+### 10.2 建 Bot 时怎么分配提示词
+
+1. 查 [`docs/BOT-ALLOCATION.md`](docs/BOT-ALLOCATION.md) 角色 × Prompt 矩阵，抄对应 `prompt_ids`。
+2. 用 [`templates/bot-creation-prompt.md`](templates/bot-creation-prompt.md) 生成 `orca bot create --offer` 命令（`--purpose` 附 `prompt-pack: <bot-id>`），由库主点「Create bot」生效。
+3. 安装到 Bot 目录与 Claude Code skills：
+
+```bash
+./scripts/install-prompts.sh --check          # 先看将写入什么
+./scripts/install-prompts.sh                  # 全量安装
+./scripts/install-prompts.sh --bot chief      # 只装一个角色
+./scripts/verify-repo.sh                      # 完整性 + 权限规则 + 密钥扫描
+```
+
+4. 机器可读分配清单在 [`bots/manifest.json`](bots/manifest.json)；最小可运行集为 `chief` + `fullstack-engineer` + `test-verifier`（独立验证者无降级）。
+
+### 10.3 上游重构说明
+
+网传的 poteto 七步实际由四个独立仓库串成，本仓库按 Orca 现有体系重新编排，不新增 noodle 调度层也不新建 Matcha 主管：Chief 是调度者，Test&Verifier 持有独立验证，Obsidian 记忆工厂取代 brainmaxxing 成为长期记忆，`tender-master` / `tapd-autodev` 是真实夜班。逐条核查与仓库对应见 [`docs/UPSTREAM-REPOS.md`](docs/UPSTREAM-REPOS.md)、[`docs/INTEGRATION-PLAN.md`](docs/INTEGRATION-PLAN.md) 与 [`references/obsidian/notes/`](references/obsidian/notes/)。

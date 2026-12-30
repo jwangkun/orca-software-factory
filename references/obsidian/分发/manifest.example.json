@@ -1,0 +1,868 @@
+{
+  "generated_at": "2026-12-30T12:52:24",
+  "roles": {
+    "curator": {
+      "role": "curator",
+      "chars": 13200,
+      "est_tokens": 5999,
+      "budget_tokens": 6000,
+      "over_budget": false,
+      "trimmed": [
+        "guidance-normal:- [GUID-链接用短名-零死链] 库内链接一律 [[短名]]；禁止指向不存在文件的 [[链接]]；未建的写纯文本并标",
+        "guidance-normal:- [GUID-拿不准留待分类] 拿不准就留 01_输入/收件箱/待分类/；禁止按文件名硬判、按旧目录惯性放、新建第 1",
+        "guidance-normal:- [GUID-内容主线待确认-不替库主定位] 禁止把候选定位 A/B/C 当成既定主线写稿或写对外简介；定位与账号数据",
+        "decision-nonpinned:- [DEC-2026-12-25-06-v2迁移不动obsidian配置] v2.0 迁移不改 .obsidian：模",
+        "decision-nonpinned:- [DEC-2026-12-25-05-死链修复-去括号留文字] 死链修复：95 条不可解析 wikilink 去括号"
+      ],
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "sha256_12": "0b5c4112ee02"
+        },
+        {
+          "path": "00_底座/上下文/我是谁.md",
+          "sha256_12": "88fdbab4b3fd"
+        },
+        {
+          "path": "00_底座/上下文/当前重点.md",
+          "sha256_12": "7d47929c03de"
+        },
+        {
+          "path": "00_底座/记忆工厂/_索引.md",
+          "sha256_12": "104aa9176a62"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-不编造-数字须有证据.md",
+          "sha256_12": "0aa2eb1193ff"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-内容主线待确认-不替库主定位.md",
+          "sha256_12": "f543cc2fabe0"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-合规脱敏红线.md",
+          "sha256_12": "80ce14c524a9"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-对外发布先库主确认.md",
+          "sha256_12": "ddbef4f9f851"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-拿不准留待分类.md",
+          "sha256_12": "6f5a615bfada"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-结论先行-清单化.md",
+          "sha256_12": "e06403b36021"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-能逆不删-先证据.md",
+          "sha256_12": "44d4c68ba52e"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-规则画像改动需库主确认.md",
+          "sha256_12": "03e1958e5f07"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-记忆写入走提议.md",
+          "sha256_12": "46cf3f03e41a"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-链接用短名-零死链.md",
+          "sha256_12": "96300fb3a31f"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-automation-status-20261230.md",
+          "sha256_12": "b7571dc4a198"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-automation-status.md",
+          "sha256_12": "2bde6fb6c32c"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-positioning-20261230.md",
+          "sha256_12": "3004664a8fd8"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-positioning-candidates.md",
+          "sha256_12": "0bce10121d21"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-status-20261230.md",
+          "sha256_12": "0e2e4cf21800"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-status.md",
+          "sha256_12": "398095df087c"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-ai-focus.md",
+          "sha256_12": "c9c371c47315"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-career.md",
+          "sha256_12": "7c41db7aea25"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-identity.md",
+          "sha256_12": "24b5b9b0e134"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-tech-stack.md",
+          "sha256_12": "52221c6fa973"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-work-rhythm.md",
+          "sha256_12": "681518eff6f9"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-toolchain-20261230.md",
+          "sha256_12": "4e52b5d74784"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-toolchain.md",
+          "sha256_12": "4be608dd19ad"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-topic-method-3related-3legs.md",
+          "sha256_12": "fe3ae9739953"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-vault-structure.md",
+          "sha256_12": "0f6bc4160585"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-01-六层八目录结构.md",
+          "sha256_12": "e25ad05c0e28"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-02-去重只归档不删除.md",
+          "sha256_12": "eb2aae26b4d2"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-03-收件箱低置信度不硬分类.md",
+          "sha256_12": "5e6ae20a5a67"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-04-知识笔记七字段frontmatter.md",
+          "sha256_12": "eb6b54f7ea34"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-05-Agent不git提交-规则画像需人确认.md",
+          "sha256_12": "9ae960d40897"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-06-k8s归属项目上下文优先.md",
+          "sha256_12": "c861a298950f"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-07-画像只采信可验证证据.md",
+          "sha256_12": "877de12b235e"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-08-历史明文口令不批量清洗.md",
+          "sha256_12": "ce608fffd89f"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-09-13域不精简-预留域保持空.md",
+          "sha256_12": "67ba04e0fda9"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-10-补frontmatter只干跑.md",
+          "sha256_12": "43965962fe0e"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-01-v2.0四平面映射六层基因不变.md",
+          "sha256_12": "4f0f7d684079"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-02-记忆工厂落位00_底座-与旧三件并存.md",
+          "sha256_12": "1079277ea232"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-03-行动账本落位05_运转.md",
+          "sha256_12": "3430e38c363d"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-04-真库v2迁移-备份先行-垃圾清理3项.md",
+          "sha256_12": "bdc279ba89ec"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-05-死链修复-去括号留文字.md",
+          "sha256_12": "72427be1ffa5"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-06-v2迁移不动obsidian配置.md",
+          "sha256_12": "25bb5cae48e1"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-30-01-账号数据证据与双库分工.md",
+          "sha256_12": "f5c46eabbc82"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        }
+      ],
+      "guidance": 7,
+      "facts": 5,
+      "decisions": 15
+    },
+    "content": {
+      "role": "content",
+      "chars": 13123,
+      "est_tokens": 5964,
+      "budget_tokens": 6000,
+      "over_budget": false,
+      "trimmed": [
+        "guidance-normal:- [GUID-链接用短名-零死链] 库内链接一律 [[短名]]；禁止指向不存在文件的 [[链接]]；未建的写纯文本并标",
+        "guidance-normal:- [GUID-拿不准留待分类] 拿不准就留 01_输入/收件箱/待分类/；禁止按文件名硬判、按旧目录惯性放、新建第 1",
+        "guidance-normal:- [GUID-内容主线待确认-不替库主定位] 禁止把候选定位 A/B/C 当成既定主线写稿或写对外简介；定位与账号数据",
+        "decision-nonpinned:- [DEC-2026-12-25-06-v2迁移不动obsidian配置] v2.0 迁移不改 .obsidian：模",
+        "decision-nonpinned:- [DEC-2026-12-25-05-死链修复-去括号留文字] 死链修复：95 条不可解析 wikilink 去括号",
+        "decision-nonpinned:- [DEC-2026-12-25-04-真库v2迁移-备份先行-垃圾清理3项] 真库 v2.0 迁移：外部备份 + g",
+        "decision-nonpinned:- [DEC-2026-10-21-10-补frontmatter只干跑] 对全库批量补 frontmatter 只做干",
+        "decision-nonpinned:- [DEC-2026-10-21-09-13域不精简-预留域保持空] 13 个在用域暂不精简；个人、行业研究两个预留域"
+      ],
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "sha256_12": "0b5c4112ee02"
+        },
+        {
+          "path": "00_底座/上下文/我是谁.md",
+          "sha256_12": "88fdbab4b3fd"
+        },
+        {
+          "path": "00_底座/上下文/当前重点.md",
+          "sha256_12": "7d47929c03de"
+        },
+        {
+          "path": "00_底座/记忆工厂/_索引.md",
+          "sha256_12": "104aa9176a62"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-不编造-数字须有证据.md",
+          "sha256_12": "0aa2eb1193ff"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-内容主线待确认-不替库主定位.md",
+          "sha256_12": "f543cc2fabe0"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-合规脱敏红线.md",
+          "sha256_12": "80ce14c524a9"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-对外发布先库主确认.md",
+          "sha256_12": "ddbef4f9f851"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-拿不准留待分类.md",
+          "sha256_12": "6f5a615bfada"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-结论先行-清单化.md",
+          "sha256_12": "e06403b36021"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-能逆不删-先证据.md",
+          "sha256_12": "44d4c68ba52e"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-规则画像改动需库主确认.md",
+          "sha256_12": "03e1958e5f07"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-记忆写入走提议.md",
+          "sha256_12": "46cf3f03e41a"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-链接用短名-零死链.md",
+          "sha256_12": "96300fb3a31f"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-automation-status-20261230.md",
+          "sha256_12": "b7571dc4a198"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-automation-status.md",
+          "sha256_12": "2bde6fb6c32c"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-positioning-20261230.md",
+          "sha256_12": "3004664a8fd8"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-positioning-candidates.md",
+          "sha256_12": "0bce10121d21"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-status-20261230.md",
+          "sha256_12": "0e2e4cf21800"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-status.md",
+          "sha256_12": "398095df087c"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-ai-focus.md",
+          "sha256_12": "c9c371c47315"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-career.md",
+          "sha256_12": "7c41db7aea25"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-identity.md",
+          "sha256_12": "24b5b9b0e134"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-tech-stack.md",
+          "sha256_12": "52221c6fa973"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-work-rhythm.md",
+          "sha256_12": "681518eff6f9"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-toolchain-20261230.md",
+          "sha256_12": "4e52b5d74784"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-toolchain.md",
+          "sha256_12": "4be608dd19ad"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-topic-method-3related-3legs.md",
+          "sha256_12": "fe3ae9739953"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-vault-structure.md",
+          "sha256_12": "0f6bc4160585"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-01-六层八目录结构.md",
+          "sha256_12": "e25ad05c0e28"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-02-去重只归档不删除.md",
+          "sha256_12": "eb2aae26b4d2"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-03-收件箱低置信度不硬分类.md",
+          "sha256_12": "5e6ae20a5a67"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-04-知识笔记七字段frontmatter.md",
+          "sha256_12": "eb6b54f7ea34"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-05-Agent不git提交-规则画像需人确认.md",
+          "sha256_12": "9ae960d40897"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-06-k8s归属项目上下文优先.md",
+          "sha256_12": "c861a298950f"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-07-画像只采信可验证证据.md",
+          "sha256_12": "877de12b235e"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-08-历史明文口令不批量清洗.md",
+          "sha256_12": "ce608fffd89f"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-09-13域不精简-预留域保持空.md",
+          "sha256_12": "67ba04e0fda9"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-10-补frontmatter只干跑.md",
+          "sha256_12": "43965962fe0e"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-01-v2.0四平面映射六层基因不变.md",
+          "sha256_12": "4f0f7d684079"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-02-记忆工厂落位00_底座-与旧三件并存.md",
+          "sha256_12": "1079277ea232"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-03-行动账本落位05_运转.md",
+          "sha256_12": "3430e38c363d"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-04-真库v2迁移-备份先行-垃圾清理3项.md",
+          "sha256_12": "bdc279ba89ec"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-05-死链修复-去括号留文字.md",
+          "sha256_12": "72427be1ffa5"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-06-v2迁移不动obsidian配置.md",
+          "sha256_12": "25bb5cae48e1"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-30-01-账号数据证据与双库分工.md",
+          "sha256_12": "f5c46eabbc82"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        },
+        {
+          "path": "00_底座/记忆工厂/queue/graduation-queue.md",
+          "sha256_12": "46b156919a93"
+        }
+      ],
+      "guidance": 7,
+      "facts": 5,
+      "decisions": 12
+    },
+    "executor": {
+      "role": "executor",
+      "chars": 12949,
+      "est_tokens": 5885,
+      "budget_tokens": 6000,
+      "over_budget": false,
+      "trimmed": [],
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "sha256_12": "0b5c4112ee02"
+        },
+        {
+          "path": "00_底座/上下文/我是谁.md",
+          "sha256_12": "88fdbab4b3fd"
+        },
+        {
+          "path": "00_底座/上下文/当前重点.md",
+          "sha256_12": "7d47929c03de"
+        },
+        {
+          "path": "00_底座/记忆工厂/_索引.md",
+          "sha256_12": "104aa9176a62"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-不编造-数字须有证据.md",
+          "sha256_12": "0aa2eb1193ff"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-内容主线待确认-不替库主定位.md",
+          "sha256_12": "f543cc2fabe0"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-合规脱敏红线.md",
+          "sha256_12": "80ce14c524a9"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-对外发布先库主确认.md",
+          "sha256_12": "ddbef4f9f851"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-拿不准留待分类.md",
+          "sha256_12": "6f5a615bfada"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-结论先行-清单化.md",
+          "sha256_12": "e06403b36021"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-能逆不删-先证据.md",
+          "sha256_12": "44d4c68ba52e"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-规则画像改动需库主确认.md",
+          "sha256_12": "03e1958e5f07"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-记忆写入走提议.md",
+          "sha256_12": "46cf3f03e41a"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-链接用短名-零死链.md",
+          "sha256_12": "96300fb3a31f"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-automation-status-20261230.md",
+          "sha256_12": "b7571dc4a198"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-automation-status.md",
+          "sha256_12": "2bde6fb6c32c"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-positioning-20261230.md",
+          "sha256_12": "3004664a8fd8"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-positioning-candidates.md",
+          "sha256_12": "0bce10121d21"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-status-20261230.md",
+          "sha256_12": "0e2e4cf21800"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-status.md",
+          "sha256_12": "398095df087c"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-ai-focus.md",
+          "sha256_12": "c9c371c47315"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-career.md",
+          "sha256_12": "7c41db7aea25"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-identity.md",
+          "sha256_12": "24b5b9b0e134"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-tech-stack.md",
+          "sha256_12": "52221c6fa973"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-work-rhythm.md",
+          "sha256_12": "681518eff6f9"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-toolchain-20261230.md",
+          "sha256_12": "4e52b5d74784"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-toolchain.md",
+          "sha256_12": "4be608dd19ad"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-topic-method-3related-3legs.md",
+          "sha256_12": "fe3ae9739953"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-vault-structure.md",
+          "sha256_12": "0f6bc4160585"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-01-六层八目录结构.md",
+          "sha256_12": "e25ad05c0e28"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-02-去重只归档不删除.md",
+          "sha256_12": "eb2aae26b4d2"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-03-收件箱低置信度不硬分类.md",
+          "sha256_12": "5e6ae20a5a67"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-04-知识笔记七字段frontmatter.md",
+          "sha256_12": "eb6b54f7ea34"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-05-Agent不git提交-规则画像需人确认.md",
+          "sha256_12": "9ae960d40897"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-06-k8s归属项目上下文优先.md",
+          "sha256_12": "c861a298950f"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-07-画像只采信可验证证据.md",
+          "sha256_12": "877de12b235e"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-08-历史明文口令不批量清洗.md",
+          "sha256_12": "ce608fffd89f"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-09-13域不精简-预留域保持空.md",
+          "sha256_12": "67ba04e0fda9"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-10-补frontmatter只干跑.md",
+          "sha256_12": "43965962fe0e"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-01-v2.0四平面映射六层基因不变.md",
+          "sha256_12": "4f0f7d684079"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-02-记忆工厂落位00_底座-与旧三件并存.md",
+          "sha256_12": "1079277ea232"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-03-行动账本落位05_运转.md",
+          "sha256_12": "3430e38c363d"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-04-真库v2迁移-备份先行-垃圾清理3项.md",
+          "sha256_12": "bdc279ba89ec"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-05-死链修复-去括号留文字.md",
+          "sha256_12": "72427be1ffa5"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-06-v2迁移不动obsidian配置.md",
+          "sha256_12": "25bb5cae48e1"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-30-01-账号数据证据与双库分工.md",
+          "sha256_12": "f5c46eabbc82"
+        }
+      ],
+      "guidance": 9,
+      "facts": 5,
+      "decisions": 17
+    },
+    "owner": {
+      "role": "owner",
+      "chars": 5805,
+      "est_tokens": 2638,
+      "budget_tokens": 4000,
+      "over_budget": false,
+      "trimmed": [],
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "sha256_12": "0b5c4112ee02"
+        },
+        {
+          "path": "00_底座/上下文/我是谁.md",
+          "sha256_12": "88fdbab4b3fd"
+        },
+        {
+          "path": "00_底座/上下文/当前重点.md",
+          "sha256_12": "7d47929c03de"
+        },
+        {
+          "path": "00_底座/记忆工厂/_索引.md",
+          "sha256_12": "104aa9176a62"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-不编造-数字须有证据.md",
+          "sha256_12": "0aa2eb1193ff"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-内容主线待确认-不替库主定位.md",
+          "sha256_12": "f543cc2fabe0"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-合规脱敏红线.md",
+          "sha256_12": "80ce14c524a9"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-对外发布先库主确认.md",
+          "sha256_12": "ddbef4f9f851"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-拿不准留待分类.md",
+          "sha256_12": "6f5a615bfada"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-结论先行-清单化.md",
+          "sha256_12": "e06403b36021"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-能逆不删-先证据.md",
+          "sha256_12": "44d4c68ba52e"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-规则画像改动需库主确认.md",
+          "sha256_12": "03e1958e5f07"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-记忆写入走提议.md",
+          "sha256_12": "46cf3f03e41a"
+        },
+        {
+          "path": "00_底座/记忆工厂/guidance/GUID-链接用短名-零死链.md",
+          "sha256_12": "96300fb3a31f"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-automation-status-20261230.md",
+          "sha256_12": "b7571dc4a198"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-automation-status.md",
+          "sha256_12": "2bde6fb6c32c"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-positioning-20261230.md",
+          "sha256_12": "3004664a8fd8"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-positioning-candidates.md",
+          "sha256_12": "0bce10121d21"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-status-20261230.md",
+          "sha256_12": "0e2e4cf21800"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-content-status.md",
+          "sha256_12": "398095df087c"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-ai-focus.md",
+          "sha256_12": "c9c371c47315"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-career.md",
+          "sha256_12": "7c41db7aea25"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-identity.md",
+          "sha256_12": "24b5b9b0e134"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-tech-stack.md",
+          "sha256_12": "52221c6fa973"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-owner-work-rhythm.md",
+          "sha256_12": "681518eff6f9"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-toolchain-20261230.md",
+          "sha256_12": "4e52b5d74784"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-toolchain.md",
+          "sha256_12": "4be608dd19ad"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-topic-method-3related-3legs.md",
+          "sha256_12": "fe3ae9739953"
+        },
+        {
+          "path": "00_底座/记忆工厂/facts/F-vault-structure.md",
+          "sha256_12": "0f6bc4160585"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-01-六层八目录结构.md",
+          "sha256_12": "e25ad05c0e28"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-02-去重只归档不删除.md",
+          "sha256_12": "eb2aae26b4d2"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-03-收件箱低置信度不硬分类.md",
+          "sha256_12": "5e6ae20a5a67"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-04-知识笔记七字段frontmatter.md",
+          "sha256_12": "eb6b54f7ea34"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-05-Agent不git提交-规则画像需人确认.md",
+          "sha256_12": "9ae960d40897"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-06-k8s归属项目上下文优先.md",
+          "sha256_12": "c861a298950f"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-07-画像只采信可验证证据.md",
+          "sha256_12": "877de12b235e"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-08-历史明文口令不批量清洗.md",
+          "sha256_12": "ce608fffd89f"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-09-13域不精简-预留域保持空.md",
+          "sha256_12": "67ba04e0fda9"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-10-21-10-补frontmatter只干跑.md",
+          "sha256_12": "43965962fe0e"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-01-v2.0四平面映射六层基因不变.md",
+          "sha256_12": "4f0f7d684079"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-02-记忆工厂落位00_底座-与旧三件并存.md",
+          "sha256_12": "1079277ea232"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-03-行动账本落位05_运转.md",
+          "sha256_12": "3430e38c363d"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-04-真库v2迁移-备份先行-垃圾清理3项.md",
+          "sha256_12": "bdc279ba89ec"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-05-死链修复-去括号留文字.md",
+          "sha256_12": "72427be1ffa5"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-25-06-v2迁移不动obsidian配置.md",
+          "sha256_12": "25bb5cae48e1"
+        },
+        {
+          "path": "00_底座/记忆工厂/decisions/DEC-2026-12-30-01-账号数据证据与双库分工.md",
+          "sha256_12": "f5c46eabbc82"
+        }
+      ],
+      "guidance": 0,
+      "facts": 5,
+      "decisions": 17
+    }
+  }
+}

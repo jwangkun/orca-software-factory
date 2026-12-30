@@ -14,6 +14,15 @@
 | `examples/首轮实跑-2026-12-30.md` | 真实一轮的六步对照 + 机器证据 + 4 个真踩的坑 | 想看「到底怎么用」 |
 | `examples/decisions-首轮实跑.tsv` | 7 行真实决策轨迹样本 | 照格式写自己的轨迹 |
 | `references/SKILL-protocol-v1.md` | 本轮协议原版快照 | 对照迭代、看改了什么 |
+| `templates/bot-creation-prompt.md` | 新建 / 改造 Bot 时的 Prompt 装配模板 | 建 Bot 前 |
+| `templates/bot-prompt-card.md` | 单 Bot 分配卡模板 | 新增角色时 |
+| `docs/PROMPT-ARCHITECTURE.md` | 五层 Prompt 栈、来源与许可、隐私边界 | 想知道提示词怎么组织 |
+| `docs/BOT-ALLOCATION.md` + `bots/manifest.json` | 11 个 Bot × Prompt 分配矩阵与机器清单 | 给 Bot 发提示词 |
+| `docs/INTEGRATION-PLAN.md` | 资产盘点、三个断口与三阶段落地顺序 | 看整合来龙去脉 |
+| `docs/UPSTREAM-REPOS.md` | 网传七步与真实开源仓库逐条核对 | 核查外部说法 |
+| `prompts/INDEX.md` | 全部提示词逐项索引（60 pstack Skill + poteto 全套 + vault 方法） | 找具体提示词 |
+| `references/obsidian/notes/` | Obsidian 软件工厂三篇笔记 | 看原始整理成果 |
+| `scripts/install-prompts.sh` / `verify-repo.sh` / `sync-upstream.sh` | 安装 / 校验 / 刷新上游 Prompt | 落地到本机 |
 
 ## 四步上手
 
@@ -28,7 +37,16 @@
 - 真实闭环：缺口 signal → PROP-2026-12-30-01 → REV-PROP-2026-12-30-01（owner 授权代审）→ 3 条新 fact + 3 条旧卡 superseded + `_索引.md` + `_变更日志.md` + bootstrap 重建。
 - 完整决策轨迹：`examples/decisions-首轮实跑.tsv`（7 行）。
 
+## 安装 Prompt 基础设施
+
+```bash
+./scripts/install-prompts.sh --check    # 预演
+./scripts/install-prompts.sh            # 按 bots/manifest.json 安装到 ~/.orca/bots/<bot>/prompts/
+./scripts/verify-repo.sh                # 路径、独立验证规则、60 Skill 数量、密钥扫描
+```
+
 ## 边界
 
-- 不新增调度层、不新建 Bot、不承诺未验证战绩；合并到主分支、改规则/画像/canonical、对外发布仍需库主确认。
+- 不新增调度层、不擅自新建 Bot、不承诺未验证战绩；合并到主分支、改规则/画像/canonical、对外发布仍需库主确认。
+- vendored 上游 Prompt 按各自原许可（`pstack` MIT、`poteto/*` MIT、`verification-skill-example` 无 license 仅作示例）；obsidian 部分不含个人画像与上下文。
 - 产物报告统一落 `05_运转/自动化/reports/software-factory-YYYY-MM-DD/`；本包只放模板与样本，不堆运行报告。

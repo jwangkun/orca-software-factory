@@ -1,0 +1,237 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-12-30",
+  "source_of_truth": "docs/BOT-ALLOCATION.md",
+  "repo_root": ".",
+  "prompt_roots": {
+    "core": "prompts/core",
+    "pstack": "prompts/pstack/skills",
+    "vault": "prompts/vault",
+    "upstream": "prompts/upstream"
+  },
+  "bots": {
+    "chief": {
+      "orca_name": "Chief",
+      "layer": "coordinator",
+      "cannot_also_be": ["implementer", "independent-verifier"],
+      "core": [
+        "SKILL.md",
+        "prompts/core/orca-factory",
+        "prompts/core/memory-loop",
+        "prompts/core/overnight",
+        "prompts/pstack/skills/poteto-mode",
+        "prompts/pstack/skills/principle-separate-before-serializing-shared-state",
+        "prompts/pstack/skills/principle-never-block-on-the-human",
+        "prompts/pstack/skills/principle-outcome-oriented-execution",
+        "prompts/pstack/skills/show-me-your-work",
+        "prompts/vault/orca-software-factory",
+        "prompts/vault/inbox-triage",
+        "prompts/upstream/brainmaxxing/reflect"
+      ],
+      "on_demand": [
+        "prompts/pstack/skills/swarm",
+        "prompts/pstack/skills/principle-encode-lessons-in-structure",
+        "prompts/upstream/noodle/schedule"
+      ],
+      "auto": ["只读检查", "分派与串行合并", "写 signals"],
+      "confirm": ["合并主分支", "改 rule/画像/canonical", "改自动化 prompt"],
+      "forbidden": ["亲自实现", "判独立验证", "git push", "对外发布"]
+    },
+    "fullstack-engineer": {
+      "orca_name": "FullStack 工程师",
+      "layer": "implementer",
+      "cannot_also_be": ["independent-verifier"],
+      "core": [
+        "SKILL.md",
+        "prompts/core/orca-factory",
+        "prompts/core/correct-loop",
+        "prompts/pstack/skills/principle-prove-it-works",
+        "prompts/pstack/skills/principle-fix-root-causes",
+        "prompts/pstack/skills/principle-type-system-discipline",
+        "prompts/pstack/skills/principle-make-operations-idempotent",
+        "prompts/pstack/skills/principle-subtract-before-you-add",
+        "prompts/pstack/skills/tdd",
+        "prompts/pstack/skills/how",
+        "prompts/pstack/skills/correct",
+        "prompts/pstack/skills/typescript-best-practices",
+        "prompts/pstack/skills/no-comments",
+        "prompts/upstream/noodle/execute",
+        "prompts/upstream/how"
+      ],
+      "on_demand": [
+        "prompts/pstack/skills/statechart",
+        "prompts/pstack/skills/principle-migrate-callers-then-delete-legacy-apis",
+        "prompts/upstream/tools/playwright.md"
+      ],
+      "auto": ["独立 worktree 写入", "跑测试与本地验证脚本"],
+      "confirm": ["合并主分支", "改规则/CI 闸门", "动生产配置"],
+      "forbidden": ["判自己写的代码通过", "git push", "对外发布"]
+    },
+    "test-verifier": {
+      "orca_name": "Test&Verifier",
+      "layer": "independent-verifier",
+      "cannot_also_be": ["implementer"],
+      "core": [
+        "SKILL.md",
+        "prompts/core/verify-gate",
+        "prompts/pstack/skills/create-verification-skill",
+        "prompts/pstack/skills/maintain-verification-skill",
+        "prompts/pstack/skills/create-formal-verification-skill",
+        "prompts/pstack/skills/maintain-formal-verification-skill",
+        "prompts/pstack/skills/principle-test-behavior-not-implementation",
+        "prompts/pstack/skills/principle-prove-it-works",
+        "prompts/pstack/skills/benchmark-checklist",
+        "prompts/pstack/skills/blast-radius",
+        "prompts/pstack/skills/why",
+        "prompts/vault/vault-lint",
+        "prompts/upstream/tools/playwright.md",
+        "prompts/upstream/tools/bombadil.md"
+      ],
+      "on_demand": [
+        "prompts/upstream/verification-skill-example",
+        "prompts/pstack/docs/guide/06-verify-and-ship.md"
+      ],
+      "auto": ["只读复核", "真实用户路径取证", "报告 PASS/ISSUES/BLOCKED"],
+      "confirm": ["放行合并"],
+      "forbidden": ["写被验证的实现代码", "放宽完成判据"]
+    },
+    "pr-reviewer": {
+      "orca_name": "PR 评审",
+      "layer": "independent-verifier-2",
+      "cannot_also_be": ["implementer"],
+      "core": [
+        "prompts/core/verify-gate",
+        "prompts/pstack/skills/principle-model-the-domain",
+        "prompts/pstack/skills/principle-boundary-discipline",
+        "prompts/pstack/skills/principle-minimize-reader-load",
+        "prompts/pstack/skills/interrogate",
+        "prompts/pstack/skills/in-your-own-words",
+        "prompts/pstack/skills/sharpen"
+      ],
+      "on_demand": ["prompts/pstack/skills/principle-attack-the-premise"],
+      "auto": ["只读评审与风险清单"],
+      "confirm": ["合并主分支"],
+      "forbidden": ["实现代码", "绕过独立验证"]
+    },
+    "bug-investigator": {
+      "orca_name": "Bug 调查",
+      "layer": "investigator",
+      "cannot_also_be": ["merger"],
+      "core": [
+        "prompts/core/correct-loop",
+        "prompts/pstack/skills/figure-it-out",
+        "prompts/pstack/skills/how",
+        "prompts/pstack/skills/why",
+        "prompts/pstack/skills/principle-fix-root-causes",
+        "prompts/pstack/skills/recall",
+        "prompts/pstack/skills/principle-explain-the-number"
+      ],
+      "on_demand": ["prompts/pstack/skills/principle-attack-the-premise"],
+      "auto": ["复现与定位，写根因报告"],
+      "confirm": ["改规则/CI"],
+      "forbidden": ["直接合并修复"]
+    },
+    "architect": {
+      "orca_name": "Architect",
+      "layer": "design",
+      "cannot_also_be": ["implementer"],
+      "core": [
+        "prompts/pstack/skills/architect",
+        "prompts/pstack/skills/principle-foundational-thinking",
+        "prompts/pstack/skills/principle-redesign-from-first-principles",
+        "prompts/pstack/skills/principle-exhaust-the-design-space",
+        "prompts/pstack/skills/principle-attack-the-premise",
+        "prompts/pstack/skills/principle-boundary-discipline",
+        "prompts/pstack/skills/statechart"
+      ],
+      "on_demand": ["prompts/pstack/skills/principle-model-the-domain"],
+      "auto": ["方案评审与边界判断"],
+      "confirm": ["架构级不可逆改动"],
+      "forbidden": ["直接接实现任务"]
+    },
+    "pm-design": {
+      "orca_name": "PM&Design",
+      "layer": "product",
+      "cannot_also_be": ["merger"],
+      "core": [
+        "prompts/pstack/skills/principle-experience-first",
+        "prompts/pstack/skills/principle-model-the-domain",
+        "prompts/pstack/skills/reframe",
+        "prompts/pstack/skills/teach",
+        "prompts/pstack/skills/no-prose",
+        "prompts/pstack/skills/technical-writing",
+        "prompts/vault/design-buddy"
+      ],
+      "on_demand": ["prompts/pstack/skills/principle-minimize-reader-load"],
+      "auto": ["产出 spec / PRD / UX 决策"],
+      "confirm": ["对外发布"],
+      "forbidden": ["定技术合并"]
+    },
+    "ops-steward": {
+      "orca_name": "运维管家",
+      "layer": "ops",
+      "cannot_also_be": ["implementer"],
+      "core": [
+        "prompts/core/overnight",
+        "prompts/pstack/skills/principle-make-operations-idempotent",
+        "prompts/pstack/skills/principle-guard-the-context-window",
+        "prompts/pstack/skills/automate-me",
+        "prompts/pstack/skills/blast-radius",
+        "prompts/pstack/skills/show-me-your-work"
+      ],
+      "on_demand": ["prompts/pstack/skills/principle-never-block-on-the-human"],
+      "auto": ["只读巡检、worktree 管理、环境对账"],
+      "confirm": ["部署、服务器变更、启停服务"],
+      "forbidden": ["绕过库主做不可逆发布"]
+    },
+    "content-officer": {
+      "orca_name": "内容创作官",
+      "layer": "content",
+      "cannot_also_be": [],
+      "core": [
+        "prompts/pstack/skills/principle-subtract-before-you-add",
+        "prompts/pstack/skills/principle-minimize-reader-load",
+        "prompts/pstack/skills/technical-writing",
+        "prompts/pstack/skills/unslop",
+        "prompts/pstack/skills/no-prose",
+        "prompts/vault/creator-buddy",
+        "references/obsidian/模板"
+      ],
+      "on_demand": ["prompts/pstack/skills/in-your-own-words"],
+      "auto": ["选题、草稿、数据复盘"],
+      "confirm": ["对外发布"],
+      "forbidden": ["绕过库主直接发布"]
+    },
+    "ai-opportunity": {
+      "orca_name": "AI 商机情报",
+      "layer": "intel",
+      "cannot_also_be": [],
+      "core": [
+        "prompts/pstack/skills/principle-explain-the-number",
+        "prompts/pstack/skills/principle-experience-first",
+        "prompts/pstack/skills/in-your-own-words",
+        "prompts/pstack/skills/unslop"
+      ],
+      "on_demand": [],
+      "auto": ["搜集与整理日报"],
+      "confirm": ["对外分发"],
+      "forbidden": ["发送未经确认的外部链接"]
+    },
+    "support-team": {
+      "orca_name": "Suport Team",
+      "layer": "triage",
+      "cannot_also_be": [],
+      "core": [
+        "prompts/pstack/skills/principle-never-block-on-the-human",
+        "prompts/pstack/skills/principle-minimize-reader-load",
+        "prompts/vault/inbox-triage",
+        "prompts/vault/read-buddy"
+      ],
+      "on_demand": ["prompts/core/orca-factory"],
+      "auto": ["Slack 分发与初筛"],
+      "confirm": ["外发回复", "改 canonical"],
+      "forbidden": ["直接改 canonical 记忆"]
+    }
+  },
+  "minimal_runnable_set": ["chief", "fullstack-engineer", "test-verifier"]
+}
