@@ -1,6 +1,6 @@
 # Prompt 总目录
 
-> 本仓库全部提示词资产的索引。安装方式见 `scripts/install-prompts.sh`，角色分配见 `docs/BOT-ALLOCATION.md`，机器可读清单见 `bots/manifest.json`。
+> 本仓库全部提示词资产的索引。安装方式见 `scripts/install-prompts.sh`，角色分配见 `docs/BOT-ALLOCATION.md`，**81 项全量归属表**见 `prompts/ROUTING.md`，机器可读清单见 `bots/manifest.json`。
 
 ## 统计
 

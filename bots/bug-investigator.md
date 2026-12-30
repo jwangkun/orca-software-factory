@@ -1,25 +1,30 @@
 # Bug 调查 (`bug-investigator`)
 
-> 本分配卡由 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 与 `docs/BOT-ALLOCATION.md`。
+> 由 `bots/manifest.json` 生成，勿手改；改分配先改 manifest、`docs/BOT-ALLOCATION.md` 与 `prompts/ROUTING.md`。
 > 角色层：**investigator** ｜ 不可兼任：merger
 
-## 必装 Prompt（core）
+## 必装 Prompt（core，7 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `correct-loop` | `prompts/core/correct-loop` | correct-loop |
-| `figure-it-out` | `prompts/pstack/skills/figure-it-out` | figure-it-out |
-| `how` | `prompts/pstack/skills/how` | how |
-| `why` | `prompts/pstack/skills/why` | why |
-| `principle-fix-root-causes` | `prompts/pstack/skills/principle-fix-root-causes` | principle-fix-root-causes |
-| `recall` | `prompts/pstack/skills/recall` | recall |
-| `principle-explain-the-number` | `prompts/pstack/skills/principle-explain-the-number` | principle-explain-the-number |
+| `correct-loop` | `prompts/core/correct-loop` | Orca 原生协议/提示词 |
+| `figure-it-out` | `prompts/pstack/skills/figure-it-out` | Design an auditable playbook when no narrower one fits: a large migration, an am |
+| `how` | `prompts/pstack/skills/how` | Use for \"how does X work\", code walkthroughs before changing something, and pl |
+| `principle-explain-the-number` | `prompts/pstack/skills/principle-explain-the-number` | Apply before you measure, and before you trust, report, or act on a number you m |
+| `principle-fix-root-causes` | `prompts/pstack/skills/principle-fix-root-causes` | Apply when debugging. Trace each symptom back to the first place the system went |
+| `recall` | `prompts/pstack/skills/recall` | Reconstruct your recent working context from your own chat history, live state,  |
+| `why` | `prompts/pstack/skills/why` | Use for 'why does X work this way', 'why we picked Y', design rationale, regress |
 
-## 按需 Prompt（on_demand）
+## 按需 Prompt（on_demand，6 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `principle-attack-the-premise` | `prompts/pstack/skills/principle-attack-the-premise` | principle-attack-the-premise |
+| `bro` | `prompts/pstack/skills/bro` | Restate the last message in plain human language, with no jargon. |
+| `ketchup` | `prompts/pstack/skills/ketchup` | Catch the user up on what changed in this chat since their last message, in plai |
+| `principle-attack-the-premise` | `prompts/pstack/skills/principle-attack-the-premise` | Apply when two or more fixes that share one premise have failed the same gate. W |
+| `principle-laziness-protocol` | `prompts/pstack/skills/principle-laziness-protocol` | Apply when refactoring, evaluating diff size, or tempted to add abstractions, la |
+| `principle-sequence-verifiable-units` | `prompts/pstack/skills/principle-sequence-verifiable-units` | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how  |
+| `reflect` | `prompts/pstack/skills/reflect` | Mine the active transcript for durable learnings and route each to a concrete ed |
 
 ## 权限边界
 

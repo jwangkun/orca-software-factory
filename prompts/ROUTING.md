@@ -1,0 +1,107 @@
+# Prompt → Bot 全量路由表
+
+> 本仓库 **每一个 Skill / 提示词包都必须归属至少一个 Bot**，不允许「放进仓库但没人用」。
+> 由 `bots/manifest.json` 生成；`scripts/verify-repo.sh` 强制校验零无归属项。
+> 「核心」= 该角色默认加载；「按需」= 已安装到该 Bot 的 `prompts/` 目录，命中触发条件时使用。
+
+## 全量分配对照
+
+| Skill / 提示词包 | 归属 Bot（加载方式） | 用途 |
+| --- | --- | --- |
+
+| `prompts/core/correct-loop` | FullStack 工程师, Bug 调查, Suport Team（核心） | Correct 阶梯：把重复纠正固化成结构 |
+| `prompts/core/memory-loop` | Chief, Suport Team（核心） | 记忆回流（Memory Loop） |
+| `prompts/core/orca-factory` | Chief, FullStack 工程师, Suport Team（核心） | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决策轨迹、验证证据与 signal/proposal。 |
+| `prompts/core/overnight` | Chief, 运维管家（核心） | Overnight / 无人值守契约 |
+| `prompts/core/verify-gate` | Test&Verifier, PR 评审（核心） | 验证铁律（Verify Gate） |
+| `prompts/pstack/skills/architect` | Architect（核心） | Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills i |
+| `prompts/pstack/skills/arena` | Chief, FullStack 工程师, Test&Verifier, Architect, PM&Design, 内容创作官（核心） | Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Us |
+| `prompts/pstack/skills/automate-me` | 运维管家（核心） | Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working st |
+| `prompts/pstack/skills/benchmark-checklist` | Test&Verifier（核心） | Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happen |
+| `prompts/pstack/skills/blast-radius` | Test&Verifier, 运维管家（核心） | Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's sa |
+| `prompts/pstack/skills/bro` | Chief, Bug 调查, 内容创作官, AI 商机情报, Suport Team（核心） | Restate the last message in plain human language, with no jargon. |
+| `prompts/pstack/skills/correct` | FullStack 工程师（核心） | Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, the |
+| `prompts/pstack/skills/create-formal-verification-skill` | Test&Verifier（核心） | Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the  |
+| `prompts/pstack/skills/create-verification-skill` | Test&Verifier（核心） | Generate a project-local verification skill that drives your app the way a user does — any language, framework |
+| `prompts/pstack/skills/figure-it-out` | FullStack 工程师, Bug 调查（核心） | Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or  |
+| `prompts/pstack/skills/how` | FullStack 工程师, Bug 调查（核心） | Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering |
+| `prompts/pstack/skills/in-your-own-words` | PR 评审, 内容创作官, AI 商机情报（核心） | Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use fo |
+| `prompts/pstack/skills/interrogate` | PR 评审（核心） | Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test thi |
+| `prompts/pstack/skills/ketchup` | Chief, Bug 调查, 运维管家, 内容创作官, AI 商机情报, Suport Team（核心） | Catch the user up on what changed in this chat since their last message, in plain words and small visuals. Lis |
+| `prompts/pstack/skills/ketchup-video` | Chief, 内容创作官, Suport Team（按需） | Catch the user up like /ketchup, with a short subtitled video of slides for what happened and the waiting call |
+| `prompts/pstack/skills/maintain-formal-verification-skill` | Test&Verifier（核心） | Bring a project's formal verification back in line with the code after the code changes: find the commits that |
+| `prompts/pstack/skills/maintain-verification-skill` | Test&Verifier（核心） | Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per fe |
+| `prompts/pstack/skills/make-bot-ui` | Chief, FullStack 工程师, 运维管家（按需） | - |
+| `prompts/pstack/skills/no-comments` | FullStack 工程师（核心） | Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints. |
+| `prompts/pstack/skills/no-prose` | PM&Design, 内容创作官（核心） | Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune |
+| `prompts/pstack/skills/poteto-help` | Chief, 运维管家, Suport Team（核心） | Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task. Typ |
+| `prompts/pstack/skills/poteto-mode` | Chief（核心） | poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and  |
+| `prompts/pstack/skills/principle-attack-the-premise` | PR 评审, Bug 调查, Architect（核心） | Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test |
+| `prompts/pstack/skills/principle-boundary-discipline` | PR 评审, Architect（核心） | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries ( |
+| `prompts/pstack/skills/principle-build-the-lever` | Chief, FullStack 工程师, Test&Verifier, PR 评审, Architect, PM&Design, 运维管家, 内容创作官（核心） | Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that do |
+| `prompts/pstack/skills/principle-encode-lessons-in-structure` | Chief（按需） | Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. En |
+| `prompts/pstack/skills/principle-exhaust-the-design-space` | Architect（核心） | Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2- |
+| `prompts/pstack/skills/principle-experience-first` | PM&Design, AI 商机情报（核心） | Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenienc |
+| `prompts/pstack/skills/principle-explain-the-number` | Bug 调查, Architect, AI 商机情报（核心） | Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regressi |
+| `prompts/pstack/skills/principle-fix-root-causes` | FullStack 工程师, Bug 调查（核心） | Apply when debugging. Trace each symptom back to the first place the system went wrong and fix it there. A gua |
+| `prompts/pstack/skills/principle-foundational-thinking` | Architect（核心） | Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, aski |
+| `prompts/pstack/skills/principle-guard-the-context-window` | 运维管家（核心） | Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to s |
+| `prompts/pstack/skills/principle-laziness-protocol` | Chief, FullStack 工程师, PR 评审, Bug 调查, Architect（核心） | Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bia |
+| `prompts/pstack/skills/principle-make-operations-idempotent` | FullStack 工程师, 运维管家（核心） | Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retri |
+| `prompts/pstack/skills/principle-migrate-callers-then-delete-legacy-apis` | FullStack 工程师（按需） | Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old AP |
+| `prompts/pstack/skills/principle-minimize-reader-load` | PR 评审, PM&Design, 内容创作官, Suport Team（核心） | Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidde |
+| `prompts/pstack/skills/principle-model-the-domain` | PR 评审, Architect, PM&Design（核心） | Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files. |
+| `prompts/pstack/skills/principle-never-block-on-the-human` | Chief, 运维管家, Suport Team（核心） | Apply when tempted to ask 'should I do X?' on reversible work. |
+| `prompts/pstack/skills/principle-outcome-oriented-execution` | Chief（核心） | Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architectu |
+| `prompts/pstack/skills/principle-prove-it-works` | FullStack 工程师, Test&Verifier（核心） | Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read  |
+| `prompts/pstack/skills/principle-redesign-from-first-principles` | Architect（核心） | Apply when integrating a new requirement into an existing design. |
+| `prompts/pstack/skills/principle-separate-before-serializing-shared-state` | Chief（核心） | Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing |
+| `prompts/pstack/skills/principle-sequence-verifiable-units` | Chief, FullStack 工程师, Test&Verifier, PR 评审, Bug 调查, Architect, PM&Design, 运维管家, 内容创作官（核心） | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Bre |
+| `prompts/pstack/skills/principle-subtract-before-you-add` | FullStack 工程师, 内容创作官（核心） | Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub refe |
+| `prompts/pstack/skills/principle-test-behavior-not-implementation` | Test&Verifier（核心） | Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails |
+| `prompts/pstack/skills/principle-type-system-discipline` | FullStack 工程师（核心） | Apply when designing types, reviewing a function signature, or writing code in any statically-typed language.  |
+| `prompts/pstack/skills/recall` | FullStack 工程师, Bug 调查（核心） | Reconstruct your recent working context from your own chat history, live state, and the shared record (user re |
+| `prompts/pstack/skills/reflect` | Chief, Test&Verifier, PR 评审, Bug 调查, Architect, PM&Design, 运维管家, 内容创作官, AI 商机情报, Suport Team（核心） | Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use w |
+| `prompts/pstack/skills/reframe` | FullStack 工程师, PM&Design（核心） | Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the |
+| `prompts/pstack/skills/setup-pstack` | Chief, 运维管家（核心） | Configure which models pstack uses per role and at what reasoning budget. Detects your available models and wr |
+| `prompts/pstack/skills/sharpen` | PR 评审（核心） | Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen. |
+| `prompts/pstack/skills/show-me-your-work` | Chief, 运维管家（核心） | Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (wha |
+| `prompts/pstack/skills/statechart` | FullStack 工程师, Architect（核心） | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and  |
+| `prompts/pstack/skills/swarm` | Chief（按需） | Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel cover |
+| `prompts/pstack/skills/tdd` | FullStack 工程师（核心） | Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an o |
+| `prompts/pstack/skills/teach` | PM&Design（核心） | Explain a body of work plainly so a person actually understands it. Runs the `how` and `why` skills and weaves |
+| `prompts/pstack/skills/technical-writing` | PM&Design, 内容创作官, AI 商机情报（核心） | Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rule |
+| `prompts/pstack/skills/typescript-best-practices` | FullStack 工程师（核心） | TypeScript best practices. Use when reading or editing any .ts or .tsx file. |
+| `prompts/pstack/skills/unslop` | 内容创作官, AI 商机情报（核心） | Cut AI tells from any writing. |
+| `prompts/pstack/skills/why` | FullStack 工程师, Test&Verifier, Bug 调查, Suport Team（核心） | Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-bac |
+| `prompts/upstream/brainmaxxing/brain` | Chief（按需） | - |
+| `prompts/upstream/brainmaxxing/meditate` | Chief（按需） | - |
+| `prompts/upstream/brainmaxxing/plan` | Chief, FullStack 工程师, 内容创作官（按需） | - |
+| `prompts/upstream/brainmaxxing/reflect` | Chief, FullStack 工程师, Test&Verifier（核心） | - |
+| `prompts/upstream/brainmaxxing/review` | Chief, Test&Verifier（按需） | - |
+| `prompts/upstream/brainmaxxing/ruminate` | Chief（按需） | - |
+| `prompts/upstream/noodle/execute` | FullStack 工程师（核心） | - |
+| `prompts/upstream/noodle/noodle-skill` | Chief（按需） | - |
+| `prompts/upstream/noodle/schedule` | Chief（按需） | Orders scheduler. Reads .noodle/mise.json, writes .noodle/orders-next.json. Schedules work orders based on bac |
+| `prompts/upstream/verification-skill-example/.cursor/skills/verify-atlas` | Test&Verifier（按需） | Drive the Atlas workspace UI in a running Harbor Labs desktop build via CDP. Use for screenshots, clicks, send |
+| `prompts/vault/creator-buddy` | 内容创作官（核心） | 从阅读笔记和爆款样本里出选题，用四项打分判断主推/储备/不写，并产出可直接开写的选题卡。管『写什么』，不管『怎么写完』。 |
+| `prompts/vault/design-buddy` | PM&Design（核心） | 给封面、配图、图表定尺寸、图型、字号与配色，出图后归档到素材库并做可读性验收。管『图能不能用』，不管『图好不好看』。 |
+| `prompts/vault/inbox-triage` | Chief, Suport Team（核心） | 把一篇待读内容判域、起标题、抽来源，并决定它进 03_知识、留在收件箱、进选题库还是去重归档。管入口，不管内容深度。 |
+| `prompts/vault/orca-software-factory` | Chief（核心） | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决策轨迹、验证证据与 signal/proposal。 |
+| `prompts/vault/read-buddy` | Suport Team（核心） | 把长文、播客转写、RSS 全文整理成『可检索 + 可写作』的结构化笔记：原文留存一层，结构化摘录一层，可复用素材一层。 |
+| `prompts/vault/vault-lint` | Test&Verifier（核心） | 知识库体检：先跑 kb_lint.py 拿机器结论，再补脚本不查的三项（矛盾、敏感信息、存量域错放），最后收敛成本周该修的 5 件。 |
+
+## 统计
+
+- Skill / 提示词包总数：**81**
+- 已全量分配：**81**
+- 无归属：**0**
+- 每 Bot 核心包数：Chief 16、FullStack 工程师 18、Test&Verifier 15、PR 评审 7、Bug 调查 7、Architect 9、PM&Design 7、运维管家 6、内容创作官 9、AI 商机情报 4、Suport Team 6
+
+## 安装位置
+
+```bash
+./scripts/install-prompts.sh --check    # 预演
+./scripts/install-prompts.sh            # 全量安装到 ~/.orca/bots/<dir>/prompts/
+./scripts/verify-repo.sh                # 校验零无归属 + 独立验证者分离
+```

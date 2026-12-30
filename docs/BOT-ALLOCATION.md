@@ -25,7 +25,7 @@
 | **AI 商机情报** | 每日情报日报 | `pstack/skills/principle-explain-the-number`、`pstack/skills/principle-experience-first`、`pstack/skills/in-your-own-words`、`pstack/skills/unslop` | 不外发未经确认的链接 |
 | **Suport Team** | Slack 分发与初筛 | `pstack/skills/principle-never-block-on-the-human`、`pstack/skills/principle-minimize-reader-load`、`vault/inbox-triage`、`vault/read-buddy` | 不直接改 canonical |
 
-剩余 pstack Skill（`arena`、`bro`、`ketchup`、`ketchup-video`、`make-bot-ui`、`poteto-help`、`setup-pstack`、`swarm`、`recall`、`statechart`、`why` 等）保留在 `prompts/pstack/skills/`，按需从 `bots/manifest.json` 的 `on_demand` 列表领取，不默认注入所有 Bot。
+上表列出各角色**核心必装包**；全部 60 个 pstack Skill 连同 vault 方法 Skill、poteto 上游 Skill 与 Orca 核心包共 **81 项**，已逐一分配到对应 Bot 的 `core` 或 `on_demand`，并由 `scripts/install-prompts.sh` 实际安装到 `~/.orca/bots/<dir>/prompts/`。逐项归属、加载方式与用途见 [`prompts/ROUTING.md`](../prompts/ROUTING.md)；`scripts/verify-repo.sh` 强制校验「零无归属 Skill」。按需包不默认注入主上下文，命中触发条件时由该 Bot 自行加载，避免上下文污染。
 
 ## 新建 Bot 时的标准流程（必做）
 

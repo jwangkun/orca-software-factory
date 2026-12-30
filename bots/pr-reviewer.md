@@ -1,25 +1,29 @@
 # PR 评审 (`pr-reviewer`)
 
-> 本分配卡由 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 与 `docs/BOT-ALLOCATION.md`。
+> 由 `bots/manifest.json` 生成，勿手改；改分配先改 manifest、`docs/BOT-ALLOCATION.md` 与 `prompts/ROUTING.md`。
 > 角色层：**independent-verifier-2** ｜ 不可兼任：implementer
 
-## 必装 Prompt（core）
+## 必装 Prompt（core，7 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `verify-gate` | `prompts/core/verify-gate` | verify-gate |
-| `principle-model-the-domain` | `prompts/pstack/skills/principle-model-the-domain` | principle-model-the-domain |
-| `principle-boundary-discipline` | `prompts/pstack/skills/principle-boundary-discipline` | principle-boundary-discipline |
-| `principle-minimize-reader-load` | `prompts/pstack/skills/principle-minimize-reader-load` | principle-minimize-reader-load |
-| `interrogate` | `prompts/pstack/skills/interrogate` | interrogate |
-| `in-your-own-words` | `prompts/pstack/skills/in-your-own-words` | in-your-own-words |
-| `sharpen` | `prompts/pstack/skills/sharpen` | sharpen |
+| `verify-gate` | `prompts/core/verify-gate` | Orca 原生协议/提示词 |
+| `in-your-own-words` | `prompts/pstack/skills/in-your-own-words` | Restate in your own words what you think the user's goals are and what problem t |
+| `interrogate` | `prompts/pstack/skills/interrogate` | Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"chall |
+| `principle-boundary-discipline` | `prompts/pstack/skills/principle-boundary-discipline` | Apply when wiring validation, error handling, or framework adapters. Concentrate |
+| `principle-minimize-reader-load` | `prompts/pstack/skills/principle-minimize-reader-load` | Apply when reviewing or shaping code that's hard to trace. Count layers between  |
+| `principle-model-the-domain` | `prompts/pstack/skills/principle-model-the-domain` | Apply when writing stateful logic, or when code branches a lot or repeats a shap |
+| `sharpen` | `prompts/pstack/skills/sharpen` | Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen. |
 
-## 按需 Prompt（on_demand）
+## 按需 Prompt（on_demand，5 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `principle-attack-the-premise` | `prompts/pstack/skills/principle-attack-the-premise` | principle-attack-the-premise |
+| `principle-attack-the-premise` | `prompts/pstack/skills/principle-attack-the-premise` | Apply when two or more fixes that share one premise have failed the same gate. W |
+| `principle-build-the-lever` | `prompts/pstack/skills/principle-build-the-lever` | Apply to any non-trivial work, not just bulk work: edits, migrations, analyses,  |
+| `principle-laziness-protocol` | `prompts/pstack/skills/principle-laziness-protocol` | Apply when refactoring, evaluating diff size, or tempted to add abstractions, la |
+| `principle-sequence-verifiable-units` | `prompts/pstack/skills/principle-sequence-verifiable-units` | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how  |
+| `reflect` | `prompts/pstack/skills/reflect` | Mine the active transcript for durable learnings and route each to a concrete ed |
 
 ## 权限边界
 

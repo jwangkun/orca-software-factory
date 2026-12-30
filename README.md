@@ -418,7 +418,7 @@ build_bootstrap.py --all   → 四角色全部在 token 预算内
 | `templates/` | 分派卡、验证骨架、**Bot 创建装配模板**、**Bot 分配卡模板** | 9 文件 |
 | `scripts/` | `install-prompts.sh`、`verify-repo.sh`、`sync-upstream.sh` | 3 脚本 |
 
-完整逐项目录见 [`prompts/INDEX.md`](prompts/INDEX.md)。
+完整逐项目录见 [`prompts/INDEX.md`](prompts/INDEX.md)；**81 个 Skill / 提示词包 → 11 个 Bot 的全量归属对照**见 [`prompts/ROUTING.md`](prompts/ROUTING.md)（零无归属项，由 `scripts/verify-repo.sh` 强制校验）。pstack 的 60 个 Skill 已逐一分配给对应 Bot 的核心包或按需包，不是只堆在公共目录里。
 
 ### 10.2 建 Bot 时怎么分配提示词
 

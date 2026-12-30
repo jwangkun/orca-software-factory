@@ -32,9 +32,14 @@ done
 jq -e '.bots["fullstack-engineer"].core | index("prompts/pstack/skills/create-verification-skill") == null' bots/manifest.json >/dev/null \
   || fail "实现者不应持有验证判据 Prompt"
 
-# 4. pstack 60 skills 齐全
+# 4. pstack 60 skills 齐全 + 所有 Skill 都必须分配给至少一个 Bot
 COUNT=$(find prompts/pstack/skills -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
 [[ "$COUNT" -eq 60 ]] || fail "pstack skills 应为 60，实为 $COUNT"
+while IFS= read -r sk; do
+  dir="$(dirname "$sk")"
+  jq -e --arg p "$dir" '.bots | to_entries | any((.value.core + .value.on_demand) | index($p) != null)' bots/manifest.json >/dev/null \
+    || fail "Skill 未分配给任何 Bot: $dir"
+done < <(find prompts -name SKILL.md -not -path 'prompts/pstack/docs/*')
 
 # 5. Obsidian 三篇笔记齐全
 for n in 软件工厂专区.md poteto软件工厂可复现手册.md poteto软件工厂网传说法核查表.md; do
