@@ -110,9 +110,38 @@ Chief 是唯一的协调者与串行合并入口，不写业务代码，也不�
 | 部署与漂移 | `adapters/deploy/`、`adapters/hooks/` | 漂移对账、线上 200 校验、post-merge 钩子 |
 | 证据 | `adapters/lib/evidence.sh` | 证据落盘与 sha256 manifest |
 
-**两本账**：`queue.json` 管任务间状态与跨轮恢复（9 态机：queued / implementing / building / deploying / verifying / done / failed / waiting_confirmation / waiting_clarification）；`artifacts/<task_slug>/workflow-state.json` 管任务内阶段交接与审计（v1.3）。所有状态变更只由编排层权威写入，避免多 Agent 踩踏。
+**两本账**：`queue.json` 管任务间状态与跨轮恢复（9 态机）；`artifacts/<task_slug>/workflow-state.json` 管任务内阶段交接与审计（v1.3）。所有状态变更只由编排层权威写入，避免多 Agent 踩踏。
 
-**L1–L4 完成标准**：L1 代码完成 + 构建/单测；L2 `ff-only` 合入主分支；L3 部署并线上验证真 200（跟随重定向，301/302/308 不算成功）；L4 工单状态与评论回写、通知发出。四项齐备才写 `queue=done`。
+```mermaid
+stateDiagram-v2
+  [*] --> queued
+  queued --> implementing: 认领 + 先留认领评论
+  implementing --> waiting_clarification: 需求不清，回退发起人
+  waiting_clarification --> implementing: 澄清 ≤2 次
+  waiting_clarification --> failed: 超 2 次挂起
+  implementing --> building: 隔离 worktree 提交
+  building --> deploying: 构建/单测通过
+  building --> failed: 重试耗尽
+  deploying --> verifying: 部署完成
+  deploying --> failed: 硬失败
+  verifying --> implementing: ISSUES，退回修复 ≤3 次
+  verifying --> failed: BLOCKED
+  verifying --> waiting_confirmation: PASS 且需库主批准
+  waiting_confirmation --> done: 批准 → ff-only 合并 → L4 回写通知
+  waiting_confirmation --> implementing: 打回
+  implementing --> failed: 硬失败
+  failed --> queued: 人工恢复
+  done --> [*]
+```
+
+**L1–L4 完成标准**（四项齐备才写 `queue=done`）
+
+| 级别 | 完成判据 | 证据 | 由谁确认 |
+|---|---|---|---|
+| **L1 代码完成** | 实现完成，构建 / 单测通过 | 构建日志、测试输出、commit | 实现者自检 |
+| **L2 合并** | `ff-only` 合入主分支并推送，无 force | 合并后 commit、全量闸门结果 | 协调者（需批准时先过库主） |
+| **L3 部署与线上验证** | 部署与漂移对账完成，线上真 200（跟随重定向，301/302/308 不算成功），本地 build ≠ 已发版 | `artifacts/verify-<date>/` 截图/录屏/响应体/日志 + sha256 | 独立验证者（非实现者） |
+| **L4 回写与通知** | 工单状态 resolved + 完成评论，通知按通道能力发出 | 工单评论链接、通知回执/日志 | 协调者 |
 
 **两类运行模式**：
 - *交互式*：一张分派卡驱动一次多角色交付；
@@ -214,6 +243,26 @@ ORCA_ADAPTER_DRY_RUN=1 ./adapters/codehosts/github.sh status
 # 视频证据留在 artifacts/verify-<date>/，通知只发文本摘要 + 证据路径/链接
 ```
 
+**适配器能力速查**
+
+| 通知通道 | 支持载荷 | 拒绝载荷 | 备注 |
+|---|---|---|---|
+| `juhe` | text · markdown · html · json | video · image | 每小时 ≤50 |
+| `feishu` | text · markdown · card | video | 自定义机器人 webhook |
+| `slack` | text · markdown · blocks | video | Incoming Webhook |
+| `wecom` | text · markdown | video | 企业微信机器人 |
+| `doubao` | text | video · image · file · card · markdown | 只发文本摘要 + 证据链接 |
+| `stdout` | text · markdown | — | 本地日志 / 演练 |
+
+| 平台 | 任务源适配器 | 代码仓适配器（含私有） | 认证 |
+|---|---|---|---|
+| TAPD | `tasks/tapd.sh`（bug/story/task） | — | `tapd-ai-cli`；`~/.tapd.json` + `<repo>/.tapd.json` |
+| GitHub | `tasks/github-issues.sh` | `codehosts/github.sh`（PR） | `gh auth login` 或 `GITHUB_TOKEN` |
+| GitLab | `tasks/gitlab-issues.sh` | `codehosts/gitlab.sh`（MR） | `GITLAB_TOKEN` + `GITLAB_PROJECT` + `GITLAB_URL`（自建） |
+| Jira | `tasks/jira.sh` | — | `JIRA_URL` + `JIRA_EMAIL` + `JIRA_API_TOKEN`（或 `JIRA_PAT`） |
+| Linear | `tasks/linear.sh` | — | `LINEAR_API_KEY` |
+| 本地 / 通用 Git | `tasks/manual.sh`（JSONL） | `codehosts/generic-git.sh` | 无；SSH key 或 HTTPS 凭据 |
+
 部署钩子：`git config core.hooksPath adapters/hooks` —— 主分支合并后自动后台跑漂移检查。
 
 ### 3.3 跑一轮交互式交付
@@ -274,6 +323,51 @@ orca bot create --offer \
 | **Suport Team** (`support-team`) | 分发初筛；不改 canonical 记忆 | Slack/IM 消息、待读内容、外部输入 | 判域、摘要、分发建议、待分类清单 | 6 核心 + 按需 |
 
 **最小可运行集**：`chief` + `fullstack-engineer` + `test-verifier`。无 Orca 宿主时在所用平台指派三个独立角色/会话，保持「写路径隔离、独立验证、串行合并」三条不变。
+
+**一次任务里各 Bot 怎么接力**
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant SRC as 任务源适配器
+  participant C as Chief
+  participant R as PM&Design / Architect
+  participant D as FullStack 工程师
+  participant V as Test&Verifier
+  participant P as PR 评审
+  participant H as 代码仓与部署
+  participant M as 通知与记忆
+
+  C->>SRC: list → claim → comment（认领即评论）
+  SRC-->>C: 待办条目 + 认领回执
+  C->>R: 分派卡（目标 / L1–L4 判据 / 边界）
+  R-->>C: spec 或方案边界
+  C->>D: 派工单（文件白名单）
+  D-->>C: commit + 交付报告（不 push）
+  C->>V: 交独立验证（非实现者）
+  V->>H: 部署/校验 + 驱动真实用户路径
+  H-->>V: 线上响应 + 漂移状态
+  V-->>C: PASS / ISSUES / BLOCKED + 证据路径 + 复跑命令
+  C->>P: 待合并改动 + 证据包
+  P-->>C: 只读复核意见
+  C->>H: ff-only 合并 + 全量闸门
+  C->>SRC: update resolved + comment
+  C->>M: 通道通知 + signal/proposal
+```
+
+**角色职责矩阵**（R 执行 · A 最终负责 · C 被咨询）
+
+| 环节 | Chief | FullStack | Test&Verifier | PR 评审 | PM&Design / Architect | 运维管家 | Support Team |
+|---|---|---|---|---|---|---|---|
+| 取单 / 认领 | A/R | — | — | — | — | — | — |
+| 需求澄清 | A | — | — | — | R（PM） | — | — |
+| Frame / 分派卡 | A/R | C | C | C | R（Architect） | C | — |
+| 实现 | A | R | — | — | C | — | — |
+| 独立验证 | A | C | R | C | — | C | — |
+| 串行合并 | A/R | — | C | C | — | C | — |
+| 部署 / 漂移 / 录屏 | A | — | C | — | — | R | — |
+| 回写 / 通知 | A/R | — | — | — | — | C | C |
+| 复盘固化 | A/R | C | C | C | C | C | — |
 
 **示例：给 Test&Verifier 派一次独立验收**
 
