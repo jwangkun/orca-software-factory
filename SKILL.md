@@ -10,8 +10,8 @@ when_to_use: "用户说『派给团队做』『多 bot 并行』『无人值守�
 
 ## 包内导航（可复用组合）
 
-- 主协议：本文件 `SKILL.md`；包说明与三步上手：`README.md`
-- 模板：`templates/dispatch-card.md`、`templates/decisions.tsv`、`templates/verify-app-index.md`
+- 主协议：本文件 `SKILL.md`；包说明与快速上手：`README.md`
+- 模板：`templates/bootstrap-roles.md`、`templates/dispatch-card.md`、`templates/decisions.tsv`、`templates/verify-app-index.md`
 - 首轮真跑样本：`examples/首轮实跑-2026-12-30.md`、`examples/decisions-首轮实跑.tsv`
 - 协议原版快照：`references/SKILL-protocol-v1.md`
 
@@ -27,6 +27,17 @@ when_to_use: "用户说『派给团队做』『多 bot 并行』『无人值守�
 | 独立验证 | Test&Verifier + PR 评审 | **不得由写这段代码的同一角色判通过** |
 | 运维与部署校验 | 运维管家 | 部署漂移对账、环境检查 |
 | 长期记忆回流 | Chief（curator）→ 库主审批 | `00_底座/记忆工厂/_SOP.md` §3–4 |
+
+## 步骤 0 · 角色就绪检查与最小建队（前置，产出：角色清单）
+
+默认读者本机**可能没有这些 Bot**。开工前先跑 `orca bot list` 与 §角色矩阵对照，标出「已有 / 缺位」；缺位角色按 `templates/bootstrap-roles.md` 补齐后再分派：
+
+- 常驻角色缺失 → 用 `orca bot create --offer ...` 向库主提议，库主点「Create bot」后才生效（不可自行创建）。
+- 只需一次性执行 → 用 `orca orchestration worker-start` 起独立 worker，不必常驻 Bot。
+- 最小可运行集合：**协调者 + 实现者 + 独立验证者**，三者必须分离；独立验证者无降级，不得由实现者兼任。
+- 无 Orca 宿主 → 在所用平台指派三个独立角色/会话，保持写路径隔离、独立验证、串行合并三条不变。
+
+角色未就绪前不启动 worker；未确认的 Bot 创建不视为角色已就绪。
 
 ## 输入
 

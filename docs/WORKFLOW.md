@@ -6,6 +6,7 @@
 ## 总览
 
 ```
+0 Bootstrap    → 角色清单（缺角色先提议补建或起一次性 worker）
 1 Frame        → 分派卡
 2 Fan out      → N 个隔离 worker（三态回报 + 证据）
 3 Verify       → 真实验证证据 + decisions.tsv
@@ -14,9 +15,43 @@
 6 Correct      → 结构 / 闸门 / 测试（在历史错误上验证会失败）
 ```
 
-六步不是「建议顺序」而是**放行链**：上一步出口条件不满足，不进入下一步。命中权限表「需人工确认 / 禁止」时随时停手列选项，不先做后报。
+Step 0 是前置建队，之后六步是**放行链**：上一步出口条件不满足，不进入下一步。命中权限表「需人工确认 / 禁止」时随时停手列选项，不先做后报。
 
 ---
+
+## 步骤 0 · Bootstrap：角色就绪检查与最小建队
+
+默认读者本机可能没有这些 Bot。先跑 `orca bot list`，与最小角色矩阵对照：
+
+| 角色 | 可否兼任 | 缺位时 |
+| --- | --- | --- |
+| 协调者（Chief / 调度与串行合并） | 不兼任实现者、验证者 | 发起人或当前主控 Bot |
+| 实现者 | 不兼任验证者 | `orca orchestration worker-start` 起一次性 worker |
+| 独立验证者 | **绝不可由实现者兼任** | 另一个 Bot 或另起只读验证 worker；无降级 |
+| 运维校验（可选） | 不兼任实现者 | 并入独立验证检查清单 |
+| 审批人（库主） | 提议者不自审 | 人工审批 / 变更提案 |
+
+缺常驻 Bot 时向库主提议，确认后才算就绪：
+
+```bash
+orca bot create --offer \
+  --name 'Test&Verifier' \
+  --purpose '独立验证交付物：只依据真实运行产物与机器闸门判通过' \
+  --watches '分派卡完成判据、verify-<app> 证据、机器闸门输出' \
+  --does '按独立验证流程复核并回报 PASS / ISSUES / BLOCKED' \
+  --reports '验证结论与证据路径'
+```
+
+只需一次性执行时用 `worker-start`，不必常驻：
+
+```bash
+orca orchestration worker-start --worktree new-child --repo <project> --agent <agent-id> --spec '<分派卡>'
+orca orchestration worker-start --worktree current --agent <agent-id> --spec '<验证卡：只读复核 + PASS/ISSUES/BLOCKED>'
+```
+
+**出口条件**：`orca bot list` 已查；协调者 / 实现者 / 独立验证者三者分离；新建 Bot 已获库主确认；写路径互不重叠。未满足则停在本步，不进入 Frame。
+
+详见 `templates/bootstrap-roles.md`。
 
 ## 步骤 1 · Frame：写完成判据与权限表
 
@@ -183,6 +218,7 @@ Drive 用稳定句柄（ARIA label / data 属性 / 路由 / 命令提示串）�
 
 ## 附录 B · 快速检查清单
 
+- [ ] 已跑 `orca bot list`；协调者 / 实现者 / 独立验证者三者分离，新建 Bot 已获确认
 - [ ] 分派卡四项齐全，done predicate 有可观测状态
 - [ ] 并行 worker 写路径互不重叠
 - [ ] 代码仓已有 `verify-<app>` 且端到端自证过（含至少 1 个 mapped 特性）

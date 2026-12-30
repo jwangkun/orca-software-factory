@@ -20,6 +20,15 @@ Obsidian 记忆工厂 4 层 + _SOP.md       ←── Writeback 六步、Correct
 
 ## 2. 分层拆解
 
+### L-1 · 角色就绪层（Step 0 Bootstrap）
+
+默认读者本机可能没有现成的多 Bot 体系。开工前用 `orca bot list` 对照最小角色矩阵（协调者 / 实现者 / 独立验证者），缺位时二选一补齐：
+
+- `orca bot create --offer --name ... --purpose ...`（需库主确认后才创建常驻 Bot）；
+- 或按任务用 `orca orchestration worker-start` 起一次性 worker，不常驻。
+
+独立验证者不得由实现者兼任，这一约束无降级；无 Orca 宿主时用三个独立角色/会话等价实现。角色未就绪则不进入 L0。完整模板见 `templates/bootstrap-roles.md`。
+
 ### L0 · 契约层（Frame Contract）
 
 输入是一句话目标，输出是一张分派卡（`templates/dispatch-card.md`）。四件事写死在开工前：

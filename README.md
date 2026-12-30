@@ -1,8 +1,8 @@
 # Orca 软件工厂
 
-一套直接跑在现有 Orca 多 Bot 体系上的软件交付协议：把一项跨角色、跨仓库的工作，按 **Frame → Fan out → Verify → Merge → Writeback → Correct** 六步走完，每一步都有明确出口条件与可复跑证据。
+一套直接跑在现有 Orca 多 Bot 体系上的软件交付协议：把一项跨角色、跨仓库的工作，按 **Step 0 建队 → Frame → Fan out → Verify → Merge → Writeback → Correct** 走完，每一步都有明确出口条件与可复跑证据。
 
-不新增调度层，不新建 Bot，不改现有 Bot 的 SOUL 与自动化 prompt；只提供一份协议、三份模板和一轮真实执行的样本。
+不新增调度层、不擅自新建 Bot、不改现有 Bot 的 SOUL 与自动化 prompt；若目标环境缺少所需角色，先按 Step 0 提议补建或起一次性 worker，再执行六步。
 
 - 状态：已在真实任务中完整跑通一轮六步，附机器闸门输出与踩坑记录。
 - 许可：MIT。
@@ -12,7 +12,7 @@
 
 ## 目录
 
-- [1. 解决什么问题](#1-解决什么问题)
+- [1. 解决什么问题与角色从哪来](#1-解决什么问题与角色从哪来)
 - [2. 核心机制](#2-核心机制)
 - [3. 快速开始](#3-快速开始)
 - [4. 安装教程](#4-安装教程)
@@ -24,7 +24,7 @@
 
 ---
 
-## 1. 解决什么问题
+## 1. 解决什么问题与角色从哪来
 
 多 Bot 协作最常见三类失败，本协议逐条给出硬约束：
 
@@ -36,12 +36,31 @@
 
 三条底线：**无证不合**、**时长不是完成条件**、**绿 CI 不自动授权合并**。
 
+### 别人机器上没有这些 Bot 怎么办
+
+本协议**不假设你已有现成的多 Bot 体系**。开工前先执行 Step 0：
+
+```bash
+orca bot list          # 对照最小角色矩阵，标出「已有 / 缺位」
+```
+
+最小可运行集合只有三个彼此分离的角色：**协调者 + 实现者 + 独立验证者**。缺位时二选一：
+
+| 情况 | 做法 | 是否需要库主确认 |
+| --- | --- | --- |
+| 需要常驻角色 | `orca bot create --offer --name ... --purpose ...`，按卡片建 Bot | 是，库主点「Create bot」后才生效 |
+| 只需一次性执行 | `orca orchestration worker-start` 起独立 worker | 否（受分派卡权限表约束） |
+| 没有 Orca | 在所用平台指派三个独立角色 / 会话 | 按平台惯例 |
+
+**独立验证者绝不能由实现者兼任，这一项无降级**；协调者不接实现。运维校验与记忆审批按场景补。完整命令与验收清单见 [`templates/bootstrap-roles.md`](templates/bootstrap-roles.md) 与 [`docs/WORKFLOW.md`](docs/WORKFLOW.md) §步骤 0。
+
 ---
 
 ## 2. 核心机制
 
 | 步 | 名称 | 产出 | 出口条件 |
 | --- | --- | --- | --- |
+| 0 | Bootstrap | 角色清单（已有 / 缺位 / 补齐） | 协调者、实现者、独立验证者三者分离 |
 | 1 | Frame | 分派卡 | 目标、done predicate、权限三栏、证据落点四项齐全 |
 | 2 | Fan out | N 个隔离 worker | 写路径互不重叠，brief 自带回报格式 |
 | 3 | Verify | 真实验证证据 + `decisions.tsv` | 非实现者复核通过，证据可复跑 |
@@ -49,7 +68,7 @@
 | 5 | Writeback | signal → proposal → canonical | canonical、索引、变更日志、bootstrap 一致，lint 0 ERROR |
 | 6 | Correct | 结构 / 闸门 / 行为测试 | 新闸门在一个真实历史错误上验证「当时会失败」 |
 
-代码仓的硬性完成条件：**每个项目仓必须建 `verify-<app>` 验证 skill 与特性地图，并端到端自证一次**。见 §4.5 与 `docs/ARCHITECTURE.md` §3。
+代码仓的硬性完成条件：**每个项目仓必须建 `verify-<app>` 验证 skill 与特性地图，并端到端自证一次**。见 §4.6 与 `docs/ARCHITECTURE.md` §3。
 
 ---
 
@@ -66,7 +85,16 @@ cp -R orca-software-factory/SKILL.md \
       ~/.claude/skills/orca-software-factory/
 ```
 
-### 3.2 写第一张分派卡
+### 3.2 确认最小角色已就绪
+
+```bash
+orca bot list                 # 列出本机已有 Bot
+orca bot create --offer --template <id> --name <name> --purpose '<一句话>'   # 缺角色时向库主提议
+```
+
+`--offer` 只弹出确认卡片，库主点「Create bot」后才生效；也可用 `orca orchestration worker-start` 起一次性 worker，不必常驻。确认「协调者 / 实现者 / 独立验证者」三者分离；缺位按 §1「别人机器上没有这些 Bot 怎么办」用 `orca bot create --offer` 提议补建或起一次性 worker。独立验证者不得由实现者兼任。
+
+### 3.3 写第一张分派卡
 
 ```bash
 cp templates/dispatch-card.md ./DISPATCH-CARD.md
@@ -82,7 +110,7 @@ cp templates/dispatch-card.md ./DISPATCH-CARD.md
 - 证据落地位置：`<项目>/artifacts/verify-<date>/`
 ```
 
-### 3.3 派出去并验收
+### 3.4 派出去并验收
 
 ```bash
 orca orchestration worker-start --worktree new-child --repo <project> --agent claude --spec "$(cat DISPATCH-CARD.md)"
@@ -99,12 +127,22 @@ orca orchestration worker-start --worktree new-child --repo <project> --agent cl
 | 条件 | 用途 | 必需 |
 | --- | --- | --- |
 | Orca CLI (`orca`) | `orchestration worker-start/send`、`bot item`、`worktree ps` | 核心模式必需 |
-| 至少 2 个可协作角色 | 实现者与验证者必须分离 | 核心模式必需 |
+| 3 个分离的协作角色（可用一次性 worker 顶上） | 协调者 / 实现者 / 独立验证者；缺位按 Step 0 补建 | 核心模式必需 |
 | Claude Code 或 Cursor | 承载 `SKILL.md` 与项目仓 `verify-<app>` | 推荐 |
 | 目标项目 Git 仓库 | 独立 worktree 分派 | 代码仓场景必需 |
 | Python 3 | 知识库场景运行 `vault_lint.py` / `check_refs.py` 等脚本 | 按场景 |
 
-### 4.2 方式 A：Claude Code Skill
+### 4.2 首次使用：先跑 Step 0 建队
+
+```bash
+orca bot list
+# 缺常驻角色：orca bot create --offer --name 'Test&Verifier' --purpose '...'
+# 只需一次性执行：orca orchestration worker-start --worktree new-child --repo <project> --agent <agent-id> --spec '<分派卡>'
+```
+
+完整最小角色矩阵、建队命令与验收清单见 [`templates/bootstrap-roles.md`](templates/bootstrap-roles.md)。
+
+### 4.3 方式 A：Claude Code Skill
 
 ```bash
 # 用户级：所有项目可用
@@ -118,7 +156,7 @@ cp -R SKILL.md templates/ examples/ references/ docs/ .claude/skills/orca-softwa
 
 之后在对话中说「按软件工厂协议跑……」即可触发；也可把 `SKILL.md` 的 frontmatter（`name` / `description` / `when_to_use`）并入已有总控 Skill。
 
-### 4.3 方式 B：独立协议文档（不依赖 Claude Code）
+### 4.4 方式 B：独立协议文档（不依赖 Claude Code）
 
 ```bash
 git clone <本仓库地址> orca-software-factory
@@ -129,7 +167,7 @@ cp templates/decisions.tsv /path/to/task/decisions.tsv
 
 把 `SKILL.md` 当团队 SOP 使用，模板直接复制到任务工作目录。
 
-### 4.4 方式 C：接入已有 Obsidian 知识库 / 记忆工厂
+### 4.5 方式 C：接入已有 Obsidian 知识库 / 记忆工厂
 
 ```bash
 # 假定知识库根目录为 $VAULT
@@ -142,7 +180,7 @@ cp -R SKILL.md README.md templates/ examples/ references/ \
 
 若宿主具备 `00_底座/记忆工厂/{signals,proposals,reviews,decisions,facts}/` 与 `_SOP.md`，Writeback 第 5 步走完整的 `signal → proposal → review → canonical`；没有记忆工厂时，降级为「变更提案 + 人工审批」，其余五步不受影响。
 
-### 4.5 在代码仓启用 `verify-<app>` 硬要求
+### 4.6 在代码仓启用 `verify-<app>` 硬要求
 
 ```bash
 # Claude Code
@@ -156,10 +194,11 @@ cp <本包>/templates/verify-app-index.md .cursor/skills/verify-<app>/SKILL.md
 
 按仓库实况填满六节（Launch / Doctor / Drive / Evidence / Cleanup / Helpers），在 `features/` 下为每个用户可见特性写 1 个文件（起步 3–5 个），再端到端自证一次：**启动 → doctor → 驱动至少 1 个 mapped 特性 → 抓证据 → 清理 → 确认清理后证据仍在**。未执行过的是草稿，不是交付物；代码变更后同步更新地图。
 
-### 4.6 安装自检
+### 4.7 安装自检
 
 ```bash
 test -f SKILL.md && echo "protocol: OK"
+test -s templates/bootstrap-roles.md && echo "bootstrap: OK"
 test -s templates/dispatch-card.md && echo "dispatch card: OK"
 test -s templates/decisions.tsv && echo "decisions.tsv: OK"
 test -s templates/verify-app-index.md && echo "verify-<app> skeleton: OK"
@@ -167,7 +206,7 @@ test -s examples/decisions-首轮实跑.tsv && echo "real-run evidence: OK"
 orca bot item list >/dev/null 2>&1 && echo "orca CLI: OK" || echo "orca CLI: absent (degraded mode)"
 ```
 
-判定标准：能按模板写出含**可观测完成判据**的分派卡，并指定一名非实现者做验证。
+判定标准：能跑 `orca bot list` 确认三者分离（或按 Step 0 补齐），并按模板写出含**可观测完成判据**的分派卡。
 
 ---
 
@@ -178,6 +217,8 @@ orca bot item list >/dev/null 2>&1 && echo "orca CLI: OK" || echo "orca CLI: abs
 ### 5.1 分层
 
 ```
+Step 0 角色层  查现有 Bot → 提议补建或起一次性 worker → 三者分离
+  │ Ready
 L0 契约层    目标 + 完成判据 + 权限三栏 + 证据落点  → 分派卡
   │ Frame
 L1 调度层    Chief / 协调者：分派、续做、串行合并队列
@@ -228,6 +269,10 @@ DRAFT → FRAMED → FANNED_OUT → VERIFYING → MERGING → WRITTEN_BACK → C
 ## 6. 完整流程
 
 逐步命令、输入输出与失败处理见 [`docs/WORKFLOW.md`](docs/WORKFLOW.md)。
+
+### 步骤 0 · Bootstrap
+
+先跑 `orca bot list`，对照 §角色矩阵标出缺位；按需 `orca bot create --offer`（需库主确认）或 `orca orchestration worker-start` 起一次性 worker。**协调者、实现者、独立验证者三者分离，独立验证者无降级**；未就绪不派工。详见 `templates/bootstrap-roles.md`。
 
 ### 步骤 1 · Frame
 
@@ -322,6 +367,7 @@ python3 05_运转/自动化/scripts/build_bootstrap.py --all
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | L0–L7 分层、组件契约、角色矩阵、数据流、状态机 |
 | [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | 六步逐步操作、命令、出口条件、失败处理与检查清单 |
 | [`docs/PACKAGE-MANIFEST.md`](docs/PACKAGE-MANIFEST.md) | 可复用组合包清单与三步上手 |
+| [`templates/bootstrap-roles.md`](templates/bootstrap-roles.md) | Step 0 最小建队：查现有 Bot、提议补建、一次性 worker 替代、验收清单 |
 | [`templates/dispatch-card.md`](templates/dispatch-card.md) | 分派卡骨架 |
 | [`templates/decisions.tsv`](templates/decisions.tsv) | 追加式决策轨迹表头 |
 | [`templates/verify-app-index.md`](templates/verify-app-index.md) | `verify-<app>` 与特性地图骨架 |
@@ -345,7 +391,7 @@ build_bootstrap.py --all   → 四角色全部在 token 预算内
 ## 9. 边界与常见问题
 
 - **单 Bot 一次能做完的小改要不要用？** 不需要。本协议只针对跨角色、需要独立验证和合并队列的交付。
-- **没有 Orca 能用吗？** 可以降级使用：保留分派卡、隔离写路径、独立验证、串行合并与第 6 步结构固化，把调度命令换成所用环境的等价操作。
+- **没有这些 Bot / 没有 Orca 能用吗？** 可以。按 Step 0 用 `orca bot create --offer` 提议补建常驻角色，或用 `worker-start` 起一次性 worker；没有 Orca 则在所用平台指派三个独立角色 / 会话，保持写路径隔离、独立验证、串行合并三条不变。
 - **没有记忆工厂能用吗？** 可以。Writeback 降级为「变更提案 + 人工审批」。
 - **能不能自动合并 / 自动对外发布？** 不能。这两项永久在「需人工确认」或「禁止」栏，需库主明确授权。
 - **为什么不把外部范例的战绩数字写进来？** 未在本机复核的数字不构成承诺；本包只写可复跑的机制和真实执行证据。

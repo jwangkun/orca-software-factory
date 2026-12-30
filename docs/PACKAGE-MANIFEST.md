@@ -15,11 +15,12 @@
 | `examples/decisions-首轮实跑.tsv` | 7 行真实决策轨迹样本 | 照格式写自己的轨迹 |
 | `references/SKILL-protocol-v1.md` | 本轮协议原版快照 | 对照迭代、看改了什么 |
 
-## 三步上手
+## 四步上手
 
-1. 复制 `templates/dispatch-card.md` 填 Frame 四件事；权限边界照抄 `SKILL.md` 权限表，不自己放宽。
-2. 分派 worker（独立 worktree / 独立输出路径）；代码仓按 `templates/verify-app-index.md` 建 `verify-<app>` 并端到端自证。
-3. 由非实现者验真、Chief 串行合并、重复纠正走 `signal → proposal → 库主/授权代审 → canonical`；长任务同步追加 `decisions.tsv`。
+1. 先跑 `orca bot list`，按 `templates/bootstrap-roles.md` 确认协调者 / 实现者 / 独立验证者三者分离；缺位则 `orca bot create --offer`（需库主确认）或起一次性 worker。
+2. 复制 `templates/dispatch-card.md` 填 Frame 四件事；权限边界照抄 `SKILL.md` 权限表，不自己放宽。
+3. 分派 worker（独立 worktree / 独立输出路径）；代码仓按 `templates/verify-app-index.md` 建 `verify-<app>` 并端到端自证。
+4. 由非实现者验真、Chief 串行合并、重复纠正走 `signal → proposal → 库主/授权代审 → canonical`；长任务同步追加 `decisions.tsv`。
 
 ## 验收（本包自称可复用的依据）
 
