@@ -36,7 +36,8 @@
         "prompts/vault/orca-software-factory",
         "references/obsidian/policy.md",
         "references/obsidian/guidance",
-        "prompts/core/autonomy-loop"
+        "prompts/core/autonomy-loop",
+        "prompts/core/size-routing"
       ],
       "on_demand": [
         "prompts/pstack/skills/bro",
@@ -110,7 +111,8 @@
         "prompts/pstack/skills/tdd",
         "prompts/pstack/skills/typescript-best-practices",
         "prompts/upstream/how",
-        "prompts/upstream/noodle/skills/execute"
+        "prompts/upstream/noodle/skills/execute",
+        "prompts/core/size-routing"
       ],
       "on_demand": [
         "prompts/pstack/skills/arena",
@@ -185,7 +187,8 @@
         "prompts/vault/vault-lint",
         "prompts/upstream/noodle/skills/adversarial-review",
         "prompts/upstream/noodle/skills/quality",
-        "prompts/upstream/noodle/skills/testing"
+        "prompts/upstream/noodle/skills/testing",
+        "prompts/core/size-routing"
       ],
       "on_demand": [
         "prompts/pstack/docs/guide/06-verify-and-ship.md",
@@ -322,7 +325,8 @@
         "prompts/upstream/devflow/assets/workflow-state-template.json",
         "prompts/upstream/devflow/assets/sub-developer-prompt.md",
         "prompts/upstream/devflow/skills/brainstorming",
-        "prompts/upstream/devflow/skills/tech-design"
+        "prompts/upstream/devflow/skills/tech-design",
+        "prompts/core/size-routing"
       ],
       "auto": [
         "方案评审与边界判断"
@@ -358,7 +362,8 @@
         "prompts/upstream/noodle/skills/refine",
         "prompts/upstream/noodle/skills/frontend-design",
         "prompts/upstream/noodle/skills/interaction-design",
-        "prompts/upstream/devflow/commands/analyze-requirement.md"
+        "prompts/upstream/devflow/commands/analyze-requirement.md",
+        "prompts/core/size-routing"
       ],
       "auto": [
         "产出 spec / PRD / UX 决策"

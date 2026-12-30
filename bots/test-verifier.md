@@ -3,7 +3,7 @@
 > 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 再重跑生成器。
 > 角色层：**independent-verifier** ｜ 不可兼任：implementer
 
-## 必装 Prompt（core，16 项）
+## 必装 Prompt（core，17 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -23,6 +23,7 @@
 | `adversarial-review` | `prompts/upstream/noodle/skills/adversarial-review` | - |
 | `quality` | `prompts/upstream/noodle/skills/quality` | Post-cook quality gate. Reviews completed cook work for correctness, scope disci |
 | `testing` | `prompts/upstream/noodle/skills/testing` | Test-driven development workflow for Noodle. Use when testing changes, writing |
+| `size-routing` | `prompts/core/size-routing` | Phase 0 · 复杂度分流（Size Routing） |
 
 ## 按需 Prompt（on_demand，15 项）
 

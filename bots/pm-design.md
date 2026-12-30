@@ -15,7 +15,7 @@
 | `technical-writing` | `prompts/pstack/skills/technical-writing` | Layered technical-writing standard: Diátaxis structure, Google developer style s |
 | `design-buddy` | `prompts/vault/design-buddy` | 给封面、配图、图表定尺寸、图型、字号与配色，出图后归档到素材库并做可读性验收。管『图能不能用』，不管『图好不好看』。 |
 
-## 按需 Prompt（on_demand，9 项）
+## 按需 Prompt（on_demand，10 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -28,6 +28,7 @@
 | `frontend-design` | `prompts/upstream/noodle/skills/frontend-design` | Create distinctive, production-grade frontend interfaces with high design qualit |
 | `interaction-design` | `prompts/upstream/noodle/skills/interaction-design` | Design and implement microinteractions, motion design, transitions, and user fee |
 | `analyze-requirement.md` | `prompts/upstream/devflow/commands/analyze-requirement.md` | analyze-requirement.md |
+| `size-routing` | `prompts/core/size-routing` | Phase 0 · 复杂度分流（Size Routing） |
 
 ## 权限边界
 

@@ -3,7 +3,7 @@
 > 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 再重跑生成器。
 > 角色层：**implementer** ｜ 不可兼任：independent-verifier
 
-## 必装 Prompt（core，18 项）
+## 必装 Prompt（core，19 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -25,6 +25,7 @@
 | `typescript-best-practices` | `prompts/pstack/skills/typescript-best-practices` | TypeScript best practices. Use when reading or editing any .ts or .tsx file. |
 | `how` | `prompts/upstream/how` | Explain how something works in this codebase by exploring code and producing a c |
 | `execute` | `prompts/upstream/noodle/skills/execute` | - |
+| `size-routing` | `prompts/core/size-routing` | Phase 0 · 复杂度分流（Size Routing） |
 
 ## 按需 Prompt（on_demand，34 项）
 

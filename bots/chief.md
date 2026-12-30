@@ -3,7 +3,7 @@
 > 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 再重跑生成器。
 > 角色层：**coordinator** ｜ 不可兼任：implementer, independent-verifier
 
-## 必装 Prompt（core，19 项）
+## 必装 Prompt（core，20 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -26,6 +26,7 @@
 | `policy.md` | `references/obsidian/policy.md` | policy.md |
 | `guidance` | `references/obsidian/guidance` | 参考资产 / 规则 |
 | `autonomy-loop` | `prompts/core/autonomy-loop` | 无人值守循环契约（Autonomy Loop） |
+| `size-routing` | `prompts/core/size-routing` | Phase 0 · 复杂度分流（Size Routing） |
 
 ## 按需 Prompt（on_demand，29 项）
 

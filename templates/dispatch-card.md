@@ -3,8 +3,12 @@
 ## 0. 身份与来源
 - 工单来源：`<tapd | github-issues | linear | jira | gitlab-issues | manual>`，条目：`<id>`，链接：`<url>`
 - 仓库 / 分支 / 主分支：`<repo url>` / `feature/<id>-<slug>` / `main`
-- 任务等级：`small | medium | large`（small 走单人闭环；medium/large 走多角色）
-- 谁判：独立验证者 `<bot>`；实现者不得判通过
+- **复杂度分级（Phase 0 判定）**：`size_class = small | medium | large`
+  - `small`：≤5 文件局部改动、可快速回滚、无数据影响 → 仅拉 Chief + 实现者（solo）+ Test&Verifier（单特性轻量独立核验）；不拉 PM&Design / Architect / PR 评审
+  - `medium`：6–15 文件或单服务联动 → 拉需求澄清 + 方案 + 实现 + 独立验证 + 第二复核
+  - `large`：跨模块/服务、协议/schema/权限/迁移或拿不准 → 全角色 + 运维管家 + 库主审批节点 + 决策轨迹
+  - 溢出规则：solo 超过 5 文件、自检失败 ≥2 次或影响面扩大 → 回滚改动、`SOLO_overflow`，强制重判为 medium/large
+- 谁判：独立验证者 `<bot>`；实现者不得判通过（small 也不降级）
 
 ## 1. Frame（写死四件事，缺一不进下一步）
 - 目标：`<一句话，不写「优化一下」>`
@@ -13,10 +17,10 @@
   - L2 合并：`<ff-only 合入 main 并推送，禁止 force>`
   - L3 部署与线上验证：`<drift check + 真实 URL 200（跟随 30x），本地 build ≠ 已发版>`
   - L4 回写与通知：`<工单状态 resolved + 完成评论 + 通知通道>`
-- 权限边界：
+- 权限边界（含人类审批分工，见 README §5）：
   - 自动：只读检查、独立 worktree 写入、本地测试、写 signals、取证
-  - 需库主确认：合并主分支、改规则/画像/canonical、改 automation prompt、生产部署、数据库迁移、登录支付
-  - 禁止：对外发布、force push、reset --hard、删他人提交、写密钥进产物、无证合并
+  - 需对应人类角色确认：产品/业务方（需求与验收边界）、架构/技术负责人（方案与协议）、库主（合并主分支、改规则/画像/canonical、改 automation prompt）、运维/安全负责人 + 库主（生产部署、数据库迁移、登录支付、灰度回滚）
+  - 禁止：对外发布、force push、reset --hard、删他人提交、写密钥进产物、无证合并；审批人不得是执行者本人，冲突升级按 `decisions.tsv` 留痕
 - 证据落地：`artifacts/verify-<date>/`（截图/录屏/响应体/日志 + sha256 manifest + 复跑命令）
 
 ## 2. Fan out

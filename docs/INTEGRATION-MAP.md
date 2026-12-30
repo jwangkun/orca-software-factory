@@ -43,3 +43,8 @@
 2. **记忆工厂治理链**：`signal → proposal → review → canonical → bootstrap → lint`，提议者不自审，guidance 仅库主批（来自 `references/obsidian/policy.md` 与 `_SOP.md`）。
 3. **机器闸门**：`vault_lint.py --quiet`、`check_refs.py`、`kb_lint.py --limit 0` 与 `scripts/verify-repo.sh`（零无归属 Skill、独立验证者分离、密钥扫描）。
 4. **证据格式统一**：所有来源（Linear / TAPD / Items / 手工）都落到同一份分派卡 + 验证证据 + `decisions.tsv`。
+
+## 复杂度分流（Phase 0 → 路由）
+
+- `prompts/core/size-routing/PROMPT.md`：按改动量 / 影响模块 / 风险判 `small / medium / large`；small 走 SOLO 旁路（Chief + 实现者 + Test&Verifier，≤5 文件，不拉 PM / Architect / PR 评审），medium/large 走 multi + 库主审批节点；SOLO 溢出回滚并强制重判。
+- 保守规则：拿不准判大；登录、支付、迁移、权限、对外接口不得判 small；独立验证不随档位降级。

@@ -1,12 +1,14 @@
 ---
 name: orca-software-factory
-description: "Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决策轨迹、验证证据与 signal/proposal。"
+description: "Orca 企业级人机协作软件工厂协议：把多人与多 bot 的协作从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决策轨迹、验证证据与 signal/proposal。"
 when_to_use: "用户说『派给团队做』『多 bot 并行』『无人值守跑完并合并』『把这次教训固化下来』，或一个任务要跨 FullStack 工程师 / Test&Verifier / Chief / 运维管家两个以上角色时"
 ---
 
 # orca-software-factory · Orca 软件工厂协议
 
 这套协议直接跑在现有 Orca 多 Bot 体系之上：不新增调度层、不新建 Bot、不改 Bot SOUL 与自动化 prompt；用 `orca orchestration worker-start/send` 做分派、已有 Bot 做角色、记忆工厂做长期固化。
+
+定位是**企业级的人与 Agent 复杂交互系统**，同时覆盖三类协作：人与人（产品/架构/研发/测试/运维/业务方与审批人的分工与裁决）、人与 Agent（多人共用 Chief 单一编排面，按职责分流输入与审批）、多人与多 Agent（按复杂度分流角色、并行隔离执行、串行合并与审计）。不是单人指挥一群 Bot，也不是一个 Agent 单打独斗。
 
 ## 包内导航（可复用组合）
 
@@ -19,6 +21,7 @@ when_to_use: "用户说『派给团队做』『多 bot 并行』『无人值守�
 - 上游核查与整合方案：`docs/UPSTREAM-REPOS.md`、`docs/INTEGRATION-PLAN.md`、`docs/PROMPT-ARCHITECTURE.md`
 - Obsidian 笔记：`references/obsidian/notes/`（3 篇）与 `references/obsidian/`（规则 / SOP / 模板 / 脚本）
 - 适配器：`adapters/`（任务源 TAPD/GitHub/Jira/Linear/GitLab、代码仓 GitHub/GitLab/私有、通知通道与能力矩阵、部署漂移与证据落盘）
+- 复杂度分流：`prompts/core/size-routing/PROMPT.md`（Phase 0 判 `small/medium/large`，按档位拉角色，solo 溢出回滚升级；小需求不拉重型角色，独立验证不降级）
 - 无人值守循环：`prompts/core/autonomy-loop/PROMPT.md`、`adapters/lib/run-autodev.sh`、`templates/briefing.md`、`templates/deploy.spec.json`
 
 适用边界：代码仓、自动化流程、知识库批量整理、跨 bot 交付。不适用：单 bot 一次能做完的小改、纯问答、需人工拍板的对外动作。

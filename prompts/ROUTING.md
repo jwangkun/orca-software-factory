@@ -18,6 +18,7 @@
 | `prompts/core/memory-loop` | Chief, Suport Team（核心） | 记忆回流（Memory Loop） |
 | `prompts/core/orca-factory` | Chief, FullStack 工程师, Suport Team（核心） | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决策轨迹、验证证据与 signal/proposal。 |
 | `prompts/core/overnight` | Chief, 运维管家（核心） | Overnight / 无人值守契约 |
+| `prompts/core/size-routing` | Chief, FullStack 工程师, Test&Verifier, Architect, PM&Design（核心） | Phase 0 · 复杂度分流（Size Routing） |
 | `prompts/core/verify-gate` | Test&Verifier, PR 评审（核心） | 验证铁律（Verify Gate） |
 | `prompts/pstack/docs/guide/06-verify-and-ship.md` | Test&Verifier（按需） | 06-verify-and-ship.md |
 | `prompts/pstack/skills/architect` | Architect（核心） | Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills i |
@@ -137,11 +138,11 @@
 
 ## 统计
 
-- 条目总数：**125**
-- 已分配给 9 个 Bot：**118**
+- 条目总数：**126**
+- 已分配给 9 个 Bot：**119**
 - 正本去重后的参考副本（不分配）：**7**
 - 无归属：**0**
-- 每 Bot 核心包数：Chief 19、FullStack 工程师 18、Test&Verifier 16、PR 评审 7、Bug 调查 7、Architect 9、PM&Design 7、运维管家 7、Suport Team 6
+- 每 Bot 核心包数：Chief 20、FullStack 工程师 19、Test&Verifier 17、PR 评审 7、Bug 调查 7、Architect 9、PM&Design 7、运维管家 7、Suport Team 6
 
 ## 安装位置
 

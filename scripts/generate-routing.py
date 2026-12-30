@@ -156,7 +156,7 @@ def gen_index():
 
 | 分区 | 说明 | 来源 / 许可 |
 | --- | --- | --- |
-| `core/` | Orca 原生：主协议、验证铁律、Correct 阶梯、记忆回流、夜班契约、无人值守循环 | 本仓库，MIT |
+| `core/` | Orca 原生：主协议、复杂度分流、验证铁律、Correct 阶梯、记忆回流、夜班契约、无人值守循环 | 本仓库，MIT |
 | `pstack/` | 60 Skill（24 原则 + 36 技能）+ 2 subagent + 10 篇 Guide + README + MIT LICENSE | `cursor/plugins/pstack` v0.15.51，MIT，Lauren Tan |
 | `upstream/noodle/` | 29 个执行期 Skill、4 adapters、hooks、文档 | `poteto/noodle` v0.1.5，MIT |
 | `upstream/brainmaxxing/` | 6 个记忆 Skill、2 hooks、起始 `brain/` | `poteto/brainmaxxing`，MIT |
