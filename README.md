@@ -54,7 +54,7 @@ Chief（协调角色）读到后按 `SKILL.md` 开工：先写分派卡，再分
 ### 1.3 适用范围与不适用
 
 - **适用**：代码仓开发、自动化流程改造、知识库批量整理、需要跨 2 个以上角色协作且有明确完成判据的交付。
-- **不适用**：单 Bot 一次能做完的小改、纯问答、对外发布、报价与定价（这些必须人工确认，不自动执行）。
+- **不适用**：单 Bot 一次能做完的小改、纯问答、需人工拍板的对外动作。
 
 ### 1.4 不承诺什么
 
@@ -202,7 +202,6 @@ orca bot item list >/dev/null 2>&1 && echo "orca CLI: OK" || echo "orca CLI: not
 | 实现 | FullStack 工程师 / 专项 worker | 独立 worktree 写权限 | 代码 / 文档 + `PASS/ISSUES/BLOCKED` 回报 |
 | 独立验证 | Test&Verifier + PR 评审 | 拒绝权（**不得由实现者兼任**） | 真实验证证据、闸门结果 |
 | 运维与部署校验 | 运维管家 | 环境检查 | 部署漂移对账结果 |
-| 内容与运营执行 | 内容创作官 | 运营侧执行（协调者不持有执行） | 选题 / 发布 / 复盘产物 |
 | 长期记忆回流 | Chief（curator）→ 库主审批 | 仅写 signal / proposal，不改 canonical | 新卡、审阅记录、bootstrap |
 
 ### 3.4 核心组件契约
@@ -226,7 +225,7 @@ orca bot item list >/dev/null 2>&1 && echo "orca CLI: OK" || echo "orca CLI: not
 
 **`verify-<app>` 六节契约**：Launch（精确启动命令 + ready 判据 + teardown）、Doctor（只读检查）、Drive（稳定句柄，不用坐标/tab 顺序）、Evidence（抓什么、存哪、副作用一并验证）、Cleanup（只杀自己启动的实例，保留证据）、Helpers（可执行脚本与调用命令）。特性地图每篇四节：`Sub-features` / `How to get to it (user POV)` / `Driving it with <harness>` / `Gotchas`。种子数据不满足前置条件时**报告失败原因，不许弱化判据让 journey 通过**。
 
-**记忆回流契约**：缺口 / 矛盾 / 摩擦 / 过期 → 追加 signal（不改 canonical）；新增或修改 canonical → 写 proposal → 非提议者审阅（guidance / 对外口径 / 报价只能库主批）→ 六步发布 → 重建 bootstrap + lint。
+**记忆回流契约**：缺口 / 矛盾 / 摩擦 / 过期 → 追加 signal（不改 canonical）；新增或修改 canonical → 写 proposal → 非提议者审阅（guidance 类只能库主批）→ 六步发布 → 重建 bootstrap + lint。
 
 ### 3.5 数据流与状态机
 
@@ -322,9 +321,9 @@ build_bootstrap.py --all   → 四角色全部在 token 预算内
 
 | 自动（可逆、不对外） | 需人工确认 | 禁止 |
 | --- | --- | --- |
-| 读文件、查清单、只读检查、dry-run、写自己的 notes / signals | 合并到主分支、改规则 / 画像 / canonical 记忆、改自动化 prompt、启用无人值守发布或合并 | 对外发布、报价与定价、批量删除、动 `.obsidian/`、写客户名或密钥进 vault、`git push` |
+| 读文件、查清单、只读检查、dry-run、写自己的 notes / signals | 合并到主分支、改规则 / 画像 / canonical 记忆、改自动化 prompt、启用无人值守发布或合并 | 对外发布、群发外部消息、批量删除、动 `.obsidian/`、写密钥进 vault 或配置、`git push` |
 
-`never-block-on-the-human` 的边界：可逆工作不停下来问「要不要做」；不可逆动作（force-push、删生产数据、发外部消息、改对外口径）仍必须确认。**时长不是完成条件**。
+`never-block-on-the-human` 的边界：可逆工作不停下来问「要不要做」；不可逆动作（force-push、删生产数据、发外部消息）仍必须确认。**时长不是完成条件**。
 
 ### 6.2 六条质量闸门（命中就停下来问人）
 
@@ -346,4 +345,4 @@ build_bootstrap.py --all   → 四角色全部在 token 预算内
 - 机制来源：poteto / pstack（`correct`、`show-me-your-work`、`reflect`、`create-verification-skill`、`maintain-verification-skill`、`swarm`、`arena` 与 24 条 `principle-*`），只取机制，不取未在本机验证的结论。
 - 落地宿主：Orca 的 `orchestration worker-start/send`、`automations`、`bot item`，以及 Obsidian 记忆工厂的 `signal → proposal → review → canonical` 四层。
 - 已排除：上游独立调度器 `noodle`（本地版本过时、示例模型 ID 失效）、夜班战绩数字、虚构公司示例。
-- 许可：MIT。复用时请保留来源说明；不要把任何密钥、令牌、口令、内网 IP 或客户名写入产物。
+- 许可：MIT。复用时请保留来源说明；不要把任何密钥、令牌、口令或内网 IP 写入产物。

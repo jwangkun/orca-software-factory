@@ -15,7 +15,7 @@ when_to_use: "用户说『派给团队做』『多 bot 并行』『无人值守�
 - 首轮真跑样本：`examples/首轮实跑-2026-12-30.md`、`examples/decisions-首轮实跑.tsv`
 - 协议原版快照：`references/SKILL-protocol-v1.md`
 
-适用边界：代码仓、自动化流程、知识库批量整理、跨 bot 交付。不适用：单 bot 一次能做完的小改、纯问答、对外发布与报价（必须库主确认）。
+适用边界：代码仓、自动化流程、知识库批量整理、跨 bot 交付。不适用：单 bot 一次能做完的小改、纯问答、需人工拍板的对外动作。
 
 ## 角色映射（用现有资产，不发明新实体）
 
@@ -26,7 +26,6 @@ when_to_use: "用户说『派给团队做』『多 bot 并行』『无人值守�
 | 实现 | FullStack 工程师 / 迁移或专项 worker | 每任务一个独立 worktree 或 dispatch，不共享写目录 |
 | 独立验证 | Test&Verifier + PR 评审 | **不得由写这段代码的同一角色判通过** |
 | 运维与部署校验 | 运维管家 | 部署漂移对账、环境检查 |
-| 内容与运营执行 | 内容创作官 | 选题、发布、AI 变现运营侧（Chief 不持有执行） |
 | 长期记忆回流 | Chief（curator）→ 库主审批 | `00_底座/记忆工厂/_SOP.md` §3–4 |
 
 ## 输入
@@ -71,7 +70,7 @@ Chief 按队列逐个合并，一次只落一个 worktree；合并前重跑验�
 ### 5. Writeback：回流记忆（产出：signal → proposal → canonical）
 
 - 发现缺口 / 矛盾 / 摩擦 / 过期 → 追加 `00_底座/记忆工厂/signals/YYYY-MM/SIG-…`（只追加，不改 canonical）。
-- 要新增或修改 facts / skills / guidance / decisions → 写 `proposals/PROP-…`，由库主审阅；Chief 不自审，guidance / 对外口径 / 报价只能库主批。
+- 要新增或修改 facts / skills / guidance / decisions → 写 `proposals/PROP-…`，由库主审阅；Chief 不自审，guidance 类只能库主批。
 - 批准后按 `_SOP.md` §4 六步发布，并跑 `build_bootstrap.py --all` 与 `vault_lint.py --quiet`。
 
 ### 6. Correct：重复纠正固化为结构（产出：闸门或脚本，不是又一段提醒）
@@ -82,9 +81,9 @@ Chief 按队列逐个合并，一次只落一个 worktree；合并前重跑验�
 
 | 自动（可逆、不对外） | 需库主确认 | 禁止 |
 | --- | --- | --- |
-| 读文件、查清单、跑只读检查、dry-run、写本 bot 自己的 notes / signals | 合并到主分支、改 rule / 画像 / canonical 记忆、改自动化 prompt、启用无人值守发布或合并 | 对外发布、报价与定价、批量删除、动 `.obsidian/`、写客户名或密钥进 vault、`git push` |
+| 读文件、查清单、跑只读检查、dry-run、写本 bot 自己的 notes / signals | 合并到主分支、改 rule / 画像 / canonical 记忆、改自动化 prompt、启用无人值守发布或合并 | 对外发布、群发外部消息、批量删除、动 `.obsidian/`、写密钥进 vault 或配置、`git push` |
 
-补充 `never-block-on-the-human` 的边界：可逆工作不停下来问「要不要做」；不可逆动作（force-push、删生产数据、发外部消息、改对外口径）仍必须确认。时长不是完成条件（「跑了半小时」不等于「做完了」）。
+补充 `never-block-on-the-human` 的边界：可逆工作不停下来问「要不要做」；不可逆动作（force-push、删生产数据、发外部消息）仍必须确认。时长不是完成条件（「跑了半小时」不等于「做完了」）。
 
 ## 输出
 
@@ -109,7 +108,7 @@ Chief 按队列逐个合并，一次只落一个 worktree；合并前重跑验�
 - **装新调度层解决已存在的问题**：noodle 是 Cursor 生态的独立调度器，本机 push 停留在 2026-03-19；Orca 已有 `orchestration worker-start/send` 与 `automations`，新增一层只会多一个故障点。
 - **把 pstack 全套照搬**：`setup-pstack` 的模型预算选择、夜班 prompt 的战绩数字、verification-skill-example 的虚构公司都未经本机验证；只取机制，不取未验证结论。
 - **把绿 CI 当授权合并**：完成条件由真实产物与独立验证决定，不由时长或颜色决定。
-- **Chief 亲自接执行任务**：Chief 是协调与闸门角色；运营、代码、体检分别归内容创作官、FullStack 工程师/worker、Test&Verifier。
+- **Chief 亲自接执行任务**：Chief 是协调与闸门角色；实现、独立验证、体检分别归 FullStack 工程师/worker、Test&Verifier、运维管家。
 - **重复纠正只写进对话**：下一轮一定重犯；写 signal 或做结构闸门。
 - **在 `plugins/cache/` 里改 pstack**：缓存会被升级覆盖；要改只改自己的 `02_方法/Skill/` 副本。
 - **写记忆时顺手改 canonical**：curator 只发 proposals，提议者不自审。

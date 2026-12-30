@@ -84,7 +84,7 @@ orca bot item show <n>
 
 发布六步（源自 `_SOP.md` §4）：写卡片 → proposal `published` + 旧条目 `superseded` → signal `resolved` + `resolves` → 更新 `_索引.md` → 追加 `_变更日志.md` → 跑 `build_bootstrap.py --all` 与 `vault_lint.py --quiet`。
 
-审批约束：**提议者不能自审**；guidance、对外口径、报价类只能库主本人批；只有得到库主授权才代审普通条目。
+审批约束：**提议者不能自审**；guidance 类只能库主本人批；只有得到库主授权才代审普通条目。
 
 没有记忆工厂的仓库把本层降级为「变更提案 + 人工审批」，其余五步不受影响。
 
@@ -129,7 +129,6 @@ orca bot item show <n>
 | 实现 | FullStack 工程师 / 专项 worker | — | 分派卡 | 代码 / 文档 + 三态回报 + 证据 |
 | 独立验证 | Test&Verifier / PR 评审 | **禁止** | 实现产物 + `verify-<app>` | 验证证据、闸门结果 |
 | 运维校验 | 运维管家 | 否 | 部署与环境 | 漂移对账 |
-| 内容与运营执行 | 内容创作官 | — | 选题与运营目标 | 内容 / 发布 / 复盘（协调者不持有执行） |
 | 记忆回流 | Chief（curator）→ 库主 | 否（提议者不自审） | 缺口、矛盾、重复纠正 | signal / proposal / canonical 更新 |
 
 ## 5. 数据流
@@ -174,9 +173,9 @@ orca bot item show <n>
 
 | 自动（可逆、不对外） | 需人工确认 | 禁止 |
 | --- | --- | --- |
-| 读文件、查清单、只读检查、dry-run、写自己的 notes / signals | 合并到主分支、改规则 / 画像 / canonical 记忆、改自动化 prompt、启用无人值守发布或合并 | 对外发布、报价与定价、批量删除、动 `.obsidian/`、写客户名或密钥进 vault、`git push` |
+| 读文件、查清单、只读检查、dry-run、写自己的 notes / signals | 合并到主分支、改规则 / 画像 / canonical 记忆、改自动化 prompt、启用无人值守发布或合并 | 对外发布、群发外部消息、批量删除、动 `.obsidian/`、写密钥进 vault 或配置、`git push` |
 
-`never-block-on-the-human` 的边界：可逆工作不停下来问「要不要做」；不可逆动作（force-push、删生产数据、发外部消息、改对外口径）仍必须确认。
+`never-block-on-the-human` 的边界：可逆工作不停下来问「要不要做」；不可逆动作（force-push、删生产数据、发外部消息）仍必须确认。
 
 ## 8. 扩展点
 

@@ -128,7 +128,7 @@ Drive 用稳定句柄（ARIA label / data 属性 / 路由 / 命令提示串）�
 **操作**：
 1. 追加 `00_底座/记忆工厂/signals/YYYY-MM/SIG-YYYY-MM-DD-<kind>-<slug>.md`（只追加，不改 canonical）。
 2. 要新增或修改 facts / skills / guidance / decisions → 写 `00_底座/记忆工厂/proposals/PROP-YYYY-MM-DD-NN-<slug>.md`，写全卡片正文、依据与影响面；提议者不自审。
-3. 由库主审阅；只有得到库主授权才由 Chief 代审普通条目；guidance / 对外口径 / 报价只能库主本人批。
+3. 由库主审阅；只有得到库主授权才由 Chief 代审普通条目；guidance 类只能库主本人批。
 4. 批准后按 `_SOP.md` §4 六步串行发布：
    - 写 canonical 卡片（新卡 `supersedes: <旧id>`；旧卡 `status: superseded`、`supersedes: null`、`pinned: false`）
    - proposal `status: published`，写审阅记录 `reviews/REV-…`
@@ -173,7 +173,7 @@ Drive 用稳定句柄（ARIA label / data 属性 / 路由 / 命令提示串）�
 | 步 | 实际动作 | 证据 |
 | --- | --- | --- |
 | 1 Frame | 按 owner「沉淀 + 强烈整合优化 + 用起来 + 打包可复用」写权限表与 done predicate | `SKILL.md` 权限表 |
-| 2 Fan out | 5 张内容卡审阅交接内容创作官（独立 Home Chat，不改既有卡片） | `msg_88861261ad21`、item 6 |
+| 2 Fan out | 按独立输出路径交接专项执行者（独立 Home Chat，不改既有文件） | `msg_88861261ad21`、item 6 |
 | 3 Verify | 三套 linter + bootstrap 重建；`decisions.tsv` 7 行逐条对应真实动作 | `examples/decisions-首轮实跑.tsv` |
 | 4 Merge | 三条事实修订按 SOP §4 六步串行发布；当场修 `INDEX-PINNED` 并重跑至 ERROR 0 | `_变更日志.md` |
 | 5 Writeback | 缺口 signal → PROP-2026-12-30-01 → owner 授权代审 → 新卡 + 旧卡 superseded + 索引 + bootstrap | `REV-PROP-2026-12-30-01.md` |

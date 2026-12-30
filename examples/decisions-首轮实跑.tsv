@@ -1,8 +1,10 @@
 ts	phase	decision	why	evidence	result
 2026-12-30T12:30:00+08:00	frame	选定 Orca 原生六步协议，不装 noodle、不建 Matcha bot	Orca 已有 worker-start/send、automations 与 Chief 协调角色，新增调度层只会多一个故障点	03_知识/人工智能/软件工厂/poteto软件工厂可复现手册.md	verified
-2026-12-30T12:35:00+08:00	fanout	5 张内容卡审阅交接给内容创作官，Chief 不代判	Owner 明确纠正 AI 变现与运营执行归运营 bot	orca item 3 e251; msg_88861261ad21	delivered
+2026-12-30T12:35:00+08:00	fanout	按独立输出路径交接专项执行者，Chief 不代判	Owner 明确纠正：执行任务不由 Chief 持有，交专项 bot	orca item 3 e251; msg_88861261ad21	delivered
 2026-12-30T12:40:00+08:00	verify	落 02_方法/Skill/orca-software-factory/SKILL.md 并跑 vault_lint/check_refs/kb_lint	vault_lint ERROR 0 / WARN 3（基线），check_refs 死链 0，kb_lint 过时 0	05_运转/自动化/reports/lint-20261230.md	PASS
 2026-12-30T12:45:00+08:00	verify	三条过期事实修订走 proposal→review→publish，不直改 canonical	Curator 提议者不自审；Owner 在 item 6 e265 授权 Chief 代审	reviews/REV-PROP-2026-12-30-01.md; _SOP.md §4	PASS
 2026-12-30T12:50:00+08:00	merge	按 SOP 六步发布并重建 bootstrap 四角色	所有角色在 token 预算内，INDEX-PINNED 由旧卡取消 pinned 修复	00_底座/记忆工厂/_变更日志.md; build_bootstrap.py --all	PASS
 2026-12-30T12:55:00+08:00	writeback	软件工厂硬约束写入 SKILL.md：代码仓必须建 verify-<app> 与特性地图	Owner 在 item 6 e265 选定；未启用无人值守合并权限	02_方法/Skill/orca-software-factory/SKILL.md §3	PASS
 2026-12-30T13:00:00+08:00	correct	把两次重复纠正（Chief 不持有执行、重复纠正须结构化）固化为权限表与第 6 步	第二次出现时按最高可行结构层处理，不再只写对话	02_方法/Skill/orca-software-factory/SKILL.md 权限表/第6步	PASS
+2026-12-30T13:10:00+08:00	verify	PROP-2026-12-30-02 发布后复跑四套闸门，修两处 ERROR 至 0	旧 F-content-status 误写 supersedes 新 id、决策索引漏列新 DEC 导致 MEM-SUPERSEDES 与 INDEX-MISSING	00_底座/记忆工厂/_变更日志.md; vault_lint.py --quiet; check_refs.py --quiet	PASS
+2026-12-30T13:15:00+08:00	writeback	公开发布 jwangkun/orca-software-factory：README + 安装教程 + 功能架构 + 详细流程	Owner 要求把整套工厂写成完整 README 发布到 GitHub；脱敏扫描通过，仅 LICENSE 保留署名	https://github.com/jwangkun/orca-software-factory; docs/ARCHITECTURE.md; docs/WORKFLOW.md	PASS
