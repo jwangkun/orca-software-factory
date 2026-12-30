@@ -124,6 +124,36 @@ Chief 是唯一的协调者与串行合并入口，不写业务代码，也不�
 
 按顺序执行，每步都有出口条件；不满足就停下或退回，不跨步推进。
 
+```mermaid
+flowchart TD
+  S1["1 入口与建队<br/>三角色分离 · 适配器演练"]
+  S2["2 取单与认领<br/>list 去重 → queue=implementing → 先留认领评论"]
+  D1{"3 需求判读<br/>描述 / 验收 / 复现齐备？"}
+  CLAR["回退发起人 · waiting_clarification<br/>澄清评论，最多 2 次"]
+  S4["4 Frame · 写分派卡<br/>目标 · L1–L4 判据 · 权限三栏 · 证据落点"]
+  S5["5 Fan out · 隔离实现（L1）<br/>派工单 + 文件白名单 · 不 commit/push"]
+  S6["6 Verify · 独立验证（L3）<br/>verify-app 真用户路径 · 线上真 200 · 证据落盘"]
+  D2{"PASS？"}
+  FIX["ISSUES / BLOCKED<br/>退回修复，≤3 次"]
+  S7["7 Merge · 串行合并（L2）<br/>合并前重验 → ff-only → 全量闸门"]
+  GATE{"需库主确认？"}
+  WAIT["waiting_confirmation<br/>等待批准后继续"]
+  S8["8 Writeback · 回写与通知（L4）<br/>resolved + 评论 + 通道通知"]
+  S9["9 Correct · 复盘固化<br/>结构 > lint/CI > 测试 > 文档<br/>或 signal → proposal → review → canonical"]
+  HARD["硬失败 · 通知人且不自动重试"]
+
+  S1 --> S2 --> D1
+  D1 -- "否" --> CLAR
+  CLAR -- "≤2 次继续澄清" --> D1
+  CLAR -- "超 2 次挂起" --> HARD
+  D1 -- "是" --> S4 --> S5 --> S6 --> D2
+  D2 -- "否" --> FIX --> S5
+  D2 -- "是" --> S7 --> GATE
+  GATE -- "是" --> WAIT --> S7
+  GATE -- "否" --> S8 --> S9
+  S9 -. "新闸门回灌验证层" .-> S6
+```
+
 1. **入口与建队** — 确认最小三角色（协调者 / 实现者 / 独立验证者）分离；确认任务源与代码仓适配器可用（`ORCA_ADAPTER_DRY_RUN=1` 先演练）。
 2. **取单与认领** — 适配器 `list` 拉取指派给我的未终结条目，与 `queue.json` 去重；被他人认领的跳过。选队首，写 `implementing`，**先留认领评论**（「已认领 + 打算怎么做」），再动手。
 3. **需求判读** — 描述不清、缺验收标准或复现步骤时，不猜测：回退给发起人并加澄清评论，状态置 `waiting_clarification`，最多询问 2 次，之后挂起并通知人工。
