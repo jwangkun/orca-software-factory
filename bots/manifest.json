@@ -35,7 +35,8 @@
         "prompts/vault/inbox-triage",
         "prompts/vault/orca-software-factory",
         "references/obsidian/policy.md",
-        "references/obsidian/guidance"
+        "references/obsidian/guidance",
+        "prompts/core/autonomy-loop"
       ],
       "on_demand": [
         "prompts/pstack/skills/bro",
@@ -53,7 +54,20 @@
         "prompts/upstream/brainmaxxing/review",
         "prompts/upstream/brainmaxxing/ruminate",
         "prompts/upstream/noodle/skills/noodle",
-        "prompts/upstream/noodle/skills/schedule"
+        "prompts/upstream/noodle/skills/schedule",
+        "adapters/README.md",
+        "adapters/notify/capabilities.json",
+        "adapters/tasks/sources.json",
+        "prompts/upstream/devflow/workflows/devflow.md",
+        "prompts/upstream/devflow/runtime/start-workflow.md",
+        "prompts/upstream/devflow/runtime/workflow-state-spec.md",
+        "prompts/upstream/devflow/rules/leader.md",
+        "prompts/upstream/devflow/agents/devflow-leader.md",
+        "prompts/upstream/devflow/rules/global.md",
+        "prompts/upstream/devflow/assets/devflow.defaults.yaml",
+        "prompts/upstream/devflow/assets/workflow-state-template.json",
+        "prompts/upstream/devflow/assets/sub-developer-prompt.md",
+        "prompts/upstream/devflow/skills/knowledge-distillation"
       ],
       "auto": [
         "只读检查",
@@ -109,7 +123,6 @@
         "prompts/pstack/skills/why",
         "prompts/upstream/brainmaxxing/plan",
         "prompts/upstream/brainmaxxing/reflect",
-        "prompts/upstream/tools/playwright.md",
         "prompts/upstream/noodle/skills/ast-grep",
         "prompts/upstream/noodle/skills/codex",
         "prompts/upstream/noodle/skills/commit",
@@ -125,7 +138,15 @@
         "prompts/upstream/noodle/skills/frontend-design",
         "prompts/upstream/noodle/skills/interaction-design",
         "prompts/upstream/noodle/skills/make-interfaces-feel-better",
-        "prompts/pstack/skills/unslop"
+        "prompts/pstack/skills/unslop",
+        "prompts/upstream/devflow/agents/devflow-developer.md",
+        "prompts/upstream/devflow/agents/devflow-solo-developer.md",
+        "prompts/upstream/devflow/rules/developer.md",
+        "prompts/upstream/devflow/rules/global.md",
+        "prompts/upstream/devflow/assets/devflow.defaults.yaml",
+        "prompts/upstream/devflow/assets/workflow-state-template.json",
+        "prompts/upstream/devflow/assets/sub-developer-prompt.md",
+        "prompts/upstream/devflow/skills/writing-plans"
       ],
       "auto": [
         "独立 worktree 写入",
@@ -161,8 +182,6 @@
         "prompts/pstack/skills/principle-sequence-verifiable-units",
         "prompts/pstack/skills/principle-test-behavior-not-implementation",
         "prompts/pstack/skills/why",
-        "prompts/upstream/tools/bombadil.md",
-        "prompts/upstream/tools/playwright.md",
         "prompts/vault/vault-lint",
         "prompts/upstream/noodle/skills/adversarial-review",
         "prompts/upstream/noodle/skills/quality",
@@ -176,7 +195,14 @@
         "prompts/upstream/brainmaxxing/reflect",
         "prompts/upstream/brainmaxxing/review",
         "prompts/upstream/verification-skill-example",
-        "prompts/upstream/verification-skill-example/.cursor/skills/verify-atlas"
+        "prompts/upstream/verification-skill-example/.cursor/skills/verify-atlas",
+        "prompts/upstream/devflow/agents/devflow-test-engineer.md",
+        "prompts/upstream/devflow/rules/tester.md",
+        "prompts/upstream/devflow/rules/global.md",
+        "prompts/upstream/devflow/assets/devflow.defaults.yaml",
+        "prompts/upstream/devflow/assets/workflow-state-template.json",
+        "prompts/upstream/devflow/assets/sub-developer-prompt.md",
+        "prompts/upstream/devflow/skills/agent-observability"
       ],
       "auto": [
         "只读复核",
@@ -211,7 +237,13 @@
         "prompts/pstack/skills/principle-build-the-lever",
         "prompts/pstack/skills/principle-laziness-protocol",
         "prompts/pstack/skills/principle-sequence-verifiable-units",
-        "prompts/pstack/skills/reflect"
+        "prompts/pstack/skills/reflect",
+        "prompts/upstream/devflow/agents/devflow-code-reviewer.md",
+        "prompts/upstream/devflow/rules/code-review.md",
+        "prompts/upstream/devflow/rules/global.md",
+        "prompts/upstream/devflow/assets/devflow.defaults.yaml",
+        "prompts/upstream/devflow/assets/workflow-state-template.json",
+        "prompts/upstream/devflow/assets/sub-developer-prompt.md"
       ],
       "auto": [
         "只读评审与风险清单"
@@ -282,7 +314,15 @@
         "prompts/pstack/skills/principle-model-the-domain",
         "prompts/pstack/skills/principle-sequence-verifiable-units",
         "prompts/pstack/skills/reflect",
-        "prompts/upstream/noodle/skills/refine"
+        "prompts/upstream/noodle/skills/refine",
+        "prompts/upstream/devflow/agents/devflow-architect.md",
+        "prompts/upstream/devflow/rules/architect.md",
+        "prompts/upstream/devflow/rules/global.md",
+        "prompts/upstream/devflow/assets/devflow.defaults.yaml",
+        "prompts/upstream/devflow/assets/workflow-state-template.json",
+        "prompts/upstream/devflow/assets/sub-developer-prompt.md",
+        "prompts/upstream/devflow/skills/brainstorming",
+        "prompts/upstream/devflow/skills/tech-design"
       ],
       "auto": [
         "方案评审与边界判断"
@@ -317,7 +357,8 @@
         "prompts/pstack/skills/reflect",
         "prompts/upstream/noodle/skills/refine",
         "prompts/upstream/noodle/skills/frontend-design",
-        "prompts/upstream/noodle/skills/interaction-design"
+        "prompts/upstream/noodle/skills/interaction-design",
+        "prompts/upstream/devflow/commands/analyze-requirement.md"
       ],
       "auto": [
         "产出 spec / PRD / UX 决策"
@@ -341,7 +382,8 @@
         "prompts/pstack/skills/blast-radius",
         "prompts/pstack/skills/principle-guard-the-context-window",
         "prompts/pstack/skills/principle-make-operations-idempotent",
-        "prompts/pstack/skills/show-me-your-work"
+        "prompts/pstack/skills/show-me-your-work",
+        "prompts/core/autonomy-loop"
       ],
       "on_demand": [
         "prompts/pstack/skills/ketchup",
@@ -351,7 +393,13 @@
         "prompts/pstack/skills/principle-never-block-on-the-human",
         "prompts/pstack/skills/principle-sequence-verifiable-units",
         "prompts/pstack/skills/reflect",
-        "prompts/pstack/skills/setup-pstack"
+        "prompts/pstack/skills/setup-pstack",
+        "adapters/README.md",
+        "adapters/notify/capabilities.json",
+        "prompts/upstream/kylin-autodev/README.md",
+        "prompts/upstream/kylin-autodev/source/automation/tapd-autodev",
+        "prompts/upstream/kylin-autodev/docs/10-部署与漂移对账.md",
+        "prompts/upstream/kylin-autodev/docs/08-通知协议.md"
       ],
       "auto": [
         "只读巡检、worktree 管理、环境对账"
@@ -382,7 +430,8 @@
         "prompts/pstack/skills/ketchup-video",
         "prompts/pstack/skills/poteto-help",
         "prompts/pstack/skills/reflect",
-        "prompts/pstack/skills/why"
+        "prompts/pstack/skills/why",
+        "adapters/notify/capabilities.json"
       ],
       "auto": [
         "Slack 分发与初筛"

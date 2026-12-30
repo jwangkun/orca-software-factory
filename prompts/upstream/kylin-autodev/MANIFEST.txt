@@ -1,0 +1,107 @@
+无人值守 AI 自动化开发工作流 — 文件清单
+生成日期：2026-12-18
+运行口径：稳定运行三个多月 · 研发到上线 0 人工干预 · 3,025 条任务（2,275 Bug + 750 需求）· 3,024 完成 · 1 条待澄清 · 近百余次自动上线投产
+
+根目录
+  无人值守AI自动化开发完整教程.md  <-- 主教程（7 部 34 章 + 项目档案 + 附录 A/B + 后记）
+  无人值守AI自动化开发完整教程.pdf  <-- 131 页 PDF（封面 + 129 页正文 + 封底；WorkBuddy 风格封面/封底；作者与咨询信息；208 个书签、可点击目录）
+  Kylin-自动化开发系统完整教程.md  <-- Kylin 单系统参考资料（77 章）
+  README.md
+  MANIFEST.txt
+
+docs/（12 篇）
+  01-自动化系统完整分析.md
+  02-定时任务清单.md
+  03-CLI清单.md
+  04-任务获取.md
+  05-下载安装.md
+  06-任务开发工作流.md
+  07-异常处理.md
+  08-通知协议.md
+  09-TAPD-CLI参考.md
+  10-部署与漂移对账.md
+  11-主代理治理.md
+  12-项目背景与协作闭环.md
+
+source/（10 个文件，已脱敏）
+  .githooks/post-merge
+  automation/tapd-autodev/README.md
+  automation/tapd-autodev/SKILL.md
+  automation/tapd-autodev/briefing-example.md
+  automation/tapd-autodev/dispatch.sh
+  automation/tapd-autodev/run-autodev.sh
+  automation/tapd-autodev/scripts/notify.sh
+  automation/tapd-autodev/setup-server.sh
+  scripts/deploy-drift.sh
+  scripts/deploy-frontends.sh
+
+diagrams/（14 组 SVG + @2x PNG，共 28 个文件）
+  01-architecture.svg / 01-architecture@2x.png
+  02-boundary-contracts.svg / 02-boundary-contracts@2x.png
+  03-dispatch-pipeline.svg / 03-dispatch-pipeline@2x.png
+  04-two-level-state.svg / 04-two-level-state@2x.png
+  05-task-swimlane.svg / 05-task-swimlane@2x.png
+  06-devflow-flowchart.svg / 06-devflow-flowchart@2x.png
+  07-role-routing.svg / 07-role-routing@2x.png
+  08-task03-whitelist-parallel.svg / 08-task03-whitelist-parallel@2x.png
+  09-workflow-state-spec.svg / 09-workflow-state-spec@2x.png
+  10-human-ai-collaboration.svg / 10-human-ai-collaboration@2x.png
+  11-closure-l1-l4.svg / 11-closure-l1-l4@2x.png
+  12-context-economics.svg / 12-context-economics@2x.png
+  13-platform-architecture.svg / 13-platform-architecture@2x.png
+  14-ticket-collaboration-loop.svg / 14-ticket-collaboration-loop@2x.png
+
+claude/（DevFlow 宿主资产包，86 个文件）
+  README.md
+  settings.local.json
+  agents/（7）
+    devflow-architect.md
+    devflow-code-reviewer.md
+    devflow-developer.md
+    devflow-knowledge-engineer.md
+    devflow-leader.md
+    devflow-solo-developer.md
+    devflow-test-engineer.md
+  assets/（3）
+    devflow.defaults.yaml
+    sub-developer-prompt.md
+    workflow-state-template.json
+  checklists/（2）
+    gate-code-review.md
+    gate-task-03.md（参考件，运行时走 CODE-REVIEW 前置校验）
+  commands/（12）
+    abort-devflow.md
+    analyze-requirement.md
+    design-solution.md
+    develop-code.md
+    distill-knowledge.md
+    git-commit.md
+    git-prepare.md
+    resume-devflow.md
+    review-code.md
+    run-tests.md
+    start-devflow.md
+    status-devflow.md
+  docs/（1）
+    devflow-handbook.md
+  rules/（9）
+    architect.md
+    code-review.md
+    developer.md
+    global.md
+    knowledge-engineer.md
+    lang-golang.md
+    leader.md
+    sql-standard.md
+    tester.md
+  runtime/（2）
+    start-workflow.md
+    workflow-state-spec.md
+  skills/（47）
+    agent-observability/（34：SKILL.md、config/pricing.json、logs/、references/、scripts/、templates/、tests/）
+    brainstorming/（8：SKILL.md、scripts/、spec-document-reviewer-prompt.md、visual-companion.md）
+    knowledge-distillation/（1：SKILL.md）
+    tech-design/（2：SKILL.md、references/general.md）
+    writing-plans/（2：SKILL.md、plan-document-reviewer-prompt.md）
+  workflows/（1）
+    devflow.md

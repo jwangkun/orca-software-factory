@@ -1,6 +1,6 @@
 # Architect (`architect`)
 
-> 由 `bots/manifest.json` 生成，勿手改；改分配先改 manifest、`docs/BOT-ALLOCATION.md` 与 `prompts/ROUTING.md`。
+> 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 再重跑生成器。
 > 角色层：**design** ｜ 不可兼任：implementer
 
 ## 必装 Prompt（core，9 项）
@@ -17,7 +17,7 @@
 | `principle-redesign-from-first-principles` | `prompts/pstack/skills/principle-redesign-from-first-principles` | Apply when integrating a new requirement into an existing design. |
 | `statechart` | `prompts/pstack/skills/statechart` | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report sho |
 
-## 按需 Prompt（on_demand，6 项）
+## 按需 Prompt（on_demand，14 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -27,6 +27,14 @@
 | `principle-sequence-verifiable-units` | `prompts/pstack/skills/principle-sequence-verifiable-units` | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how  |
 | `reflect` | `prompts/pstack/skills/reflect` | Mine the active transcript for durable learnings and route each to a concrete ed |
 | `refine` | `prompts/upstream/noodle/skills/refine` | - |
+| `devflow-architect.md` | `prompts/upstream/devflow/agents/devflow-architect.md` | devflow-architect.md |
+| `architect.md` | `prompts/upstream/devflow/rules/architect.md` | architect.md |
+| `global.md` | `prompts/upstream/devflow/rules/global.md` | global.md |
+| `devflow.defaults.yaml` | `prompts/upstream/devflow/assets/devflow.defaults.yaml` | devflow.defaults.yaml |
+| `workflow-state-template.json` | `prompts/upstream/devflow/assets/workflow-state-template.json` | workflow-state-template.json |
+| `sub-developer-prompt.md` | `prompts/upstream/devflow/assets/sub-developer-prompt.md` | sub-developer-prompt.md |
+| `brainstorming` | `prompts/upstream/devflow/skills/brainstorming` | You MUST use this before any creative work - creating features, building compone |
+| `tech-design` | `prompts/upstream/devflow/skills/tech-design` | 通用技术方案撰写技能。根据需求输入（需求分析报告或口头描述）自动生成结构完整的技术方案 Markdown 文档。当用户说"帮我写技术方案"、"出一个技术设计文档 |
 
 ## 权限边界
 

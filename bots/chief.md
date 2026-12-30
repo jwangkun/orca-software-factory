@@ -1,13 +1,13 @@
 # Chief (`chief`)
 
-> 由 `bots/manifest.json` 生成，勿手改；改分配先改 manifest、`docs/BOT-ALLOCATION.md` 与 `prompts/ROUTING.md`。
+> 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 再重跑生成器。
 > 角色层：**coordinator** ｜ 不可兼任：implementer, independent-verifier
 
-## 必装 Prompt（core，18 项）
+## 必装 Prompt（core，19 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `SKILL.md` | `SKILL.md` | 参考资产 / 规则 |
+| `SKILL.md` | `SKILL.md` | SKILL.md |
 | `memory-loop` | `prompts/core/memory-loop` | 记忆回流（Memory Loop） |
 | `orca-factory` | `prompts/core/orca-factory` | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决 |
 | `overnight` | `prompts/core/overnight` | Overnight / 无人值守契约 |
@@ -23,10 +23,11 @@
 | `reflect` | `prompts/upstream/brainmaxxing/reflect` | - |
 | `inbox-triage` | `prompts/vault/inbox-triage` | 把一篇待读内容判域、起标题、抽来源，并决定它进 03_知识、留在收件箱、进选题库还是去重归档。管入口，不管内容深度。 |
 | `orca-software-factory` | `prompts/vault/orca-software-factory` | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决 |
-| `policy.md` | `references/obsidian/policy.md` | 参考资产 / 规则 |
+| `policy.md` | `references/obsidian/policy.md` | policy.md |
 | `guidance` | `references/obsidian/guidance` | 参考资产 / 规则 |
+| `autonomy-loop` | `prompts/core/autonomy-loop` | 无人值守循环契约（Autonomy Loop） |
 
-## 按需 Prompt（on_demand，16 项）
+## 按需 Prompt（on_demand，29 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -46,6 +47,19 @@
 | `ruminate` | `prompts/upstream/brainmaxxing/ruminate` | - |
 | `noodle` | `prompts/upstream/noodle/skills/noodle` | - |
 | `schedule` | `prompts/upstream/noodle/skills/schedule` | Orders scheduler. Reads .noodle/mise.json, writes .noodle/orders-next.json. Sche |
+| `README.md` | `adapters/README.md` | README.md |
+| `capabilities.json` | `adapters/notify/capabilities.json` | capabilities.json |
+| `sources.json` | `adapters/tasks/sources.json` | sources.json |
+| `devflow.md` | `prompts/upstream/devflow/workflows/devflow.md` | devflow.md |
+| `start-workflow.md` | `prompts/upstream/devflow/runtime/start-workflow.md` | start-workflow.md |
+| `workflow-state-spec.md` | `prompts/upstream/devflow/runtime/workflow-state-spec.md` | workflow-state-spec.md |
+| `leader.md` | `prompts/upstream/devflow/rules/leader.md` | leader.md |
+| `devflow-leader.md` | `prompts/upstream/devflow/agents/devflow-leader.md` | devflow-leader.md |
+| `global.md` | `prompts/upstream/devflow/rules/global.md` | global.md |
+| `devflow.defaults.yaml` | `prompts/upstream/devflow/assets/devflow.defaults.yaml` | devflow.defaults.yaml |
+| `workflow-state-template.json` | `prompts/upstream/devflow/assets/workflow-state-template.json` | workflow-state-template.json |
+| `sub-developer-prompt.md` | `prompts/upstream/devflow/assets/sub-developer-prompt.md` | sub-developer-prompt.md |
+| `knowledge-distillation` | `prompts/upstream/devflow/skills/knowledge-distillation` | 通用知识沉淀能力 - 提供从项目交付过程中提炼可复用经验、教训和模式的标准化方法论，包括信息收集、精简提炼、结构化输出。不绑定任何特定工作流或存储方式。当用户说 |
 
 ## 权限边界
 

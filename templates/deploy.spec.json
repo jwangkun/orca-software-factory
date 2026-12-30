@@ -1,0 +1,8 @@
+{
+  "_comment": "模板：复制为目标项目根 deploy.spec.json 后修改。modules.kind=docker 时 name 为 compose 服务名、path 为源码目录；kind=dir 时 name 为线上目录绝对路径、path 为源码目录。",
+  "modules": [
+    {"name": "api-gateway", "kind": "docker", "service": "api-gateway", "path": "backend/api-gateway"},
+    {"name": "/var/www/app", "kind": "dir", "path": "frontend/app"}
+  ],
+  "verify_urls": ["http://localhost:8080/healthz"]
+}

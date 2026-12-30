@@ -1,7 +1,7 @@
 # Prompt → Bot 全量路由表
 
 > 本仓库 **每一个 Skill / 提示词包都有明确归属**：分配给至少一个 Bot，或按 `docs/PROMPT-CANON.md` 标注为正本去重后的「不分配参考副本」。
-> 由 `bots/manifest.json` 生成；`scripts/verify-repo.sh` 强制校验零遗漏。
+> 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成；`scripts/verify-repo.sh` 强制校验零遗漏。
 > 「核心」= 该角色默认加载；「按需」= 已安装到该 Bot 的 `prompts/` 目录，命中触发条件时使用。
 
 ## 全量分配对照
@@ -9,11 +9,17 @@
 | Skill / 提示词包 | 归属 Bot（加载方式） | 用途 |
 | --- | --- | --- |
 
+| `SKILL.md` | Chief, FullStack 工程师, Test&Verifier（核心） | SKILL.md |
+| `adapters/README.md` | Chief, 运维管家（按需） | README.md |
+| `adapters/notify/capabilities.json` | Chief, 运维管家, Suport Team（按需） | capabilities.json |
+| `adapters/tasks/sources.json` | Chief（按需） | sources.json |
+| `prompts/core/autonomy-loop` | Chief, 运维管家（核心） | 无人值守循环契约（Autonomy Loop） |
 | `prompts/core/correct-loop` | FullStack 工程师, Bug 调查, Suport Team（核心） | Correct 阶梯：把重复纠正固化成结构 |
 | `prompts/core/memory-loop` | Chief, Suport Team（核心） | 记忆回流（Memory Loop） |
 | `prompts/core/orca-factory` | Chief, FullStack 工程师, Suport Team（核心） | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决策轨迹、验证证据与 signal/proposal。 |
 | `prompts/core/overnight` | Chief, 运维管家（核心） | Overnight / 无人值守契约 |
 | `prompts/core/verify-gate` | Test&Verifier, PR 评审（核心） | 验证铁律（Verify Gate） |
+| `prompts/pstack/docs/guide/06-verify-and-ship.md` | Test&Verifier（按需） | 06-verify-and-ship.md |
 | `prompts/pstack/skills/architect` | Architect（核心） | Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills i |
 | `prompts/pstack/skills/arena` | Chief, FullStack 工程师, Test&Verifier, Architect, PM&Design（核心） | Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Us |
 | `prompts/pstack/skills/automate-me` | 运维管家（核心） | Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working st |
@@ -80,6 +86,16 @@
 | `prompts/upstream/brainmaxxing/reflect` | Chief, FullStack 工程师, Test&Verifier（核心） | - |
 | `prompts/upstream/brainmaxxing/review` | Chief, Test&Verifier（按需） | - |
 | `prompts/upstream/brainmaxxing/ruminate` | Chief（按需） | - |
+| `prompts/upstream/devflow/skills/agent-observability` | Test&Verifier（按需） | Add or maintain CodeBuddy hook observability for projects that need local metrics for tool latency, transcript |
+| `prompts/upstream/devflow/skills/brainstorming` | Architect（按需） | You MUST use this before any creative work - creating features, building components, adding functionality, or  |
+| `prompts/upstream/devflow/skills/knowledge-distillation` | Chief（按需） | 通用知识沉淀能力 - 提供从项目交付过程中提炼可复用经验、教训和模式的标准化方法论，包括信息收集、精简提炼、结构化输出。不绑定任何特定工作流或存储方式。当用户说"帮我做知识沉淀"、"总结一下这次需求的经验"、"记录一下踩 |
+| `prompts/upstream/devflow/skills/tech-design` | Architect（按需） | 通用技术方案撰写技能。根据需求输入（需求分析报告或口头描述）自动生成结构完整的技术方案 Markdown 文档。当用户说"帮我写技术方案"、"出一个技术设计文档"、"写一份 design doc"、"给这个需求出方案"时 |
+| `prompts/upstream/devflow/skills/writing-plans` | FullStack 工程师（按需） | Use when you have a spec or requirements for a multi-step task, before touching code |
+| `prompts/upstream/how` | FullStack 工程师（核心） | Explain how something works in this codebase by exploring code and producing a clear architectural explanation |
+| `prompts/upstream/kylin-autodev/README.md` | 运维管家（按需） | README.md |
+| `prompts/upstream/kylin-autodev/docs/08-通知协议.md` | 运维管家（按需） | 08-通知协议.md |
+| `prompts/upstream/kylin-autodev/docs/10-部署与漂移对账.md` | 运维管家（按需） | 10-部署与漂移对账.md |
+| `prompts/upstream/kylin-autodev/source/automation/tapd-autodev` | 运维管家（按需） | 从 TAPD 自动领取并实现分配给当前用户的需求/Bug 的完整开发闭环，由服务器 cron 每小时触发 Agent 执行。仓库目录 /home/ai/kylin，skill 目录 automation/tapd-aut |
 | `prompts/upstream/noodle/skills/adversarial-review` | Test&Verifier（核心） | - |
 | `prompts/upstream/noodle/skills/ast-grep` | FullStack 工程师（按需） | - |
 | `prompts/upstream/noodle/skills/brain` | 不分配（正本：`upstream/brainmaxxing/brain`） | - |
@@ -109,6 +125,7 @@
 | `prompts/upstream/noodle/skills/ts-best-practices` | FullStack 工程师（按需） | TypeScript type safety guidelines for writing maximally type-safe code. Apply these patterns |
 | `prompts/upstream/noodle/skills/unslop` | 不分配（正本：`pstack/skills/unslop`） | - |
 | `prompts/upstream/noodle/skills/worktree` | FullStack 工程师（按需） | - |
+| `prompts/upstream/verification-skill-example` | Test&Verifier（按需） | 参考资产 / 规则 |
 | `prompts/upstream/verification-skill-example/.cursor/skills/verify-atlas` | Test&Verifier（按需） | Drive the Atlas workspace UI in a running Harbor Labs desktop build via CDP. Use for screenshots, clicks, send |
 | `prompts/vault/design-buddy` | PM&Design（核心） | 给封面、配图、图表定尺寸、图型、字号与配色，出图后归档到素材库并做可读性验收。管『图能不能用』，不管『图好不好看』。 |
 | `prompts/vault/inbox-triage` | Chief, Suport Team（核心） | 把一篇待读内容判域、起标题、抽来源，并决定它进 03_知识、留在收件箱、进选题库还是去重归档。管入口，不管内容深度。 |
@@ -116,15 +133,15 @@
 | `prompts/vault/read-buddy` | Suport Team（核心） | 把长文、播客转写、RSS 全文整理成『可检索 + 可写作』的结构化笔记：原文留存一层，结构化摘录一层，可复用素材一层。 |
 | `prompts/vault/vault-lint` | Test&Verifier（核心） | 知识库体检：先跑 kb_lint.py 拿机器结论，再补脚本不查的三项（矛盾、敏感信息、存量域错放），最后收敛成本周该修的 5 件。 |
 | `references/obsidian/guidance` | Chief（核心） | 参考资产 / 规则 |
-| `references/obsidian/policy.md` | Chief（核心） | 参考资产 / 规则 |
+| `references/obsidian/policy.md` | Chief（核心） | policy.md |
 
 ## 统计
 
-- Skill / 提示词包总数：**108**
-- 已分配给 9 个 Bot：**101**
+- 条目总数：**125**
+- 已分配给 9 个 Bot：**118**
 - 正本去重后的参考副本（不分配）：**7**
 - 无归属：**0**
-- 每 Bot 核心包数：Chief 18、FullStack 工程师 18、Test&Verifier 18、PR 评审 7、Bug 调查 7、Architect 9、PM&Design 7、运维管家 6、Suport Team 6
+- 每 Bot 核心包数：Chief 19、FullStack 工程师 18、Test&Verifier 16、PR 评审 7、Bug 调查 7、Architect 9、PM&Design 7、运维管家 7、Suport Team 6
 
 ## 安装位置
 

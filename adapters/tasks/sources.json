@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "sources": {
+    "tapd":   {"adapter": "adapters/tasks/tapd.sh", "kind": "bug/story/task", "auth": "~/.tapd.json access_token + <repo>/.tapd.json workspace_id", "tools": ["tapd-ai-cli"]},
+    "github-issues": {"adapter": "adapters/tasks/github-issues.sh", "kind": "issue", "auth": "gh auth / GITHUB_TOKEN", "tools": ["gh"]},
+    "linear": {"adapter": "adapters/tasks/linear.sh", "kind": "issue", "auth": "LINEAR_API_KEY", "tools": ["curl"]},
+    "jira":   {"adapter": "adapters/tasks/jira.sh", "kind": "issue", "auth": "JIRA_URL + JIRA_EMAIL + JIRA_API_TOKEN (或 JIRA_PAT)", "tools": ["curl"]},
+    "gitlab-issues": {"adapter": "adapters/tasks/gitlab-issues.sh", "kind": "issue", "auth": "GITLAB_TOKEN + GITLAB_PROJECT (+ GITLAB_URL)", "tools": ["curl"]},
+    "manual": {"adapter": "adapters/tasks/manual.sh", "kind": "local jsonl", "auth": "无", "tools": ["jq"]}
+  },
+  "codehosts": {
+    "github": {"adapter": "adapters/codehosts/github.sh", "private": "gh auth 或 ~/.git-credentials + GITHUB_TOKEN", "pr": "gh pr create"},
+    "gitlab": {"adapter": "adapters/codehosts/gitlab.sh", "private": "GITLAB_TOKEN(api) / deploy token / SSH key", "mr": "REST /projects/:id/merge_requests"},
+    "generic-git": {"adapter": "adapters/codehosts/generic-git.sh", "private": "SSH key 或 HTTPS 凭据", "mr": "不支持，需自建"}
+  }
+}

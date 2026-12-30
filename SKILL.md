@@ -18,6 +18,8 @@ when_to_use: "用户说『派给团队做』『多 bot 并行』『无人值守�
 - Bot 分配：`docs/BOT-ALLOCATION.md`、`bots/manifest.json`、`bots/*.md`；安装 `scripts/install-prompts.sh`，校验 `scripts/verify-repo.sh`
 - 上游核查与整合方案：`docs/UPSTREAM-REPOS.md`、`docs/INTEGRATION-PLAN.md`、`docs/PROMPT-ARCHITECTURE.md`
 - Obsidian 笔记：`references/obsidian/notes/`（3 篇）与 `references/obsidian/`（规则 / SOP / 模板 / 脚本）
+- 适配器：`adapters/`（任务源 TAPD/GitHub/Jira/Linear/GitLab、代码仓 GitHub/GitLab/私有、通知通道与能力矩阵、部署漂移与证据落盘）
+- 无人值守循环：`prompts/core/autonomy-loop/PROMPT.md`、`adapters/lib/run-autodev.sh`、`templates/briefing.md`、`templates/deploy.spec.json`
 
 适用边界：代码仓、自动化流程、知识库批量整理、跨 bot 交付。不适用：单 bot 一次能做完的小改、纯问答、需人工拍板的对外动作。
 

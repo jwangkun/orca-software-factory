@@ -1,6 +1,6 @@
 # PR 评审 (`pr-reviewer`)
 
-> 由 `bots/manifest.json` 生成，勿手改；改分配先改 manifest、`docs/BOT-ALLOCATION.md` 与 `prompts/ROUTING.md`。
+> 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 再重跑生成器。
 > 角色层：**independent-verifier-2** ｜ 不可兼任：implementer
 
 ## 必装 Prompt（core，7 项）
@@ -15,7 +15,7 @@
 | `principle-model-the-domain` | `prompts/pstack/skills/principle-model-the-domain` | Apply when writing stateful logic, or when code branches a lot or repeats a shap |
 | `sharpen` | `prompts/pstack/skills/sharpen` | Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen. |
 
-## 按需 Prompt（on_demand，5 项）
+## 按需 Prompt（on_demand，11 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -24,6 +24,12 @@
 | `principle-laziness-protocol` | `prompts/pstack/skills/principle-laziness-protocol` | Apply when refactoring, evaluating diff size, or tempted to add abstractions, la |
 | `principle-sequence-verifiable-units` | `prompts/pstack/skills/principle-sequence-verifiable-units` | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how  |
 | `reflect` | `prompts/pstack/skills/reflect` | Mine the active transcript for durable learnings and route each to a concrete ed |
+| `devflow-code-reviewer.md` | `prompts/upstream/devflow/agents/devflow-code-reviewer.md` | devflow-code-reviewer.md |
+| `code-review.md` | `prompts/upstream/devflow/rules/code-review.md` | code-review.md |
+| `global.md` | `prompts/upstream/devflow/rules/global.md` | global.md |
+| `devflow.defaults.yaml` | `prompts/upstream/devflow/assets/devflow.defaults.yaml` | devflow.defaults.yaml |
+| `workflow-state-template.json` | `prompts/upstream/devflow/assets/workflow-state-template.json` | workflow-state-template.json |
+| `sub-developer-prompt.md` | `prompts/upstream/devflow/assets/sub-developer-prompt.md` | sub-developer-prompt.md |
 
 ## 权限边界
 

@@ -66,17 +66,27 @@ while IFS= read -r sk; do
     || fail "Skill 未分配给任何 Bot: $dir"
 done < <(find prompts -name SKILL.md -not -path 'prompts/pstack/docs/*')
 
-# 6. Obsidian 三篇笔记与核心文档齐全
+# 6. Obsidian 三篇笔记、适配器与核心文档齐全
 for n in 软件工厂专区.md poteto软件工厂可复现手册.md poteto软件工厂网传说法核查表.md; do
   [[ -f "references/obsidian/notes/$n" ]] || fail "缺少 Obsidian 笔记: $n"
 done
 for f in README.md SKILL.md LICENSE \
          docs/PROMPT-ARCHITECTURE.md docs/PROMPT-CANON.md docs/INTEGRATION-MAP.md \
          docs/BOT-ALLOCATION.md docs/INTEGRATION-PLAN.md docs/UPSTREAM-REPOS.md \
+         adapters/README.md \
          prompts/INDEX.md prompts/ROUTING.md \
          prompts/pstack/LICENSE prompts/pstack/README.md \
-         scripts/install-prompts.sh scripts/sync-upstream.sh; do
+         prompts/core/autonomy-loop/PROMPT.md \
+         prompts/upstream/devflow/workflows/devflow.md \
+         prompts/upstream/kylin-autodev/source/automation/tapd-autodev/SKILL.md \
+         adapters/README.md adapters/notify/capabilities.json adapters/tasks/sources.json \
+         templates/dispatch-card.md templates/briefing.md templates/bot-creation-prompt.md \
+         scripts/install-prompts.sh scripts/sync-upstream.sh scripts/generate-routing.py; do
   [[ -f "$f" ]] || fail "缺少文件: $f"
+done
+# 所有适配器脚本语法检查
+for s in adapters/*/*.sh adapters/lib/*.sh; do
+  bash -n "$s" || fail "脚本语法错误: $s"
 done
 
 # 7. 隐私扫描：常见密钥形态 + 个人姓名残留

@@ -1,6 +1,6 @@
 # Suport Team (`support-team`)
 
-> 由 `bots/manifest.json` 生成，勿手改；改分配先改 manifest、`docs/BOT-ALLOCATION.md` 与 `prompts/ROUTING.md`。
+> 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 再重跑生成器。
 > 角色层：**triage** ｜ 不可兼任：无
 
 ## 必装 Prompt（core，6 项）
@@ -14,7 +14,7 @@
 | `inbox-triage` | `prompts/vault/inbox-triage` | 把一篇待读内容判域、起标题、抽来源，并决定它进 03_知识、留在收件箱、进选题库还是去重归档。管入口，不管内容深度。 |
 | `read-buddy` | `prompts/vault/read-buddy` | 把长文、播客转写、RSS 全文整理成『可检索 + 可写作』的结构化笔记：原文留存一层，结构化摘录一层，可复用素材一层。 |
 
-## 按需 Prompt（on_demand，7 项）
+## 按需 Prompt（on_demand，8 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -25,6 +25,7 @@
 | `poteto-help` | `prompts/pstack/skills/poteto-help` | Guides users through pstack setup, /poteto-mode, and picking the skill, playbook |
 | `reflect` | `prompts/pstack/skills/reflect` | Mine the active transcript for durable learnings and route each to a concrete ed |
 | `why` | `prompts/pstack/skills/why` | Use for 'why does X work this way', 'why we picked Y', design rationale, regress |
+| `capabilities.json` | `adapters/notify/capabilities.json` | capabilities.json |
 
 ## 权限边界
 

@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "channels": {
+    "juhe": {
+      "description": "聚合云推（Kylin 默认通道）",
+      "supports": ["text", "markdown", "html", "json"],
+      "rejects": ["video", "image"],
+      "rate_limit": "50/hour",
+      "adapter": "adapters/notify/juhe.sh"
+    },
+    "feishu": {
+      "description": "飞书自定义机器人 webhook",
+      "supports": ["text", "markdown", "card"],
+      "rejects": ["video"],
+      "adapter": "adapters/notify/feishu.sh"
+    },
+    "slack": {
+      "description": "Slack Incoming Webhook",
+      "supports": ["text", "markdown", "blocks"],
+      "rejects": ["video"],
+      "adapter": "adapters/notify/slack.sh"
+    },
+    "wecom": {
+      "description": "企业微信机器人 webhook",
+      "supports": ["text", "markdown"],
+      "rejects": ["video"],
+      "adapter": "adapters/notify/wecom.sh"
+    },
+    "doubao": {
+      "description": "豆包（Doubao）消息通道：仅纯文本；不支持图片/视频/卡片/文件",
+      "supports": ["text"],
+      "rejects": ["video", "image", "file", "card", "markdown"],
+      "policy": "只发送短文本摘要与链接；不得把录屏/截图/视频作为通知载荷。视频证据落 artifacts/verify-<date>/ 并只发路径+链接。",
+      "adapter": "adapters/notify/doubao.sh"
+    },
+    "stdout": {
+      "description": "本地 stdout / 日志（默认 dry-run 通道，无外部依赖）",
+      "supports": ["text", "markdown"],
+      "rejects": [],
+      "adapter": "adapters/notify/stdout.sh"
+    }
+  }
+}

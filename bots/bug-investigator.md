@@ -1,6 +1,6 @@
 # Bug 调查 (`bug-investigator`)
 
-> 由 `bots/manifest.json` 生成，勿手改；改分配先改 manifest、`docs/BOT-ALLOCATION.md` 与 `prompts/ROUTING.md`。
+> 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 再重跑生成器。
 > 角色层：**investigator** ｜ 不可兼任：merger
 
 ## 必装 Prompt（core，7 项）

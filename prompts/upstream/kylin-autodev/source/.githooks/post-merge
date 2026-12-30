@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+#
+# git post-merge 钩子：合并 / git pull 到 main 后，自动对账并部署漂移模块。
+#
+# 目的：人工直接把修复 commit/push 到 main 时，绕过自动开发的「部署驱动闭环」，
+#       导致 TAPD 已 resolved、线上仍是旧代码。此钩子在 main 更新后自动触发
+#       scripts/deploy-drift.sh --apply，把落后于 main 的模块重新构建/发版。
+#
+# 启用（每个 clone 执行一次）：
+#   git config core.hooksPath .githooks
+# setup-server.sh 已包含该配置。
+#
+set -uo pipefail
+
+REPO="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+[ -f "$REPO/scripts/deploy-drift.sh" ] || exit 0
+
+# 仅 main 分支
+branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+[ "$branch" = "main" ] || exit 0
+
+# 防递归：deploy-drift.sh 自身会 pull，从而再次触发本钩子
+[ "${KYLIN_DEPLOY_DRIFT_RUNNING:-}" = "1" ] && exit 0
+
+# 后台执行，绝不阻塞 git pull / 自动开发流程
+LOG_DIR="${HOME}/.tapd-autodev/logs"
+mkdir -p "$LOG_DIR"
+setsid bash "$REPO/scripts/deploy-drift.sh" --apply </dev/null \
+  >>"$LOG_DIR/deploy-drift-hook.log" 2>&1 &
+
+exit 0

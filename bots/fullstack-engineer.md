@@ -1,13 +1,13 @@
 # FullStack 工程师 (`fullstack-engineer`)
 
-> 由 `bots/manifest.json` 生成，勿手改；改分配先改 manifest、`docs/BOT-ALLOCATION.md` 与 `prompts/ROUTING.md`。
+> 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 再重跑生成器。
 > 角色层：**implementer** ｜ 不可兼任：independent-verifier
 
 ## 必装 Prompt（core，18 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `SKILL.md` | `SKILL.md` | 参考资产 / 规则 |
+| `SKILL.md` | `SKILL.md` | SKILL.md |
 | `correct-loop` | `prompts/core/correct-loop` | Correct 阶梯：把重复纠正固化成结构 |
 | `orca-factory` | `prompts/core/orca-factory` | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决 |
 | `correct` | `prompts/pstack/skills/correct` | Find the mistakes agents keep repeating in this repo and make each one impossibl |
@@ -26,7 +26,7 @@
 | `how` | `prompts/upstream/how` | Explain how something works in this codebase by exploring code and producing a c |
 | `execute` | `prompts/upstream/noodle/skills/execute` | - |
 
-## 按需 Prompt（on_demand，26 项）
+## 按需 Prompt（on_demand，34 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -40,7 +40,6 @@
 | `why` | `prompts/pstack/skills/why` | Use for 'why does X work this way', 'why we picked Y', design rationale, regress |
 | `plan` | `prompts/upstream/brainmaxxing/plan` | - |
 | `reflect` | `prompts/upstream/brainmaxxing/reflect` | - |
-| `playwright.md` | `prompts/upstream/tools/playwright.md` | 参考资产 / 规则 |
 | `ast-grep` | `prompts/upstream/noodle/skills/ast-grep` | - |
 | `codex` | `prompts/upstream/noodle/skills/codex` | - |
 | `commit` | `prompts/upstream/noodle/skills/commit` | Create conventional commit messages. Use when the user says "commit this", "save |
@@ -56,6 +55,15 @@
 | `frontend-design` | `prompts/upstream/noodle/skills/frontend-design` | Create distinctive, production-grade frontend interfaces with high design qualit |
 | `interaction-design` | `prompts/upstream/noodle/skills/interaction-design` | Design and implement microinteractions, motion design, transitions, and user fee |
 | `make-interfaces-feel-better` | `prompts/upstream/noodle/skills/make-interfaces-feel-better` | Design engineering principles for making interfaces feel polished. Use when buil |
+| `unslop` | `prompts/pstack/skills/unslop` | Cut AI tells from any writing. |
+| `devflow-developer.md` | `prompts/upstream/devflow/agents/devflow-developer.md` | devflow-developer.md |
+| `devflow-solo-developer.md` | `prompts/upstream/devflow/agents/devflow-solo-developer.md` | devflow-solo-developer.md |
+| `developer.md` | `prompts/upstream/devflow/rules/developer.md` | developer.md |
+| `global.md` | `prompts/upstream/devflow/rules/global.md` | global.md |
+| `devflow.defaults.yaml` | `prompts/upstream/devflow/assets/devflow.defaults.yaml` | devflow.defaults.yaml |
+| `workflow-state-template.json` | `prompts/upstream/devflow/assets/workflow-state-template.json` | workflow-state-template.json |
+| `sub-developer-prompt.md` | `prompts/upstream/devflow/assets/sub-developer-prompt.md` | sub-developer-prompt.md |
+| `writing-plans` | `prompts/upstream/devflow/skills/writing-plans` | Use when you have a spec or requirements for a multi-step task, before touching  |
 
 ## 权限边界
 

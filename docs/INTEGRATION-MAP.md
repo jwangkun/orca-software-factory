@@ -9,7 +9,7 @@
 | **0 入口与拆单** | 从 Linear / Items / Slack / TAPD / 手工分派卡接任务；拆成可独立验收的单；写清「完成条件、权限、证据落点」 | Chief | `core/orca-factory`、`pstack/skills/poteto-mode`、`vault/orca-software-factory`、`pstack/skills/principle-outcome-oriented-execution` | `templates/dispatch-card.md` 填实的分派卡、`decisions.tsv` 追加行 | 无完成条件或权限不明 → 不派工 |
 | **1 方案与边界** | 仅非平凡改动：定架构边界、用户路径与风险面；不代替实现 | Architect / PM&Design | `pstack/skills/architect`、`pstack/skills/principle-boundary-discipline`、`pstack/skills/principle-model-the-domain`、`pstack/skills/principle-experience-first` | 方案说明 / spec / 状态图 | 不可逆改动未标出 → 不派工 |
 | **2 隔离实现** | 在独立 worktree 写路径隔离，跑本地测试；不碰主分支、不自行合并 | FullStack 工程师 | `pstack/skills/principle-prove-it-works`、`principle-fix-root-causes`、`principle-type-system-discipline`、`pstack/skills/tdd`、`pstack/skills/how`、`upstream/noodle/skills/{execute,worktree,commit,debugging,testing}` | commit、测试输出、改动说明 | 自测绿 ≠ 完成；不得自判通过 |
-| **3 独立验证（无证不合）** | 只读复核；按 `verify-<app>` 驱动真实用户路径并留证；属性测试补不变量 | Test&Verifier → PR 评审 | `core/verify-gate`、`pstack/skills/create-verification-skill`、`maintain-verification-skill`、`principle-test-behavior-not-implementation`、`upstream/noodle/skills/{adversarial-review,quality}`、`upstream/tools/{playwright,bombadil}.md` | `artifacts/verify-<date>/` 截图/录屏/响应体/复跑命令 + `PASS/ISSUES/BLOCKED` | 「Green CI alone never authorizes a merge.」「'It compiles' is not evidence.」 |
+| **3 独立验证（无证不合）** | 只读复核；按 `verify-<app>` 驱动真实用户路径并留证；属性测试补不变量 | Test&Verifier → PR 评审 | `core/verify-gate`、`pstack/skills/create-verification-skill`、`maintain-verification-skill`、`principle-test-behavior-not-implementation`、`upstream/noodle/skills/{adversarial-review,quality}` | `artifacts/verify-<date>/` 截图/录屏/响应体/复跑命令 + `PASS/ISSUES/BLOCKED` | 「Green CI alone never authorizes a merge.」「'It compiles' is not evidence.」 |
 | **4 串行合并与回写** | 一个 PR 一个 owner、串行合并队列、回写 Linear/Items/TAPD；合并需库主确认 | Chief（串行合并） | `pstack/skills/principle-separate-before-serializing-shared-state`、`principle-never-block-on-the-human`、`show-me-your-work` | `git log`、`worktree` 清理记录、回写结果 | 无验证证据 / 待审批未批 → 不合 |
 | **5 复盘与规则固化** | 同类纠正出现第二次 → 落到 lint/CI/测试/结构，而非再写一段提示词；无法静态化的经验走记忆提议 | Chief（curator）→ 库主 | `core/correct-loop`、`core/memory-loop`、`pstack/skills/correct`、`principle-encode-lessons-in-structure`、`upstream/brainmaxxing/{reflect,ruminate,meditate}`、`references/obsidian/policy.md` | `signals/SIG-…` → `proposals/PROP-…` → `reviews/REV-…` → canonical + `decisions.tsv` | 提议者不自审；guidance / 规则 / 画像仅库主批 |
 
@@ -33,7 +33,7 @@
 | 修 Bug 后删除错误示例、写规则、把经验落到能生效的最高层；`reflect`/`ruminate`/`meditate` 处理写不成静态规则的经验 | `pstack/skills/correct`、`principle-encode-lessons-in-structure`、`poteto/brainmaxxing` | Step 5 Correct 阶梯；记忆以 Obsidian 记忆工厂 `signal → proposal → review → canonical` 为准，brainmaxxing 仅作方法对照 |
 | 老代码先用 `how` 搞清逻辑再改 | `poteto/how` README 与 4 个 reference prompt | FullStack / Bug 调查的 `on_demand`，与 `pstack/skills/how` 正本一致 |
 | 夜班指令与「A loop that can't verify its own work only makes unchecked work faster.」 | `pstack/docs/guide/07-overnight.md`、pstack README | `core/overnight/PROMPT.md` 四道信任门槛 + 过夜契约；不跳过 Step 3 |
-| 浏览器驱动与属性测试 | `microsoft/playwright`、`antithesishq/bombadil` | `upstream/tools/` 两张用法卡；注意 Bombadil 是属性测试，不是「破坏性测试」 |
+| 浏览器驱动与属性测试 |  | `upstream/tools/` 两张用法卡；注意  是属性测试，不是「破坏性测试」 |
 
 **不采用的说法**：`poteto/verific`（404 不存在）、「主管 Bot 叫 Matcha」（查无此仓库）、网传 809→10,926 PR 等战绩数字（未见公开原文，原帖 402 且链接截断）。逐项核查见 `references/obsidian/notes/poteto软件工厂网传说法核查表.md` 与 `docs/UPSTREAM-REPOS.md`。
 

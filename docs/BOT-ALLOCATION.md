@@ -23,7 +23,7 @@
 | **运维管家** | 部署校验 / 服务器 / worktree | `pstack/skills/principle-make-operations-idempotent`、`pstack/skills/principle-guard-the-context-window`、`pstack/skills/automate-me`、`pstack/skills/blast-radius`、`pstack/skills/show-me-your-work`、`core/overnight` | 不绕过库主做不可逆发布 |
 | **Suport Team** | Slack 分发与初筛 | `pstack/skills/principle-never-block-on-the-human`、`pstack/skills/principle-minimize-reader-load`、`vault/inbox-triage`、`vault/read-buddy` | 不直接改 canonical |
 
-上表列出各角色**核心必装包**；全部 60 个 pstack Skill 连同 vault 方法 Skill、poteto 上游 Skill 与 Orca 核心包共 **108 项**（101 项分配 + 7 项正本去重参考副本），已逐一分配到对应 Bot 的 `core` 或 `on_demand`，并由 `scripts/install-prompts.sh` 实际安装到 `~/.orca/bots/<dir>/prompts/`。逐项归属、加载方式与用途见 [`prompts/ROUTING.md`](../prompts/ROUTING.md)；`scripts/verify-repo.sh` 强制校验「零无归属、正本去重」。按需包不默认注入主上下文，命中触发条件时由该 Bot 自行加载，避免上下文污染。
+上表列出各角色**核心必装包**；全部 60 个 pstack Skill 连同 vault 方法 Skill、poteto 上游 Skill 与 Orca 核心包共 **125 项**（118 项分配 + 7 项正本去重参考副本），已逐一分配到对应 Bot 的 `core` 或 `on_demand`，并由 `scripts/install-prompts.sh` 实际安装到 `~/.orca/bots/<dir>/prompts/`。角色分配由 `scripts/generate-routing.py` 生成；逐项归属见 [`prompts/ROUTING.md`](../prompts/ROUTING.md)，适配器见 [`adapters/README.md`](../adapters/README.md)；`scripts/verify-repo.sh` 强制校验「零无归属、正本去重」。按需包不默认注入主上下文，命中触发条件时由该 Bot 自行加载，避免上下文污染。
 
 ## 新建 Bot 时的标准流程（必做）
 

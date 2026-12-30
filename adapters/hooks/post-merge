@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# git post-merge / post-rewrite 钩子：main 更新后触发部署漂移对账（防「代码合了、线上没发」）。
+# 安装：git config core.hooksPath adapters/hooks
+set -uo pipefail
+BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+[ "$BRANCH" = "${ORCA_BASE_BRANCH:-main}" ] || exit 0
+[ "${ORCA_DRIFT_RUNNING:-}" = "1" ] && exit 0
+export ORCA_DRIFT_RUNNING=1
+ROOT="$(git rev-parse --show-toplevel)"
+LOG="${HOME}/.orca-software-factory/deploy-drift-hook.log"; mkdir -p "$(dirname "$LOG")"
+( ORCA_REPO_DIR="$ROOT" bash "$ROOT/adapters/deploy/drift.sh" check >>"$LOG" 2>&1 || true ) &
+exit 0

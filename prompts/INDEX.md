@@ -6,13 +6,14 @@
 
 | 分区 | 说明 | 来源 / 许可 |
 | --- | --- | --- |
-| `core/` | Orca 原生协议、验证铁律、Correct 阶梯、记忆回流、夜班契约 | 本仓库，MIT |
-| `pstack/` | 60 Skill（24 原则 + 36 技能）+ 2 subagent + 10 篇官方 Guide + README + MIT LICENSE | `cursor/plugins/pstack` v0.15.51，MIT，Lauren Tan |
-| `upstream/noodle/` | 29 个执行期 Skill、4 个 backlog adapter、hooks、安装文档 | `poteto/noodle` v0.1.5，MIT |
-| `upstream/brainmaxxing/` | 6 个记忆 Skill、2 个 hook、起始 `brain/`、CLAUDE.md | `poteto/brainmaxxing`，MIT |
-| `upstream/how/` | 老代码解释 Skill + 4 个 reference prompt | `poteto/how`，MIT |
-| `upstream/verification-skill-example/` | `verify-atlas` 形状示例（虚构数据、无 license） | `poteto/verification-skill-example` |
-| `upstream/tools/` | Playwright / Bombadil 在 Orca 中的用法卡 | 本仓库，MIT |
+| `core/` | Orca 原生：主协议、验证铁律、Correct 阶梯、记忆回流、夜班契约、无人值守循环 | 本仓库，MIT |
+| `pstack/` | 60 Skill（24 原则 + 36 技能）+ 2 subagent + 10 篇 Guide + README + MIT LICENSE | `cursor/plugins/pstack` v0.15.51，MIT，Lauren Tan |
+| `upstream/noodle/` | 29 个执行期 Skill、4 adapters、hooks、文档 | `poteto/noodle` v0.1.5，MIT |
+| `upstream/brainmaxxing/` | 6 个记忆 Skill、2 hooks、起始 `brain/` | `poteto/brainmaxxing`，MIT |
+| `upstream/how/` | 老代码解释 Skill + 4 reference prompt | `poteto/how`，MIT |
+| `upstream/verification-skill-example/` | `verify-atlas` 形状示例（虚构、无 license） | `poteto/verification-skill-example` |
+| `upstream/devflow/` | DevFlow 多智能体规则包：7 角色、12 命令、9 规则、5 技能、2 checklist、runtime 规程 | Kylin 文档包，库主自有 |
+| `upstream/kylin-autodev/` | Kylin 无人值守自动研发参考：8 阶段 SKILL、12 篇专题、脱敏脚本、部署漂移 | Kylin 文档包，库主自有 |
 | `vault/` | Obsidian 知识库 5 个方法 Skill | 本机 vault，库主自有 |
 
 ## pstack 60 Skill（24 原则 + 36 技能）
@@ -120,38 +121,47 @@
 - `prompts/core/verify-gate/PROMPT.md`
 - `prompts/core/verify-gate/verify-app-index.md`
 - `prompts/core/memory-loop/PROMPT.md`
+- `prompts/core/autonomy-loop/PROMPT.md`
 - `prompts/core/orca-factory/SKILL.md`
 - `prompts/core/orca-factory/dispatch-card.md`
 - `prompts/core/overnight/PROMPT.md`
 - `prompts/core/correct-loop/PROMPT.md`
-- `prompts/pstack/README.md`
-- `prompts/pstack/agents/comment-sicko.md`
-- `prompts/pstack/agents/poteto-agent.md`
-- `prompts/pstack/docs/guide/01-setup.md`
-- `prompts/pstack/docs/guide/02-poteto-mode.md`
-- `prompts/pstack/docs/guide/03-understand.md`
-- `prompts/pstack/docs/guide/04-design.md`
-- `prompts/pstack/docs/guide/05-build-and-clean.md`
-- `prompts/pstack/docs/guide/06-verify-and-ship.md`
-- `prompts/pstack/docs/guide/07-overnight.md`
-- `prompts/pstack/docs/guide/08-principles.md`
-- `prompts/pstack/docs/guide/09-make-it-yours.md`
-- `prompts/pstack/docs/guide/10-recipes-and-pitfalls.md`
-- `prompts/pstack/docs/guide/README.md`
-- `prompts/pstack/docs/harness/claude-code.md`
-- `prompts/vault/inbox-triage/SKILL.md`
-- `prompts/vault/orca-software-factory/README.md`
-- `prompts/vault/orca-software-factory/SKILL.md`
-- `prompts/vault/orca-software-factory/references/SKILL-protocol-v1.md`
-- `prompts/vault/orca-software-factory/examples/首轮实跑-2026-12-30.md`
-- `prompts/vault/orca-software-factory/templates/bootstrap-roles.md`
-- `prompts/vault/orca-software-factory/templates/dispatch-card.md`
-- `prompts/vault/orca-software-factory/templates/verify-app-index.md`
-- `prompts/vault/read-buddy/SKILL.md`
-- `prompts/vault/vault-lint/SKILL.md`
-- `prompts/vault/design-buddy/SKILL.md`
-- `prompts/upstream/tools/bombadil.md`
-- `prompts/upstream/tools/playwright.md`
+- `prompts/upstream/devflow/README.md`
+- `prompts/upstream/devflow/checklists/gate-code-review.md`
+- `prompts/upstream/devflow/checklists/gate-task-03.md`
+- `prompts/upstream/devflow/runtime/start-workflow.md`
+- `prompts/upstream/devflow/runtime/workflow-state-spec.md`
+- `prompts/upstream/devflow/workflows/devflow.md`
+- `prompts/upstream/devflow/agents/devflow-architect.md`
+- `prompts/upstream/devflow/agents/devflow-code-reviewer.md`
+- `prompts/upstream/devflow/agents/devflow-developer.md`
+- `prompts/upstream/devflow/agents/devflow-knowledge-engineer.md`
+- `prompts/upstream/devflow/agents/devflow-leader.md`
+- `prompts/upstream/devflow/agents/devflow-solo-developer.md`
+- `prompts/upstream/devflow/agents/devflow-test-engineer.md`
+- `prompts/upstream/devflow/docs/devflow-handbook.md`
+- `prompts/upstream/devflow/rules/architect.md`
+- `prompts/upstream/devflow/rules/code-review.md`
+- `prompts/upstream/devflow/rules/developer.md`
+- `prompts/upstream/devflow/rules/global.md`
+- `prompts/upstream/devflow/rules/knowledge-engineer.md`
+- `prompts/upstream/devflow/rules/lang-golang.md`
+- `prompts/upstream/devflow/rules/leader.md`
+- `prompts/upstream/devflow/rules/sql-standard.md`
+- `prompts/upstream/devflow/rules/tester.md`
+- `prompts/upstream/devflow/commands/abort-devflow.md`
+- `prompts/upstream/devflow/commands/analyze-requirement.md`
+- `prompts/upstream/devflow/commands/design-solution.md`
+- `prompts/upstream/devflow/commands/develop-code.md`
+- `prompts/upstream/devflow/commands/distill-knowledge.md`
+- `prompts/upstream/devflow/commands/git-commit.md`
+- `prompts/upstream/devflow/commands/git-prepare.md`
+- `prompts/upstream/devflow/commands/resume-devflow.md`
+- `prompts/upstream/devflow/commands/review-code.md`
+- `prompts/upstream/devflow/commands/run-tests.md`
+- `prompts/upstream/devflow/commands/start-devflow.md`
+- `prompts/upstream/devflow/commands/status-devflow.md`
+- `prompts/upstream/devflow/assets/sub-developer-prompt.md`
 - `prompts/upstream/brainmaxxing/CLAUDE.md`
 - `prompts/upstream/brainmaxxing/README.md`
 - `prompts/upstream/brainmaxxing/plan/SKILL.md`
@@ -187,6 +197,22 @@
 - `prompts/upstream/how/references/critique-rubric.md`
 - `prompts/upstream/how/references/explainer-prompt.md`
 - `prompts/upstream/how/references/explorer-prompt.md`
+- `prompts/upstream/kylin-autodev/README.md`
+- `prompts/upstream/kylin-autodev/source/automation/tapd-autodev/README.md`
+- `prompts/upstream/kylin-autodev/source/automation/tapd-autodev/SKILL.md`
+- `prompts/upstream/kylin-autodev/source/automation/tapd-autodev/briefing-example.md`
+- `prompts/upstream/kylin-autodev/docs/01-自动化系统完整分析.md`
+- `prompts/upstream/kylin-autodev/docs/02-定时任务清单.md`
+- `prompts/upstream/kylin-autodev/docs/03-CLI清单.md`
+- `prompts/upstream/kylin-autodev/docs/04-任务获取.md`
+- `prompts/upstream/kylin-autodev/docs/05-下载安装.md`
+- `prompts/upstream/kylin-autodev/docs/06-任务开发工作流.md`
+- `prompts/upstream/kylin-autodev/docs/07-异常处理.md`
+- `prompts/upstream/kylin-autodev/docs/08-通知协议.md`
+- `prompts/upstream/kylin-autodev/docs/09-TAPD-CLI参考.md`
+- `prompts/upstream/kylin-autodev/docs/10-部署与漂移对账.md`
+- `prompts/upstream/kylin-autodev/docs/11-主代理治理.md`
+- `prompts/upstream/kylin-autodev/docs/12-项目背景与协作闭环.md`
 - `prompts/upstream/verification-skill-example/README.md`
 - `prompts/upstream/verification-skill-example/.cursor/skills/verify-atlas/SKILL.md`
 - `prompts/upstream/verification-skill-example/.cursor/skills/verify-atlas/references/features/README.md`
@@ -224,9 +250,17 @@
 - `prompts/upstream/verification-skill-example/.cursor/skills/verify-atlas/references/features/working-tree.md`
 - `prompts/upstream/verification-skill-example/.cursor/skills/verify-atlas/references/features/workspace-chrome.md`
 - `prompts/upstream/verification-skill-example/.cursor/skills/verify-atlas/references/features/workspace-groups.md`
-- `prompts/upstream/noodle/CLAUDE.md`
-- `prompts/upstream/noodle/INSTALL.md`
-- `prompts/upstream/noodle/README.md`
+- `prompts/vault/inbox-triage/SKILL.md`
+- `prompts/vault/orca-software-factory/README.md`
+- `prompts/vault/orca-software-factory/SKILL.md`
+- `prompts/vault/orca-software-factory/references/SKILL-protocol-v1.md`
+- `prompts/vault/orca-software-factory/examples/首轮实跑-2026-12-30.md`
+- `prompts/vault/orca-software-factory/templates/bootstrap-roles.md`
+- `prompts/vault/orca-software-factory/templates/dispatch-card.md`
+- `prompts/vault/orca-software-factory/templates/verify-app-index.md`
+- `prompts/vault/read-buddy/SKILL.md`
+- `prompts/vault/vault-lint/SKILL.md`
+- `prompts/vault/design-buddy/SKILL.md`
 
 ## Obsidian 笔记与方法资产
 

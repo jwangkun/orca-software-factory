@@ -1,9 +1,9 @@
 # 运维管家 (`ops-steward`)
 
-> 由 `bots/manifest.json` 生成，勿手改；改分配先改 manifest、`docs/BOT-ALLOCATION.md` 与 `prompts/ROUTING.md`。
+> 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 再重跑生成器。
 > 角色层：**ops** ｜ 不可兼任：implementer
 
-## 必装 Prompt（core，6 项）
+## 必装 Prompt（core，7 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -13,8 +13,9 @@
 | `principle-guard-the-context-window` | `prompts/pstack/skills/principle-guard-the-context-window` | Apply when context is filling up: large outputs, long files, repeated reads, fan |
 | `principle-make-operations-idempotent` | `prompts/pstack/skills/principle-make-operations-idempotent` | Apply when designing commands, lifecycle steps, or processing loops that run ami |
 | `show-me-your-work` | `prompts/pstack/skills/show-me-your-work` | Keep a reviewable decision trail for long-running or unattended work: a TSV log  |
+| `autonomy-loop` | `prompts/core/autonomy-loop` | 无人值守循环契约（Autonomy Loop） |
 
-## 按需 Prompt（on_demand，8 项）
+## 按需 Prompt（on_demand，14 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -26,6 +27,12 @@
 | `principle-sequence-verifiable-units` | `prompts/pstack/skills/principle-sequence-verifiable-units` | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how  |
 | `reflect` | `prompts/pstack/skills/reflect` | Mine the active transcript for durable learnings and route each to a concrete ed |
 | `setup-pstack` | `prompts/pstack/skills/setup-pstack` | Configure which models pstack uses per role and at what reasoning budget. Detect |
+| `README.md` | `adapters/README.md` | README.md |
+| `capabilities.json` | `adapters/notify/capabilities.json` | capabilities.json |
+| `README.md` | `prompts/upstream/kylin-autodev/README.md` | README.md |
+| `tapd-autodev` | `prompts/upstream/kylin-autodev/source/automation/tapd-autodev` | 从 TAPD 自动领取并实现分配给当前用户的需求/Bug 的完整开发闭环，由服务器 cron 每小时触发 Agent 执行。仓库目录 /home/ai/kyli |
+| `10-部署与漂移对账.md` | `prompts/upstream/kylin-autodev/docs/10-部署与漂移对账.md` | 10-部署与漂移对账.md |
+| `08-通知协议.md` | `prompts/upstream/kylin-autodev/docs/08-通知协议.md` | 08-通知协议.md |
 
 ## 权限边界
 
