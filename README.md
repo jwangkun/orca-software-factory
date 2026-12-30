@@ -24,6 +24,67 @@
 
 从上到下分为五层，每层只跟相邻的层通过明确契约通信。
 
+```mermaid
+flowchart TB
+  subgraph IN["入口层 · 任务与事件 / adapters/tasks"]
+    SRC["TAPD · GitHub Issues · Jira · Linear · GitLab Issues · 本地队列 · 人工分派卡"]
+  end
+
+  subgraph SCHED["调度入口"]
+    LOOP["定时轮询 run-autodev.sh<br/>文件锁防重入 · 429 退避 · 断点续跑"]
+    CHIEF["Chief · 唯一编排者与串行合并入口<br/>不写业务代码 · 不判独立验证"]
+  end
+
+  subgraph LEDGER["两本账（仅 Chief 权威写入）"]
+    Q["queue.json · 任务间 9 态机"]
+    W["workflow-state.json · 任务内阶段与审计"]
+  end
+
+  subgraph EXEC["执行层 · 隔离 worktree / 白名单写入"]
+    PM["PM&Design · 需求转 spec"]
+    ARCH["Architect · 方案与边界"]
+    DEV["FullStack 工程师 · 实现"]
+    BUG["Bug 调查 · 复现与根因"]
+    OPS["运维管家 · 部署与漂移 · 录屏取证"]
+  end
+
+  subgraph GATE["验证与证据层 · 无证不合"]
+    TV["Test&Verifier · verify-app 真用户路径"]
+    PR["PR 评审 · 独立复核"]
+    ART["artifacts/verify-date/<br/>截图 · 录屏 · 响应体 · 日志 · sha256"]
+  end
+
+  subgraph HOST["代码仓与部署 / adapters/codehosts, deploy"]
+    GIT["GitHub · GitLab · 通用 Git<br/>公开 + 私有仓库 / 自建实例"]
+    DEP["漂移对账 · 线上真 200 校验"]
+  end
+
+  subgraph MEM["记忆与结构固化层"]
+    SIG["signal → proposal → review → canonical"]
+    FIX["Correct 阶梯<br/>结构 > lint/CI > 行为测试 > 文档"]
+  end
+
+  OUT["通知 / adapters/notify<br/>聚合云推 · 飞书 · Slack · 企业微信 · 豆包（纯文本）"]
+
+  SRC --> LOOP --> CHIEF
+  CHIEF <--> Q
+  CHIEF <--> W
+  CHIEF --> PM --> ARCH --> DEV
+  CHIEF --> BUG
+  CHIEF --> OPS
+  DEV --> TV --> ART
+  TV --> PR
+  OPS --> DEP
+  OPS --> ART
+  ART --> CHIEF
+  PR --> CHIEF
+  CHIEF --> GIT
+  CHIEF --> OUT
+  CHIEF --> SIG --> FIX
+  FIX -. "新闸门" .-> GATE
+  CHIEF -- "L1→L4 齐备：ff-only 合并 + 回写" --> SRC
+```
+
 **入口层（任务与事件）**  
 所有工作从这里进来：第三方项目管理系统（TAPD、GitHub Issues、Jira、Linear、GitLab Issues）、本地 JSONL 队列、Slack/IM 消息或人工分派卡。`adapters/tasks/` 为每个来源实现同一组命令：`list / show / claim / comment / update / whoami`，统一输出 JSON，认证凭据只走环境变量或 `chmod 600` 的私有配置。
 
