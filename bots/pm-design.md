@@ -15,7 +15,7 @@
 | `technical-writing` | `prompts/pstack/skills/technical-writing` | Layered technical-writing standard: Diátaxis structure, Google developer style s |
 | `design-buddy` | `prompts/vault/design-buddy` | 给封面、配图、图表定尺寸、图型、字号与配色，出图后归档到素材库并做可读性验收。管『图能不能用』，不管『图好不好看』。 |
 
-## 按需 Prompt（on_demand，5 项）
+## 按需 Prompt（on_demand，8 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -24,6 +24,9 @@
 | `principle-minimize-reader-load` | `prompts/pstack/skills/principle-minimize-reader-load` | Apply when reviewing or shaping code that's hard to trace. Count layers between  |
 | `principle-sequence-verifiable-units` | `prompts/pstack/skills/principle-sequence-verifiable-units` | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how  |
 | `reflect` | `prompts/pstack/skills/reflect` | Mine the active transcript for durable learnings and route each to a concrete ed |
+| `refine` | `prompts/upstream/noodle/skills/refine` | - |
+| `frontend-design` | `prompts/upstream/noodle/skills/frontend-design` | Create distinctive, production-grade frontend interfaces with high design qualit |
+| `interaction-design` | `prompts/upstream/noodle/skills/interaction-design` | Design and implement microinteractions, motion design, transitions, and user fee |
 
 ## 权限边界
 

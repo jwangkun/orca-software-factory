@@ -17,7 +17,7 @@
 | `templates/bot-creation-prompt.md` | 新建 / 改造 Bot 时的 Prompt 装配模板 | 建 Bot 前 |
 | `templates/bot-prompt-card.md` | 单 Bot 分配卡模板 | 新增角色时 |
 | `docs/PROMPT-ARCHITECTURE.md` | 五层 Prompt 栈、来源与许可、隐私边界 | 想知道提示词怎么组织 |
-| `docs/BOT-ALLOCATION.md` + `bots/manifest.json` | 11 个 Bot × Prompt 分配矩阵与机器清单 | 给 Bot 发提示词 |
+| `docs/BOT-ALLOCATION.md` + `bots/manifest.json` | 9 个 Bot × Prompt 分配矩阵与机器清单 | 给 Bot 发提示词 |
 | `docs/INTEGRATION-PLAN.md` | 资产盘点、三个断口与三阶段落地顺序 | 看整合来龙去脉 |
 | `docs/UPSTREAM-REPOS.md` | 网传七步与真实开源仓库逐条核对 | 核查外部说法 |
 | `prompts/INDEX.md` | 全部提示词逐项索引（60 pstack Skill + poteto 全套 + vault 方法） | 找具体提示词 |

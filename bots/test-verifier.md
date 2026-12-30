@@ -3,12 +3,12 @@
 > 由 `bots/manifest.json` 生成，勿手改；改分配先改 manifest、`docs/BOT-ALLOCATION.md` 与 `prompts/ROUTING.md`。
 > 角色层：**independent-verifier** ｜ 不可兼任：implementer
 
-## 必装 Prompt（core，15 项）
+## 必装 Prompt（core，18 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `SKILL.md` | `SKILL.md` | Orca 原生协议/提示词 |
-| `verify-gate` | `prompts/core/verify-gate` | Orca 原生协议/提示词 |
+| `SKILL.md` | `SKILL.md` | 参考资产 / 规则 |
+| `verify-gate` | `prompts/core/verify-gate` | 验证铁律（Verify Gate） |
 | `benchmark-checklist` | `prompts/pstack/skills/benchmark-checklist` | Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevanc |
 | `blast-radius` | `prompts/pstack/skills/blast-radius` | Find what a change could break somewhere else before it ships, beyond the diff,  |
 | `create-formal-verification-skill` | `prompts/pstack/skills/create-formal-verification-skill` | Generate a project-local skill that formally verifies the code where a bug costs |
@@ -19,21 +19,25 @@
 | `principle-sequence-verifiable-units` | `prompts/pstack/skills/principle-sequence-verifiable-units` | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how  |
 | `principle-test-behavior-not-implementation` | `prompts/pstack/skills/principle-test-behavior-not-implementation` | Apply when you write, change, or keep a test. Assert what the code's users can o |
 | `why` | `prompts/pstack/skills/why` | Use for 'why does X work this way', 'why we picked Y', design rationale, regress |
-| `bombadil.md` | `prompts/upstream/tools/bombadil.md` | Orca 原生协议/提示词 |
-| `playwright.md` | `prompts/upstream/tools/playwright.md` | Orca 原生协议/提示词 |
+| `bombadil.md` | `prompts/upstream/tools/bombadil.md` | 参考资产 / 规则 |
+| `playwright.md` | `prompts/upstream/tools/playwright.md` | 参考资产 / 规则 |
 | `vault-lint` | `prompts/vault/vault-lint` | 知识库体检：先跑 kb_lint.py 拿机器结论，再补脚本不查的三项（矛盾、敏感信息、存量域错放），最后收敛成本周该修的 5 件。 |
+| `adversarial-review` | `prompts/upstream/noodle/skills/adversarial-review` | - |
+| `quality` | `prompts/upstream/noodle/skills/quality` | Post-cook quality gate. Reviews completed cook work for correctness, scope disci |
+| `testing` | `prompts/upstream/noodle/skills/testing` | Test-driven development workflow for Noodle. Use when testing changes, writing |
 
-## 按需 Prompt（on_demand，7 项）
+## 按需 Prompt（on_demand，8 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `06-verify-and-ship.md` | `prompts/pstack/docs/guide/06-verify-and-ship.md` | Orca 原生协议/提示词 |
+| `06-verify-and-ship.md` | `prompts/pstack/docs/guide/06-verify-and-ship.md` | 参考资产 / 规则 |
 | `arena` | `prompts/pstack/skills/arena` | Spawn N parallel candidates at the same task, pick a base, graft the strongest p |
 | `principle-build-the-lever` | `prompts/pstack/skills/principle-build-the-lever` | Apply to any non-trivial work, not just bulk work: edits, migrations, analyses,  |
 | `reflect` | `prompts/pstack/skills/reflect` | Mine the active transcript for durable learnings and route each to a concrete ed |
 | `reflect` | `prompts/upstream/brainmaxxing/reflect` | - |
 | `review` | `prompts/upstream/brainmaxxing/review` | - |
-| `verification-skill-example` | `prompts/upstream/verification-skill-example` | Orca 原生协议/提示词 |
+| `verification-skill-example` | `prompts/upstream/verification-skill-example` | 参考资产 / 规则 |
+| `verify-atlas` | `prompts/upstream/verification-skill-example/.cursor/skills/verify-atlas` | Drive the Atlas workspace UI in a running Harbor Labs desktop build via CDP. Use |
 
 ## 权限边界
 

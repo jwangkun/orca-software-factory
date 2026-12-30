@@ -45,7 +45,7 @@ tags:
 | 想写什么 | 谁 | 怎么写 | 审批 |
 | --- | --- | --- | --- |
 | 缺口 / 矛盾 / 摩擦 / 过期 / 观察 | 任何 Agent | 在 `signals/YYYY-MM/` 新建（模板 `02_方法/模板/T-信号.md`） | 无（只追加） |
-| 事实 / 技能 / 指导 / 决策 新增或修改 | Curator（内容创作官 / Chief 整理角色）或库主 | `proposals/PROP-…`（模板 `T-提议.md`）；写全「改哪个文件 + 新内容 + 依据 + 关闭哪些 signal」 | Reviewer = 库主；普通条目可由授权的 Chief 代审；**guidance、对外口径、报价类只能库主本人批**；提议者不能自审 |
+| 事实 / 技能 / 指导 / 决策 新增或修改 | Curator（Chief 整理角色）或库主 | `proposals/PROP-…`（模板 `T-提议.md`）；写全「改哪个文件 + 新内容 + 依据 + 关闭哪些 signal」 | Reviewer = 库主；普通条目可由授权的 Chief 代审；**guidance、对外口径、报价类只能库主本人批**；提议者不能自审 |
 | 库主本人的直接决定 | 库主 | 直接写 canonical（等于自批） | — |
 | 跨场景规则候选 | 任何 Agent | `queue/graduation-queue.md` 加 `watching (new)` 行或 `count+1` | 只有库主改 `approved` 才可晋升 `guidance/` |
 | 跨天行动状态 | 库主 / 授权 Curator | 直接改 `05_运转/行动/行动总览.md` | — |

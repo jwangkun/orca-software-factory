@@ -7,10 +7,10 @@
 | 层 | 目录 | 内容 | 谁持有 | 来源 / 许可 |
 |---|---|---|---|---|
 | L0 协议层 | `SKILL.md`、`prompts/core/` | Orca 软件工厂主协议、分派卡、验证铁律、决策轨迹、Correct 阶梯、记忆回流、夜班契约 | Chief 与全体 Bot | 本仓库，MIT |
-| L1 原则与工作流层 | `prompts/pstack/skills/` | 60 个 Skill = 24 条 `principle-*` + 36 个技能；含 22 套 playbook 入口 `/poteto-mode` | 按角色分配（见 `docs/BOT-ALLOCATION.md`） | `cursor/plugins/pstack` v0.15.51，MIT，作者 Lauren Tan |
+| L1 原则与工作流层 | `prompts/pstack/skills/` | 60 个 Skill = 24 条 `principle-*` + 36 个技能；含 22 套 playbook 入口 `/poteto-mode` | 按角色分配（见 `docs/BOT-ALLOCATION.md`、`prompts/ROUTING.md`、`docs/PROMPT-CANON.md`） | `cursor/plugins/pstack` v0.15.51，MIT，作者 Lauren Tan |
 | L2 工具与验证层 | `prompts/upstream/`、`prompts/pstack/docs/` | noodle 调度/执行、brainmaxxing 记忆、poteto/how、verification-skill-example、Playwright / Bombadil 用法、pstack 官方 Guide 10 篇 | Test&Verifier / FullStack / Chief | `poteto/*`、`antithesishq/bombadil`、`microsoft/playwright`，各自原许可见 `prompts/INDEX.md` |
 | L3 Vault 方法层 | `prompts/vault/`、`references/obsidian/` | Obsidian 知识库 6 个 Skill、规则、记忆工厂 SOP、模板、14 个 lint/index/bootstrap 脚本、3 篇软件工厂笔记 | curator / content / executor / owner 四类分发角色 | 本机 Obsidian vault，库主自有 |
-| L4 Bot 分配层 | `bots/`、`templates/bot-creation-prompt.md` | 11 个真实 Orca Bot 的 Prompt 分配清单 + 建 Bot 时的 SOUL/AGENTS 拼装模板 | 建 Bot 的人或 Chief | 本仓库，MIT |
+| L4 Bot 分配层 | `bots/`、`templates/bot-creation-prompt.md` | 9 个开源 Orca Bot 的 Prompt 分配清单 + 建 Bot 时的 SOUL/AGENTS 拼装模板 | 建 Bot 的人或 Chief | 本仓库，MIT |
 
 ## 三条铁律
 

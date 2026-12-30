@@ -7,7 +7,7 @@
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `correct-loop` | `prompts/core/correct-loop` | Orca 原生协议/提示词 |
+| `correct-loop` | `prompts/core/correct-loop` | Correct 阶梯：把重复纠正固化成结构 |
 | `figure-it-out` | `prompts/pstack/skills/figure-it-out` | Design an auditable playbook when no narrower one fits: a large migration, an am |
 | `how` | `prompts/pstack/skills/how` | Use for \"how does X work\", code walkthroughs before changing something, and pl |
 | `principle-explain-the-number` | `prompts/pstack/skills/principle-explain-the-number` | Apply before you measure, and before you trust, report, or act on a number you m |
@@ -15,7 +15,7 @@
 | `recall` | `prompts/pstack/skills/recall` | Reconstruct your recent working context from your own chat history, live state,  |
 | `why` | `prompts/pstack/skills/why` | Use for 'why does X work this way', 'why we picked Y', design rationale, regress |
 
-## 按需 Prompt（on_demand，6 项）
+## 按需 Prompt（on_demand，8 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -25,6 +25,8 @@
 | `principle-laziness-protocol` | `prompts/pstack/skills/principle-laziness-protocol` | Apply when refactoring, evaluating diff size, or tempted to add abstractions, la |
 | `principle-sequence-verifiable-units` | `prompts/pstack/skills/principle-sequence-verifiable-units` | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how  |
 | `reflect` | `prompts/pstack/skills/reflect` | Mine the active transcript for durable learnings and route each to a concrete ed |
+| `oops` | `prompts/upstream/noodle/skills/oops` | Infrastructure fix for broken builds, failed tests, stale state, and environment |
+| `debugging` | `prompts/upstream/noodle/skills/debugging` | - |
 
 ## 权限边界
 

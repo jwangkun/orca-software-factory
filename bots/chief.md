@@ -3,14 +3,14 @@
 > 由 `bots/manifest.json` 生成，勿手改；改分配先改 manifest、`docs/BOT-ALLOCATION.md` 与 `prompts/ROUTING.md`。
 > 角色层：**coordinator** ｜ 不可兼任：implementer, independent-verifier
 
-## 必装 Prompt（core，16 项）
+## 必装 Prompt（core，18 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `SKILL.md` | `SKILL.md` | 起始 brain/ 记忆库（Obsidian 兼容，方法对照） |
-| `memory-loop` | `prompts/core/memory-loop` | 起始 brain/ 记忆库（Obsidian 兼容，方法对照） |
+| `SKILL.md` | `SKILL.md` | 参考资产 / 规则 |
+| `memory-loop` | `prompts/core/memory-loop` | 记忆回流（Memory Loop） |
 | `orca-factory` | `prompts/core/orca-factory` | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决 |
-| `overnight` | `prompts/core/overnight` | 起始 brain/ 记忆库（Obsidian 兼容，方法对照） |
+| `overnight` | `prompts/core/overnight` | Overnight / 无人值守契约 |
 | `arena` | `prompts/pstack/skills/arena` | Spawn N parallel candidates at the same task, pick a base, graft the strongest p |
 | `ketchup` | `prompts/pstack/skills/ketchup` | Catch the user up on what changed in this chat since their last message, in plai |
 | `poteto-help` | `prompts/pstack/skills/poteto-help` | Guides users through pstack setup, /poteto-mode, and picking the skill, playbook |
@@ -23,6 +23,8 @@
 | `reflect` | `prompts/upstream/brainmaxxing/reflect` | - |
 | `inbox-triage` | `prompts/vault/inbox-triage` | 把一篇待读内容判域、起标题、抽来源，并决定它进 03_知识、留在收件箱、进选题库还是去重归档。管入口，不管内容深度。 |
 | `orca-software-factory` | `prompts/vault/orca-software-factory` | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决 |
+| `policy.md` | `references/obsidian/policy.md` | 参考资产 / 规则 |
+| `guidance` | `references/obsidian/guidance` | 参考资产 / 规则 |
 
 ## 按需 Prompt（on_demand，16 项）
 
@@ -42,8 +44,8 @@
 | `plan` | `prompts/upstream/brainmaxxing/plan` | - |
 | `review` | `prompts/upstream/brainmaxxing/review` | - |
 | `ruminate` | `prompts/upstream/brainmaxxing/ruminate` | - |
-| `noodle-skill` | `prompts/upstream/noodle/noodle-skill` | - |
-| `schedule` | `prompts/upstream/noodle/schedule` | Orders scheduler. Reads .noodle/mise.json, writes .noodle/orders-next.json. Sche |
+| `noodle` | `prompts/upstream/noodle/skills/noodle` | - |
+| `schedule` | `prompts/upstream/noodle/skills/schedule` | Orders scheduler. Reads .noodle/mise.json, writes .noodle/orders-next.json. Sche |
 
 ## 权限边界
 

@@ -17,7 +17,7 @@
 | `principle-redesign-from-first-principles` | `prompts/pstack/skills/principle-redesign-from-first-principles` | Apply when integrating a new requirement into an existing design. |
 | `statechart` | `prompts/pstack/skills/statechart` | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report sho |
 
-## 按需 Prompt（on_demand，5 项）
+## 按需 Prompt（on_demand，6 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -26,6 +26,7 @@
 | `principle-model-the-domain` | `prompts/pstack/skills/principle-model-the-domain` | Apply when writing stateful logic, or when code branches a lot or repeats a shap |
 | `principle-sequence-verifiable-units` | `prompts/pstack/skills/principle-sequence-verifiable-units` | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how  |
 | `reflect` | `prompts/pstack/skills/reflect` | Mine the active transcript for durable learnings and route each to a concrete ed |
+| `refine` | `prompts/upstream/noodle/skills/refine` | - |
 
 ## 权限边界
 

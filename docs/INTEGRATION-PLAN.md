@@ -12,7 +12,7 @@ poteto 那套流程的四个部件，Orca 体系都有对应物，且有几处�
 | 专职 bot（pstack 的 playbook 角色） | FullStack 工程师、Architect、Test&Verifier、PR 评审、Bug 调查、PM&Design、运维管家 | 比 poteto 多出需求/架构/运维/反馈四个角色 |
 | pstack 60 skill / 24 原则 | `pstack@cursor-plugins` 0.15.51 已装进 Claude Code（60 skill 齐全，含两个 subagent）；另有 `tapd-autodev`、`helix:*`、`ai-shipping:*` | 装了但此前未跑 `/pstack:setup-pstack`（`~/.claude/rules/pstack-models.md` 不存在） |
 | verify-<app> 无证不合 | Test&Verifier + `ai-shipping:release-gate/independent-review` + 各项目 `verify.sh` | 有验收角色和项目脚本，但缺项目级「用户路径验证技能 + 功能地图」 |
-| brainmaxxing 记忆 | Obsidian vault `00_底座/记忆工厂/`（facts/skills/guidance/decisions + signals/proposals/reviews）+ 11 个 bot 统一入口 | 比 brainmaxxing 完整：它有 reflect/ruminate 四步，咱们有角色分层、冲突优先级、提议审批链和审计日志 |
+| brainmaxxing 记忆 | Obsidian vault `00_底座/记忆工厂/`（facts/skills/guidance/decisions + signals/proposals/reviews）+ bot 统一入口（开源版 9 个角色，已剔除内容创作与商机情报） | 比 brainmaxxing 完整：它有 reflect/ruminate 四步，咱们有角色分层、冲突优先级、提议审批链和审计日志 |
 | 夜班循环 | tender-master Linear 无人值守开发（每小时，enabled）、`tapd-autodev` | 已有真实跑起来的夜班，且是「Linear→队列→实现→验证→合并→回写」 |
 
 因此，整合重点不是搬运 60 个 skill，而是补三个断口并给现有流程加一条验证铁律。

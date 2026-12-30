@@ -1,6 +1,6 @@
 # Bot 分配表：建 Bot 时怎么发提示词
 
-本表基于本机 `orca bot list` 的真实 11 个 Bot（`2026-12-30`）。每个 Bot 的 Prompt 包在 [`bots/`](../bots/)，机器可读版本在 [`bots/manifest.json`](../bots/manifest.json)。
+本表基于本机 `orca bot list` 的真实 9 个开源 Bot（`2026-12-30`）。每个 Bot 的 Prompt 包在 [`bots/`](../bots/)，机器可读版本在 [`bots/manifest.json`](../bots/manifest.json)。
 
 ## 分配原则
 
@@ -9,7 +9,7 @@
 - **验证者与实现者分离**：`create-verification-skill` / `maintain-verification-skill` / `prove-it-works` 只给独立验证角色。
 - **记忆写入走提议**：只有 Chief（curator）可将 `signal → proposal` 写出，任何 Bot 不得直改 canonical。
 
-## 11 个 Bot × Prompt 包
+## 9 个 Bot × 核心 Prompt 包
 
 | Bot（真实名称） | 角色层 | 核心分配（相对 `prompts/`） | 不允许兼任 |
 |---|---|---|---|
@@ -21,11 +21,9 @@
 | **Architect** | 方案与边界判断 | `pstack/skills/architect`、`pstack/skills/principle-foundational-thinking`、`pstack/skills/principle-redesign-from-first-principles`、`pstack/skills/principle-exhaust-the-design-space`、`pstack/skills/principle-attack-the-premise`、`pstack/skills/principle-boundary-discipline`、`pstack/skills/statechart` | 不接实现 |
 | **PM&Design** | 需求 → spec / PRD / UX | `pstack/skills/principle-experience-first`、`pstack/skills/principle-model-the-domain`、`pstack/skills/reframe`、`pstack/skills/teach`、`pstack/skills/no-prose`、`pstack/skills/technical-writing`、`vault/design-buddy` | 不定技术合并 |
 | **运维管家** | 部署校验 / 服务器 / worktree | `pstack/skills/principle-make-operations-idempotent`、`pstack/skills/principle-guard-the-context-window`、`pstack/skills/automate-me`、`pstack/skills/blast-radius`、`pstack/skills/show-me-your-work`、`core/overnight` | 不绕过库主做不可逆发布 |
-| **内容创作官** | 内容运营闭环 | `pstack/skills/principle-subtract-before-you-add`、`pstack/skills/principle-minimize-reader-load`、`pstack/skills/technical-writing`、`pstack/skills/unslop`、`pstack/skills/no-prose`、`vault/creator-buddy`、`references/obsidian/模板` | 对外发布需库主确认 |
-| **AI 商机情报** | 每日情报日报 | `pstack/skills/principle-explain-the-number`、`pstack/skills/principle-experience-first`、`pstack/skills/in-your-own-words`、`pstack/skills/unslop` | 不外发未经确认的链接 |
 | **Suport Team** | Slack 分发与初筛 | `pstack/skills/principle-never-block-on-the-human`、`pstack/skills/principle-minimize-reader-load`、`vault/inbox-triage`、`vault/read-buddy` | 不直接改 canonical |
 
-上表列出各角色**核心必装包**；全部 60 个 pstack Skill 连同 vault 方法 Skill、poteto 上游 Skill 与 Orca 核心包共 **81 项**，已逐一分配到对应 Bot 的 `core` 或 `on_demand`，并由 `scripts/install-prompts.sh` 实际安装到 `~/.orca/bots/<dir>/prompts/`。逐项归属、加载方式与用途见 [`prompts/ROUTING.md`](../prompts/ROUTING.md)；`scripts/verify-repo.sh` 强制校验「零无归属 Skill」。按需包不默认注入主上下文，命中触发条件时由该 Bot 自行加载，避免上下文污染。
+上表列出各角色**核心必装包**；全部 60 个 pstack Skill 连同 vault 方法 Skill、poteto 上游 Skill 与 Orca 核心包共 **108 项**（101 项分配 + 7 项正本去重参考副本），已逐一分配到对应 Bot 的 `core` 或 `on_demand`，并由 `scripts/install-prompts.sh` 实际安装到 `~/.orca/bots/<dir>/prompts/`。逐项归属、加载方式与用途见 [`prompts/ROUTING.md`](../prompts/ROUTING.md)；`scripts/verify-repo.sh` 强制校验「零无归属、正本去重」。按需包不默认注入主上下文，命中触发条件时由该 Bot 自行加载，避免上下文污染。
 
 ## 新建 Bot 时的标准流程（必做）
 
@@ -52,6 +50,6 @@ orca bot create --offer \
 
 6. **验收**：`orca bot list` 能看到新 Bot；`~/.orca/bots/<dir>/prompts/INDEX.md` 列出已分配 Prompt；独立验证者与实现者不是同一个 Bot；`scripts/verify-repo.sh` 0 错误。
 
-## 分配的最小可运行集（没有完整 11 个 Bot 时）
+## 分配的最小可运行集（没有完整 9 个 Bot 时）
 
 只要三个分离角色即可开工：**协调者（Chief 或发起人）+ 实现者（FullStack 或一次性 worker）+ 独立验证者（Test&Verifier 或只读验证 worker）**。独立验证者无降级。对应最小 Prompt 包：`core/orca-factory`、`pstack/skills/poteto-mode`、`pstack/skills/create-verification-skill`、`pstack/skills/principle-prove-it-works`、`core/verify-gate`。

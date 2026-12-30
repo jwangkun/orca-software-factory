@@ -7,7 +7,7 @@
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `overnight` | `prompts/core/overnight` | Orca 原生协议/提示词 |
+| `overnight` | `prompts/core/overnight` | Overnight / 无人值守契约 |
 | `automate-me` | `prompts/pstack/skills/automate-me` | Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/captur |
 | `blast-radius` | `prompts/pstack/skills/blast-radius` | Find what a change could break somewhere else before it ships, beyond the diff,  |
 | `principle-guard-the-context-window` | `prompts/pstack/skills/principle-guard-the-context-window` | Apply when context is filling up: large outputs, long files, repeated reads, fan |

@@ -48,8 +48,6 @@ declare -A BOT_PATHS=(
   [architect]=architect
   [pm-design]=pm-design
   [ops-steward]=bot
-  [content-officer]=bot-3
-  [ai-opportunity]=slack
   [support-team]=bot-2
 )
 

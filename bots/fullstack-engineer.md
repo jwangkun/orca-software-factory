@@ -7,8 +7,8 @@
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `SKILL.md` | `SKILL.md` | Orca 原生协议/提示词 |
-| `correct-loop` | `prompts/core/correct-loop` | Orca 原生协议/提示词 |
+| `SKILL.md` | `SKILL.md` | 参考资产 / 规则 |
+| `correct-loop` | `prompts/core/correct-loop` | Correct 阶梯：把重复纠正固化成结构 |
 | `orca-factory` | `prompts/core/orca-factory` | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决 |
 | `correct` | `prompts/pstack/skills/correct` | Find the mistakes agents keep repeating in this repo and make each one impossibl |
 | `how` | `prompts/pstack/skills/how` | Use for \"how does X work\", code walkthroughs before changing something, and pl |
@@ -24,9 +24,9 @@
 | `tdd` | `prompts/pstack/skills/tdd` | Use only when the user explicitly asks for TDD, a failing test, or a regression  |
 | `typescript-best-practices` | `prompts/pstack/skills/typescript-best-practices` | TypeScript best practices. Use when reading or editing any .ts or .tsx file. |
 | `how` | `prompts/upstream/how` | Explain how something works in this codebase by exploring code and producing a c |
-| `execute` | `prompts/upstream/noodle/execute` | - |
+| `execute` | `prompts/upstream/noodle/skills/execute` | - |
 
-## 按需 Prompt（on_demand，11 项）
+## 按需 Prompt（on_demand，26 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -40,7 +40,22 @@
 | `why` | `prompts/pstack/skills/why` | Use for 'why does X work this way', 'why we picked Y', design rationale, regress |
 | `plan` | `prompts/upstream/brainmaxxing/plan` | - |
 | `reflect` | `prompts/upstream/brainmaxxing/reflect` | - |
-| `playwright.md` | `prompts/upstream/tools/playwright.md` | Orca 原生协议/提示词 |
+| `playwright.md` | `prompts/upstream/tools/playwright.md` | 参考资产 / 规则 |
+| `ast-grep` | `prompts/upstream/noodle/skills/ast-grep` | - |
+| `codex` | `prompts/upstream/noodle/skills/codex` | - |
+| `commit` | `prompts/upstream/noodle/skills/commit` | Create conventional commit messages. Use when the user says "commit this", "save |
+| `debugging` | `prompts/upstream/noodle/skills/debugging` | - |
+| `find-skills` | `prompts/upstream/noodle/skills/find-skills` | - |
+| `go-best-practices` | `prompts/upstream/noodle/skills/go-best-practices` | Production Go patterns — lifecycle, concurrency, config, testing, CI. Use when |
+| `react-best-practices` | `prompts/upstream/noodle/skills/react-best-practices` | - |
+| `skill-creator` | `prompts/upstream/noodle/skills/skill-creator` | - |
+| `todo` | `prompts/upstream/noodle/skills/todo` | - |
+| `ts-best-practices` | `prompts/upstream/noodle/skills/ts-best-practices` | TypeScript type safety guidelines for writing maximally type-safe code. Apply th |
+| `worktree` | `prompts/upstream/noodle/skills/worktree` | - |
+| `testing` | `prompts/upstream/noodle/skills/testing` | Test-driven development workflow for Noodle. Use when testing changes, writing |
+| `frontend-design` | `prompts/upstream/noodle/skills/frontend-design` | Create distinctive, production-grade frontend interfaces with high design qualit |
+| `interaction-design` | `prompts/upstream/noodle/skills/interaction-design` | Design and implement microinteractions, motion design, transitions, and user fee |
+| `make-interfaces-feel-better` | `prompts/upstream/noodle/skills/make-interfaces-feel-better` | Design engineering principles for making interfaces feel polished. Use when buil |
 
 ## 权限边界
 

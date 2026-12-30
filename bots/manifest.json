@@ -33,7 +33,9 @@
         "prompts/pstack/skills/show-me-your-work",
         "prompts/upstream/brainmaxxing/reflect",
         "prompts/vault/inbox-triage",
-        "prompts/vault/orca-software-factory"
+        "prompts/vault/orca-software-factory",
+        "references/obsidian/policy.md",
+        "references/obsidian/guidance"
       ],
       "on_demand": [
         "prompts/pstack/skills/bro",
@@ -50,8 +52,8 @@
         "prompts/upstream/brainmaxxing/plan",
         "prompts/upstream/brainmaxxing/review",
         "prompts/upstream/brainmaxxing/ruminate",
-        "prompts/upstream/noodle/noodle-skill",
-        "prompts/upstream/noodle/schedule"
+        "prompts/upstream/noodle/skills/noodle",
+        "prompts/upstream/noodle/skills/schedule"
       ],
       "auto": [
         "只读检查",
@@ -94,7 +96,7 @@
         "prompts/pstack/skills/tdd",
         "prompts/pstack/skills/typescript-best-practices",
         "prompts/upstream/how",
-        "prompts/upstream/noodle/execute"
+        "prompts/upstream/noodle/skills/execute"
       ],
       "on_demand": [
         "prompts/pstack/skills/arena",
@@ -107,7 +109,23 @@
         "prompts/pstack/skills/why",
         "prompts/upstream/brainmaxxing/plan",
         "prompts/upstream/brainmaxxing/reflect",
-        "prompts/upstream/tools/playwright.md"
+        "prompts/upstream/tools/playwright.md",
+        "prompts/upstream/noodle/skills/ast-grep",
+        "prompts/upstream/noodle/skills/codex",
+        "prompts/upstream/noodle/skills/commit",
+        "prompts/upstream/noodle/skills/debugging",
+        "prompts/upstream/noodle/skills/find-skills",
+        "prompts/upstream/noodle/skills/go-best-practices",
+        "prompts/upstream/noodle/skills/react-best-practices",
+        "prompts/upstream/noodle/skills/skill-creator",
+        "prompts/upstream/noodle/skills/todo",
+        "prompts/upstream/noodle/skills/ts-best-practices",
+        "prompts/upstream/noodle/skills/worktree",
+        "prompts/upstream/noodle/skills/testing",
+        "prompts/upstream/noodle/skills/frontend-design",
+        "prompts/upstream/noodle/skills/interaction-design",
+        "prompts/upstream/noodle/skills/make-interfaces-feel-better",
+        "prompts/pstack/skills/unslop"
       ],
       "auto": [
         "独立 worktree 写入",
@@ -145,7 +163,10 @@
         "prompts/pstack/skills/why",
         "prompts/upstream/tools/bombadil.md",
         "prompts/upstream/tools/playwright.md",
-        "prompts/vault/vault-lint"
+        "prompts/vault/vault-lint",
+        "prompts/upstream/noodle/skills/adversarial-review",
+        "prompts/upstream/noodle/skills/quality",
+        "prompts/upstream/noodle/skills/testing"
       ],
       "on_demand": [
         "prompts/pstack/docs/guide/06-verify-and-ship.md",
@@ -224,7 +245,9 @@
         "prompts/pstack/skills/principle-attack-the-premise",
         "prompts/pstack/skills/principle-laziness-protocol",
         "prompts/pstack/skills/principle-sequence-verifiable-units",
-        "prompts/pstack/skills/reflect"
+        "prompts/pstack/skills/reflect",
+        "prompts/upstream/noodle/skills/oops",
+        "prompts/upstream/noodle/skills/debugging"
       ],
       "auto": [
         "复现与定位，写根因报告"
@@ -258,7 +281,8 @@
         "prompts/pstack/skills/principle-explain-the-number",
         "prompts/pstack/skills/principle-model-the-domain",
         "prompts/pstack/skills/principle-sequence-verifiable-units",
-        "prompts/pstack/skills/reflect"
+        "prompts/pstack/skills/reflect",
+        "prompts/upstream/noodle/skills/refine"
       ],
       "auto": [
         "方案评审与边界判断"
@@ -290,7 +314,10 @@
         "prompts/pstack/skills/principle-build-the-lever",
         "prompts/pstack/skills/principle-minimize-reader-load",
         "prompts/pstack/skills/principle-sequence-verifiable-units",
-        "prompts/pstack/skills/reflect"
+        "prompts/pstack/skills/reflect",
+        "prompts/upstream/noodle/skills/refine",
+        "prompts/upstream/noodle/skills/frontend-design",
+        "prompts/upstream/noodle/skills/interaction-design"
       ],
       "auto": [
         "产出 spec / PRD / UX 决策"
@@ -334,66 +361,6 @@
       ],
       "forbidden": [
         "绕过库主做不可逆发布"
-      ]
-    },
-    "content-officer": {
-      "orca_name": "内容创作官",
-      "layer": "content",
-      "cannot_also_be": [],
-      "core": [
-        "prompts/pstack/skills/arena",
-        "prompts/pstack/skills/no-prose",
-        "prompts/pstack/skills/principle-minimize-reader-load",
-        "prompts/pstack/skills/principle-subtract-before-you-add",
-        "prompts/pstack/skills/reflect",
-        "prompts/pstack/skills/technical-writing",
-        "prompts/pstack/skills/unslop",
-        "prompts/vault/creator-buddy",
-        "references/obsidian/模板"
-      ],
-      "on_demand": [
-        "prompts/pstack/skills/bro",
-        "prompts/pstack/skills/in-your-own-words",
-        "prompts/pstack/skills/ketchup",
-        "prompts/pstack/skills/ketchup-video",
-        "prompts/pstack/skills/principle-build-the-lever",
-        "prompts/pstack/skills/principle-sequence-verifiable-units",
-        "prompts/upstream/brainmaxxing/plan"
-      ],
-      "auto": [
-        "选题、草稿、数据复盘"
-      ],
-      "confirm": [
-        "对外发布"
-      ],
-      "forbidden": [
-        "绕过库主直接发布"
-      ]
-    },
-    "ai-opportunity": {
-      "orca_name": "AI 商机情报",
-      "layer": "intel",
-      "cannot_also_be": [],
-      "core": [
-        "prompts/pstack/skills/in-your-own-words",
-        "prompts/pstack/skills/principle-experience-first",
-        "prompts/pstack/skills/principle-explain-the-number",
-        "prompts/pstack/skills/unslop"
-      ],
-      "on_demand": [
-        "prompts/pstack/skills/bro",
-        "prompts/pstack/skills/ketchup",
-        "prompts/pstack/skills/reflect",
-        "prompts/pstack/skills/technical-writing"
-      ],
-      "auto": [
-        "搜集与整理日报"
-      ],
-      "confirm": [
-        "对外分发"
-      ],
-      "forbidden": [
-        "发送未经确认的外部链接"
       ]
     },
     "support-team": {

@@ -1,19 +1,19 @@
 # Prompt 总目录
 
-> 本仓库全部提示词资产的索引。安装方式见 `scripts/install-prompts.sh`，角色分配见 `docs/BOT-ALLOCATION.md`，**81 项全量归属表**见 `prompts/ROUTING.md`，机器可读清单见 `bots/manifest.json`。
+> 全部提示词资产的逐项索引。角色分配见 `docs/BOT-ALLOCATION.md`，**全量归属路由表**见 `prompts/ROUTING.md`，正本去重规则见 `docs/PROMPT-CANON.md`，机器可读清单见 `bots/manifest.json`。
 
 ## 统计
 
 | 分区 | 说明 | 来源 / 许可 |
 | --- | --- | --- |
 | `core/` | Orca 原生协议、验证铁律、Correct 阶梯、记忆回流、夜班契约 | 本仓库，MIT |
-| `pstack/skills/` | 60 个 Skill（24 原则 + 36 技能）+ 2 个 subagent + 10 篇官方 Guide | `cursor/plugins/pstack` v0.15.51，MIT，Lauren Tan |
-| `upstream/noodle/` | 调度/执行 Skill、4 个 backlog adapter、配置样例 | `poteto/noodle` v0.1.5，MIT |
-| `upstream/brainmaxxing/` | 6 个记忆 Skill、2 个 hook、起始 `brain/` | `poteto/brainmaxxing`，MIT |
-| `upstream/how/` | 老代码解释 Skill | `poteto/how`，MIT |
-| `upstream/verification-skill-example/` | 验证技能形状示例（虚构数据，无 license） | `poteto/verification-skill-example` |
+| `pstack/` | 60 Skill（24 原则 + 36 技能）+ 2 subagent + 10 篇官方 Guide + README + MIT LICENSE | `cursor/plugins/pstack` v0.15.51，MIT，Lauren Tan |
+| `upstream/noodle/` | 29 个执行期 Skill、4 个 backlog adapter、hooks、安装文档 | `poteto/noodle` v0.1.5，MIT |
+| `upstream/brainmaxxing/` | 6 个记忆 Skill、2 个 hook、起始 `brain/`、CLAUDE.md | `poteto/brainmaxxing`，MIT |
+| `upstream/how/` | 老代码解释 Skill + 4 个 reference prompt | `poteto/how`，MIT |
+| `upstream/verification-skill-example/` | `verify-atlas` 形状示例（虚构数据、无 license） | `poteto/verification-skill-example` |
 | `upstream/tools/` | Playwright / Bombadil 在 Orca 中的用法卡 | 本仓库，MIT |
-| `vault/` | Obsidian 知识库 6 个 Skill | 本机 vault，库主自有 |
+| `vault/` | Obsidian 知识库 5 个方法 Skill | 本机 vault，库主自有 |
 
 ## pstack 60 Skill（24 原则 + 36 技能）
 
@@ -83,6 +83,38 @@
 - [`unslop`](pstack/skills/unslop/SKILL.md)
 - [`why`](pstack/skills/why/SKILL.md)
 
+## upstream/noodle 29 个执行期 Skill
+
+- [`adversarial-review`](upstream/noodle/skills/adversarial-review/SKILL.md)
+- [`ast-grep`](upstream/noodle/skills/ast-grep/SKILL.md)
+- [`brain`](upstream/noodle/skills/brain/SKILL.md)
+- [`codex`](upstream/noodle/skills/codex/SKILL.md)
+- [`commit`](upstream/noodle/skills/commit/SKILL.md)
+- [`debugging`](upstream/noodle/skills/debugging/SKILL.md)
+- [`execute`](upstream/noodle/skills/execute/SKILL.md)
+- [`find-skills`](upstream/noodle/skills/find-skills/SKILL.md)
+- [`frontend-design`](upstream/noodle/skills/frontend-design/SKILL.md)
+- [`go-best-practices`](upstream/noodle/skills/go-best-practices/SKILL.md)
+- [`interaction-design`](upstream/noodle/skills/interaction-design/SKILL.md)
+- [`make-interfaces-feel-better`](upstream/noodle/skills/make-interfaces-feel-better/SKILL.md)
+- [`meditate`](upstream/noodle/skills/meditate/SKILL.md)
+- [`noodle`](upstream/noodle/skills/noodle/SKILL.md)
+- [`oops`](upstream/noodle/skills/oops/SKILL.md)
+- [`plan`](upstream/noodle/skills/plan/SKILL.md)
+- [`quality`](upstream/noodle/skills/quality/SKILL.md)
+- [`react-best-practices`](upstream/noodle/skills/react-best-practices/SKILL.md)
+- [`refine`](upstream/noodle/skills/refine/SKILL.md)
+- [`reflect`](upstream/noodle/skills/reflect/SKILL.md)
+- [`review`](upstream/noodle/skills/review/SKILL.md)
+- [`ruminate`](upstream/noodle/skills/ruminate/SKILL.md)
+- [`schedule`](upstream/noodle/skills/schedule/SKILL.md)
+- [`skill-creator`](upstream/noodle/skills/skill-creator/SKILL.md)
+- [`testing`](upstream/noodle/skills/testing/SKILL.md)
+- [`todo`](upstream/noodle/skills/todo/SKILL.md)
+- [`ts-best-practices`](upstream/noodle/skills/ts-best-practices/SKILL.md)
+- [`unslop`](upstream/noodle/skills/unslop/SKILL.md)
+- [`worktree`](upstream/noodle/skills/worktree/SKILL.md)
+
 ## 其它 Prompt 资产
 
 - `prompts/core/verify-gate/PROMPT.md`
@@ -92,6 +124,7 @@
 - `prompts/core/orca-factory/dispatch-card.md`
 - `prompts/core/overnight/PROMPT.md`
 - `prompts/core/correct-loop/PROMPT.md`
+- `prompts/pstack/README.md`
 - `prompts/pstack/agents/comment-sicko.md`
 - `prompts/pstack/agents/poteto-agent.md`
 - `prompts/pstack/docs/guide/01-setup.md`
@@ -106,7 +139,6 @@
 - `prompts/pstack/docs/guide/10-recipes-and-pitfalls.md`
 - `prompts/pstack/docs/guide/README.md`
 - `prompts/pstack/docs/harness/claude-code.md`
-- `prompts/vault/creator-buddy/SKILL.md`
 - `prompts/vault/inbox-triage/SKILL.md`
 - `prompts/vault/orca-software-factory/README.md`
 - `prompts/vault/orca-software-factory/SKILL.md`
@@ -120,6 +152,8 @@
 - `prompts/vault/design-buddy/SKILL.md`
 - `prompts/upstream/tools/bombadil.md`
 - `prompts/upstream/tools/playwright.md`
+- `prompts/upstream/brainmaxxing/CLAUDE.md`
+- `prompts/upstream/brainmaxxing/README.md`
 - `prompts/upstream/brainmaxxing/plan/SKILL.md`
 - `prompts/upstream/brainmaxxing/reflect/SKILL.md`
 - `prompts/upstream/brainmaxxing/meditate/SKILL.md`
@@ -147,6 +181,7 @@
 - `prompts/upstream/brainmaxxing/brain/principles/redesign-from-first-principles.md`
 - `prompts/upstream/brainmaxxing/brain/principles/serialize-shared-state-mutations.md`
 - `prompts/upstream/brainmaxxing/brain/principles/subtract-before-you-add.md`
+- `prompts/upstream/how/README.md`
 - `prompts/upstream/how/SKILL.md`
 - `prompts/upstream/how/references/critic-prompt.md`
 - `prompts/upstream/how/references/critique-rubric.md`
@@ -189,16 +224,25 @@
 - `prompts/upstream/verification-skill-example/.cursor/skills/verify-atlas/references/features/working-tree.md`
 - `prompts/upstream/verification-skill-example/.cursor/skills/verify-atlas/references/features/workspace-chrome.md`
 - `prompts/upstream/verification-skill-example/.cursor/skills/verify-atlas/references/features/workspace-groups.md`
-- `prompts/upstream/noodle/schedule/SKILL.md`
-- `prompts/upstream/noodle/noodle-skill/SKILL.md`
-- `prompts/upstream/noodle/noodle-skill/references/configuration.md`
-- `prompts/upstream/noodle/noodle-skill/references/skill-authoring.md`
-- `prompts/upstream/noodle/execute/SKILL.md`
+- `prompts/upstream/noodle/CLAUDE.md`
+- `prompts/upstream/noodle/INSTALL.md`
+- `prompts/upstream/noodle/README.md`
 
 ## Obsidian 笔记与方法资产
 
 - `references/obsidian/AGENTS.md`
 - `references/obsidian/_SOP.md`
+- `references/obsidian/policy.md`
+- `references/obsidian/guidance/GUID-不编造-数字须有证据.md`
+- `references/obsidian/guidance/GUID-合规脱敏红线.md`
+- `references/obsidian/guidance/GUID-对外发布先库主确认.md`
+- `references/obsidian/guidance/GUID-拿不准留待分类.md`
+- `references/obsidian/guidance/GUID-结论先行-清单化.md`
+- `references/obsidian/guidance/GUID-能逆不删-先证据.md`
+- `references/obsidian/guidance/GUID-规则画像改动需库主确认.md`
+- `references/obsidian/guidance/GUID-记忆写入走提议.md`
+- `references/obsidian/guidance/GUID-链接用短名-零死链.md`
+- `references/obsidian/signals/SIG-2026-12-30-observation-pstack-24-原则与-60-技能未与-Orca-体系整合.md`
 - `references/obsidian/分发/manifest.example.json`
 - `references/obsidian/模板/T-事实.md`
 - `references/obsidian/模板/T-信号.md`
@@ -222,6 +266,19 @@
 - `references/obsidian/模板/知识笔记.md`
 - `references/obsidian/模板/选题卡.md`
 - `references/obsidian/模板/阅读笔记.md`
+- `references/obsidian/decisions/DEC-2026-10-21-01-六层八目录结构.md`
+- `references/obsidian/decisions/DEC-2026-10-21-02-去重只归档不删除.md`
+- `references/obsidian/decisions/DEC-2026-10-21-03-收件箱低置信度不硬分类.md`
+- `references/obsidian/decisions/DEC-2026-10-21-04-知识笔记七字段frontmatter.md`
+- `references/obsidian/decisions/DEC-2026-10-21-05-Agent不git提交-规则画像需人确认.md`
+- `references/obsidian/decisions/DEC-2026-10-21-09-13域不精简-预留域保持空.md`
+- `references/obsidian/decisions/DEC-2026-10-21-10-补frontmatter只干跑.md`
+- `references/obsidian/decisions/DEC-2026-12-25-01-v2.0四平面映射六层基因不变.md`
+- `references/obsidian/decisions/DEC-2026-12-25-02-记忆工厂落位00_底座-与旧三件并存.md`
+- `references/obsidian/decisions/DEC-2026-12-25-03-行动账本落位05_运转.md`
+- `references/obsidian/decisions/DEC-2026-12-25-04-真库v2迁移-备份先行-垃圾清理3项.md`
+- `references/obsidian/decisions/DEC-2026-12-25-05-死链修复-去括号留文字.md`
+- `references/obsidian/decisions/DEC-2026-12-25-06-v2迁移不动obsidian配置.md`
 - `references/obsidian/notes/poteto软件工厂可复现手册.md`
 - `references/obsidian/notes/poteto软件工厂网传说法核查表.md`
 - `references/obsidian/notes/软件工厂专区.md`
@@ -237,8 +294,6 @@
 - `references/obsidian/scripts/kb_reclassify.py`
 - `references/obsidian/scripts/new_note.py`
 - `references/obsidian/scripts/vault_lint.py`
-- `references/obsidian/scripts/__pycache__/kb_index.cpython-314.pyc`
-- `references/obsidian/scripts/__pycache__/kb_lint.cpython-314.pyc`
 - `references/obsidian/rules/v2-词表与枚举.md`
 - `references/obsidian/rules/仓库规则.md`
 - `references/obsidian/rules/分类规则.md`

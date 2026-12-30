@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verify-repo.sh — 校验 Prompt 基础设施完整性
+# verify-repo.sh — 校验 Prompt 基础设施完整性、正本去重与权限分离
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -7,16 +7,36 @@ ERR=0
 say() { printf '%-6s %s\n' "$1" "$2"; }
 fail() { say FAIL "$1"; ERR=$((ERR+1)); }
 
+# 已判定正本、保留为上游原貌参考但不分配给任何 Bot 的副本（见 docs/PROMPT-CANON.md）
+SUPERSEDED=(
+  "prompts/upstream/noodle/skills/reflect"
+  "prompts/upstream/noodle/skills/unslop"
+  "prompts/upstream/noodle/skills/brain"
+  "prompts/upstream/noodle/skills/meditate"
+  "prompts/upstream/noodle/skills/plan"
+  "prompts/upstream/noodle/skills/review"
+  "prompts/upstream/noodle/skills/ruminate"
+)
+is_superseded() {
+  local p="$1" s
+  for s in "${SUPERSEDED[@]}"; do [[ "$p" == "$s" ]] && return 0; done
+  return 1
+}
+
 # 1. manifest 引用的每个 prompt 路径都存在
 while IFS= read -r p; do
   [[ -z "$p" ]] && continue
   [[ -e "$p" ]] || fail "manifest 引用不存在: $p"
 done < <(jq -r '.bots[].core[], .bots[].on_demand[]' bots/manifest.json)
 
-# 2. 每个 bot 有分配卡
+# 2. 每个 bot 有分配卡；开源仓库不得包含已下线的两个角色
 while IFS= read -r b; do
   [[ -f "bots/$b.md" ]] || fail "缺少分配卡: bots/$b.md"
 done < <(jq -r '.bots | keys[]' bots/manifest.json)
+for b in content-officer ai-opportunity; do
+  jq -e --arg b "$b" '.bots[$b] == null' bots/manifest.json >/dev/null || fail "开源仓库不应包含角色: $b"
+  [[ ! -f "bots/$b.md" ]] || fail "开源仓库不应包含分配卡: bots/$b.md"
+done
 
 # 3. 独立验证者规则
 for p in prompts/core/verify-gate; do
@@ -32,29 +52,40 @@ done
 jq -e '.bots["fullstack-engineer"].core | index("prompts/pstack/skills/create-verification-skill") == null' bots/manifest.json >/dev/null \
   || fail "实现者不应持有验证判据 Prompt"
 
-# 4. pstack 60 skills 齐全 + 所有 Skill 都必须分配给至少一个 Bot
+# 4. 上游 Skill 数量齐全
 COUNT=$(find prompts/pstack/skills -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
 [[ "$COUNT" -eq 60 ]] || fail "pstack skills 应为 60，实为 $COUNT"
+NCOUNT=$(find prompts/upstream/noodle/skills -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
+[[ "$NCOUNT" -eq 29 ]] || fail "noodle skills 应为 29，实为 $NCOUNT"
+
+# 5. 所有 Skill / 提示词包都必须有归属（正本去重表除外）
 while IFS= read -r sk; do
   dir="$(dirname "$sk")"
+  is_superseded "$dir" && continue
   jq -e --arg p "$dir" '.bots | to_entries | any((.value.core + .value.on_demand) | index($p) != null)' bots/manifest.json >/dev/null \
     || fail "Skill 未分配给任何 Bot: $dir"
 done < <(find prompts -name SKILL.md -not -path 'prompts/pstack/docs/*')
 
-# 5. Obsidian 三篇笔记齐全
+# 6. Obsidian 三篇笔记与核心文档齐全
 for n in 软件工厂专区.md poteto软件工厂可复现手册.md poteto软件工厂网传说法核查表.md; do
   [[ -f "references/obsidian/notes/$n" ]] || fail "缺少 Obsidian 笔记: $n"
 done
-
-# 6. 关键文档与脚本
-for f in README.md SKILL.md docs/PROMPT-ARCHITECTURE.md docs/BOT-ALLOCATION.md docs/INTEGRATION-PLAN.md docs/UPSTREAM-REPOS.md prompts/INDEX.md scripts/install-prompts.sh scripts/sync-upstream.sh; do
+for f in README.md SKILL.md LICENSE \
+         docs/PROMPT-ARCHITECTURE.md docs/PROMPT-CANON.md docs/INTEGRATION-MAP.md \
+         docs/BOT-ALLOCATION.md docs/INTEGRATION-PLAN.md docs/UPSTREAM-REPOS.md \
+         prompts/INDEX.md prompts/ROUTING.md \
+         prompts/pstack/LICENSE prompts/pstack/README.md \
+         scripts/install-prompts.sh scripts/sync-upstream.sh; do
   [[ -f "$f" ]] || fail "缺少文件: $f"
 done
 
-# 7. 隐私扫描：禁止常见密钥形态
+# 7. 隐私扫描：常见密钥形态 + 个人姓名残留
 if grep -rEl 'ghp_[A-Za-z0-9]{36}|sk-[A-Za-z0-9]{32,}|-----BEGIN (RSA |EC )?PRIVATE KEY-----' \
     --exclude-dir=.git --exclude='*.out' --exclude='*.lean' . >/tmp/osf-secret-hits 2>/dev/null; then
   fail "疑似密钥，见 /tmp/osf-secret-hits"
+fi
+if grep -rl '王昆' --exclude-dir=.git --exclude=verify-repo.sh . >/tmp/osf-name-hits 2>/dev/null; then
+  fail "疑似个人姓名残留，见 /tmp/osf-name-hits"
 fi
 
 # 8. 可执行位
@@ -62,5 +93,5 @@ for s in scripts/*.sh; do
   [[ -x "$s" ]] || fail "不可执行: $s"
 done
 
-say OK "pstack skills=$COUNT, bots=$(jq '.bots|length' bots/manifest.json), prompts=$(find prompts -type f|wc -l|tr -d ' '), vault=$(find references/obsidian -type f|wc -l|tr -d ' ')"
+say OK "pstack=$COUNT noodle=$NCOUNT bots=$(jq '.bots|length' bots/manifest.json) prompts=$(find prompts -type f|wc -l|tr -d ' ') vault=$(find references/obsidian -type f|wc -l|tr -d ' ') superseded=${#SUPERSEDED[@]}"
 if [[ "$ERR" -gt 0 ]]; then echo "总错误: $ERR" >&2; exit 1; fi

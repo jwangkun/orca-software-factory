@@ -3,7 +3,7 @@ type: proposal
 id: PROP-YYYY-MM-DD-NN-<slug>
 title: <提议标题>
 status: proposed
-proposer: <curator | 内容创作官 | 库主>
+proposer: <curator | Chief 整理角色 | 库主>
 proposed_at: YYYY-MM-DD
 namespace: <facts|skills|guidance|decisions|mixed>
 ops: [<create_fact | supersede_fact | create_skill | supersede_skill | create_guidance | create_decision>]

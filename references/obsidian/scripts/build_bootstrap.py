@@ -6,7 +6,7 @@
   python3 05_运转/自动化/scripts/build_bootstrap.py --all | --role curator|content|executor|owner [--root <vault>] [--check-budget]
 
 角色 profile：
-  curator  整理型 Agent（内容创作官 / Chief 整理角色）：AGENTS 全文 + 我是谁 + 当前重点 + _索引 + 全部 guidance（all/curator/content）
+  curator  整理型 Agent（Chief 整理角色）：AGENTS 全文 + 我是谁 + 当前重点 + _索引 + 全部 guidance（all/curator/content）
            + pinned facts + pinned/近 90 天 decisions + 晋升队列 / open signals / 待审 proposals
   content  内容 Agent：同 curator + 内容速查（选题库 / 内容卡 / 画像写作与审稿）
   executor 执行型 Agent：AGENTS 全文 + 我是谁 + 当前重点 + _索引 + guidance（all/executor）+ pinned facts + pinned/近 90 天 decisions

@@ -7,7 +7,7 @@
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `verify-gate` | `prompts/core/verify-gate` | Orca 原生协议/提示词 |
+| `verify-gate` | `prompts/core/verify-gate` | 验证铁律（Verify Gate） |
 | `in-your-own-words` | `prompts/pstack/skills/in-your-own-words` | Restate in your own words what you think the user's goals are and what problem t |
 | `interrogate` | `prompts/pstack/skills/interrogate` | Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"chall |
 | `principle-boundary-discipline` | `prompts/pstack/skills/principle-boundary-discipline` | Apply when wiring validation, error handling, or framework adapters. Concentrate |

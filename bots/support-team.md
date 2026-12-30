@@ -18,8 +18,8 @@
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
-| `correct-loop` | `prompts/core/correct-loop` | Orca 原生协议/提示词 |
-| `memory-loop` | `prompts/core/memory-loop` | Orca 原生协议/提示词 |
+| `correct-loop` | `prompts/core/correct-loop` | Correct 阶梯：把重复纠正固化成结构 |
+| `memory-loop` | `prompts/core/memory-loop` | 记忆回流（Memory Loop） |
 | `orca-factory` | `prompts/core/orca-factory` | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决 |
 | `ketchup-video` | `prompts/pstack/skills/ketchup-video` | Catch the user up like /ketchup, with a short subtitled video of slides for what |
 | `poteto-help` | `prompts/pstack/skills/poteto-help` | Guides users through pstack setup, /poteto-mode, and picking the skill, playbook |
