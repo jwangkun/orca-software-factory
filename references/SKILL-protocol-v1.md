@@ -6,7 +6,7 @@ when_to_use: "用户说『派给团队做』『多 bot 并行』『无人值守�
 
 # orca-software-factory · Orca 软件工厂协议
 
-这套协议把 poteto 软件工厂里**可验证、无需新增调度层**的部分移植到现有 Orca 体系。不装 noodle，不建新 bot，不改 bot SOUL 与自动化 prompt；用 `orca orchestration worker-start/send` 做分派、已有 bot 做角色、记忆工厂做长期固化。
+这套协议直接跑在现有 Orca 多 Bot 体系之上：不新增调度层、不新建 Bot、不改 Bot SOUL 与自动化 prompt；用 `orca orchestration worker-start/send` 做分派、已有 Bot 做角色、记忆工厂做长期固化。
 
 适用边界：代码仓、自动化流程、知识库批量整理、跨 bot 交付。不适用：单 bot 一次能做完的小改、纯问答、需人工拍板的对外动作。
 
@@ -43,11 +43,11 @@ orca orchestration worker-start --worktree new-child --repo <project> --agent cl
 
 ### 3. Verify：无证不合（产出：真实验证证据 + decisions.tsv）
 
-代码仓硬要求（2026-12-30 库主拍板）：**每个项目仓必须建 `verify-<app>` 验证 skill 与特性地图**，这是完成判据的一部分，不是可选项。按 pstack `create-verification-skill` 的形状落到仓内（Claude Code 用 `.claude/skills/verify-<app>/`，Cursor 用 `.cursor/skills/verify-<app>/`）：
+代码仓硬要求（2026-12-30 库主拍板）：**每个项目仓必须建 `verify-<app>` 验证 skill 与特性地图**，这是完成判据的一部分，不是可选项。落到项目仓内（Claude Code 用 `.claude/skills/verify-<app>/`，Cursor 用 `.cursor/skills/verify-<app>/`）：
 
 - **Launch / Doctor / Drive / Evidence / Cleanup / Helpers** 六节，全部由仓库实况写出，不留占位符；`Drive` 用稳定句柄（ARIA label / data 属性 / 路由 / 命令提示串），不靠坐标和 tab 顺序。
 - **特性地图**：`features/README.md` + 每个用户可见特性 1 文件（起步 3–5 个），每篇回答「用户怎么到达 / 怎么驱动 / 什么可观测终态证明可用 / Gotchas」；种子数据不满足前置条件时报告失败原因，**不许为让 journey 通过而弱化判据**。
-- **生成即自证**：写完必须按自己的说明端到端跑一次（启动、doctor、驱动至少 1 个 mapped 特性、抓证据、清理），确认清理后证据仍在；未执行过的验证 skill 是草稿，不是交付物。代码变更后按 `maintain-verification-skill` 同步地图，不许让地图与实现漂移。
+- **生成即自证**：写完必须按自己的说明端到端跑一次（启动、doctor、驱动至少 1 个 mapped 特性、抓证据、清理），确认清理后证据仍在；未执行过的验证 skill 是草稿，不是交付物。代码变更后同步更新地图，不许让地图与实现漂移。
 - 证据必须走真实用户路径，`能编译 / 单测过了` 不算完成判据。按优先级取证据：
 
 1. 真实运行产物：启动应用、发出真实请求、抓响应体/截图/日志/落库行、或重跑脚本对比前后计数；
@@ -98,17 +98,14 @@ Chief 按队列逐个合并，一次只落一个 worktree；合并前重跑验�
 
 ## 常见错误
 
-- **装新调度层解决已存在的问题**：noodle 是 Cursor 生态的独立调度器，本机 push 停留在 2026-03-19；Orca 已有 `orchestration worker-start/send` 与 `automations`，新增一层只会多一个故障点。
-- **把 pstack 全套照搬**：`setup-pstack` 的模型预算选择、夜班 prompt 的战绩数字、verification-skill-example 的虚构公司都未经本机验证；只取机制，不取未验证结论。
+- **照搬未经本机验证的外部战绩**：只采用能在当前环境复核的机制，不把外部示例数字当结论。
 - **把绿 CI 当授权合并**：完成条件由真实产物与独立验证决定，不由时长或颜色决定。
 - **Chief 亲自接执行任务**：Chief 是协调与闸门角色；实现、独立验证、体检分别归 FullStack 工程师/worker、Test&Verifier、运维管家。
 - **重复纠正只写进对话**：下一轮一定重犯；写 signal 或做结构闸门。
-- **在 `plugins/cache/` 里改 pstack**：缓存会被升级覆盖；要改只改自己的 `02_方法/Skill/` 副本。
+- **在插件缓存目录里改上游 Skill**：缓存会被升级覆盖；要改只改自己的 `02_方法/Skill/` 副本。
 - **写记忆时顺手改 canonical**：curator 只发 proposals，提议者不自审。
 
 ## 来源
 
-- 可复现手册：`03_知识/人工智能/软件工厂/poteto软件工厂可复现手册.md`
-- 核查表：`03_知识/人工智能/软件工厂/poteto软件工厂网传说法核查表.md`
-- 本机 pstack 源码：`~/.claude/plugins/cache/cursor-plugins/pstack/0.15.51/`（`correct` / `show-me-your-work` / `reflect` / `create-verification-skill` / `swarm` / `arena` 与 24 条 `principle-*`）
 - Orca 规则：`00_底座/记忆工厂/_SOP.md`、`02_方法/README.md`、Chief `SOUL.md`
+- 执行记录：`05_运转/自动化/reports/software-factory-2026-12-30/`
