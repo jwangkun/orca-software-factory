@@ -11,7 +11,7 @@
 
 ## 9 个 Bot × 核心 Prompt 包
 
-| Bot（真实名称） | 角色层 | 核心分配（相对 `prompts/`） | 不允许兼任 |
+| Bot（真实名称） | 角色层 | 核心分配（相对 `skills/`） | 不允许兼任 |
 |---|---|---|---|
 | **Chief** | 协调者 / 串行合并 / curator | `pstack/skills/poteto-mode`、`pstack/skills/principle-separate-before-serializing-shared-state`、`pstack/skills/principle-never-block-on-the-human`、`pstack/skills/principle-outcome-oriented-execution`、`pstack/skills/show-me-your-work`、`vault/orca-software-factory`、`vault/inbox-triage`、`upstream/brainmaxxing/reflect`、`core/orca-factory` | 不接实现、不判独立验证 |
 | **FullStack 工程师** | 实现者（独立 worktree） | `pstack/skills/principle-prove-it-works`、`pstack/skills/principle-fix-root-causes`、`pstack/skills/principle-type-system-discipline`、`pstack/skills/principle-make-operations-idempotent`、`pstack/skills/principle-subtract-before-you-add`、`pstack/skills/tdd`、`pstack/skills/how`、`pstack/skills/correct`、`pstack/skills/typescript-best-practices`、`pstack/skills/no-comments`、`upstream/noodle/execute`、`upstream/how`、`core/orca-factory` | 不判自己写的代码通过 |
@@ -23,7 +23,7 @@
 | **运维管家** | 部署校验 / 服务器 / worktree | `pstack/skills/principle-make-operations-idempotent`、`pstack/skills/principle-guard-the-context-window`、`pstack/skills/automate-me`、`pstack/skills/blast-radius`、`pstack/skills/show-me-your-work`、`core/overnight` | 不绕过库主做不可逆发布 |
 | **Suport Team** | Slack 分发与初筛 | `pstack/skills/principle-never-block-on-the-human`、`pstack/skills/principle-minimize-reader-load`、`vault/inbox-triage`、`vault/read-buddy` | 不直接改 canonical |
 
-上表列出各角色**核心必装包**；全部 60 个 pstack Skill 连同 vault 方法 Skill、poteto 上游 Skill 与 Orca 核心包共 **125 项**（118 项分配 + 7 项正本去重参考副本），已逐一分配到对应 Bot 的 `core` 或 `on_demand`，并由 `scripts/install-prompts.sh` 实际安装到 `~/.orca/bots/<dir>/prompts/`。角色分配由 `scripts/generate-routing.py` 生成；逐项归属见 [`prompts/ROUTING.md`](../prompts/ROUTING.md)，适配器见 [`adapters/README.md`](../adapters/README.md)；`scripts/verify-repo.sh` 强制校验「零无归属、正本去重」。按需包不默认注入主上下文，命中触发条件时由该 Bot 自行加载，避免上下文污染。
+上表列出各角色**核心必装包**；全部 60 个 pstack Skill 连同 vault 方法 Skill、poteto 上游 Skill 与 Orca 核心包共 **125 项**（118 项分配 + 7 项正本去重参考副本），已逐一分配到对应 Bot 的 `core` 或 `on_demand`，并由 `scripts/install-skills.sh` 实际安装到 `~/.orca/bots/<dir>/skills/`。角色分配由 `scripts/generate-routing.py` 生成；逐项归属见 [`skills/ROUTING.md`](../skills/ROUTING.md)，适配器见 [`adapters/README.md`](../adapters/README.md)；`scripts/verify-repo.sh` 强制校验「零无归属、正本去重」。按需包不默认注入主上下文，命中触发条件时由该 Bot 自行加载，避免上下文污染。
 
 ## 新建 Bot 时的标准流程（必做）
 
@@ -44,11 +44,11 @@ orca bot create --offer \
 5. **库主点「Create bot」后安装 Prompt**：
 
 ```bash
-./scripts/install-prompts.sh --bot <bot-id> --check
-./scripts/install-prompts.sh --bot <bot-id>
+./scripts/install-skills.sh --bot <bot-id> --check
+./scripts/install-skills.sh --bot <bot-id>
 ```
 
-6. **验收**：`orca bot list` 能看到新 Bot；`~/.orca/bots/<dir>/prompts/INDEX.md` 列出已分配 Prompt；独立验证者与实现者不是同一个 Bot；`scripts/verify-repo.sh` 0 错误。
+6. **验收**：`orca bot list` 能看到新 Bot；`~/.orca/bots/<dir>/skills/INDEX.md` 列出已分配 Prompt；独立验证者与实现者不是同一个 Bot；`scripts/verify-repo.sh` 0 错误。
 
 ## 分配的最小可运行集（没有完整 9 个 Bot 时）
 

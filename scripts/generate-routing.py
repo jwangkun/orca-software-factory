@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate prompts/ROUTING.md, prompts/INDEX.md and bots/*.md from bots/manifest.json.
+"""Generate skills/ROUTING.md, skills/INDEX.md and bots/*.md from bots/manifest.json.
 
 Single source of truth: bots/manifest.json. Run after editing the manifest.
 """
@@ -9,19 +9,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M = json.load(open(os.path.join(ROOT, 'bots/manifest.json')))
 
 SUPERSEDED = {
-    'prompts/upstream/noodle/skills/reflect': 'pstack/skills/reflect',
-    'prompts/upstream/noodle/skills/unslop': 'pstack/skills/unslop',
-    'prompts/upstream/noodle/skills/brain': 'upstream/brainmaxxing/brain',
-    'prompts/upstream/noodle/skills/meditate': 'upstream/brainmaxxing/meditate',
-    'prompts/upstream/noodle/skills/plan': 'upstream/brainmaxxing/plan',
-    'prompts/upstream/noodle/skills/review': 'upstream/brainmaxxing/review',
-    'prompts/upstream/noodle/skills/ruminate': 'upstream/brainmaxxing/ruminate',
+    'skills/upstream/noodle/skills/reflect': 'pstack/skills/reflect',
+    'skills/upstream/noodle/skills/unslop': 'pstack/skills/unslop',
+    'skills/upstream/noodle/skills/brain': 'upstream/brainmaxxing/brain',
+    'skills/upstream/noodle/skills/meditate': 'upstream/brainmaxxing/meditate',
+    'skills/upstream/noodle/skills/plan': 'upstream/brainmaxxing/plan',
+    'skills/upstream/noodle/skills/review': 'upstream/brainmaxxing/review',
+    'skills/upstream/noodle/skills/ruminate': 'upstream/brainmaxxing/ruminate',
 }
 
 def skill_dirs():
     out = []
-    for base in ['prompts/pstack/skills', 'prompts/vault', 'prompts/upstream/noodle/skills',
-                 'prompts/upstream/brainmaxxing', 'prompts/upstream/how', 'prompts/upstream/devflow']:
+    for base in ['skills/pstack/skills', 'skills/vault', 'skills/upstream/noodle/skills',
+                 'skills/upstream/brainmaxxing', 'skills/upstream/how', 'skills/upstream/devflow']:
         d = os.path.join(ROOT, base)
         if not os.path.isdir(d):
             continue
@@ -34,29 +34,27 @@ def skill_dirs():
             if os.path.isfile(os.path.join(ROOT, p, 'SKILL.md')):
                 out.append(p)
     # core prompt packs
-    for d in sorted(os.listdir(os.path.join(ROOT, 'prompts/core'))):
-        out.append('prompts/core/' + d)
+    for d in sorted(os.listdir(os.path.join(ROOT, 'skills/core'))):
+        out.append('skills/core/' + d)
     # explicit references assigned in manifest
     for b, d in M['bots'].items():
         for p in d['core'] + d['on_demand']:
-            if not p.startswith('prompts/core/') and not p.startswith('prompts/pstack/skills/') \
-                    and not p.startswith('prompts/vault/') and not p.startswith('prompts/upstream/noodle/skills/') \
-                    and not p.startswith('prompts/upstream/brainmaxxing/') and not p.startswith('prompts/upstream/how/') \
-                    and not p.startswith('prompts/upstream/devflow/') \
+            if not p.startswith('skills/core/') and not p.startswith('skills/pstack/skills/') \
+                    and not p.startswith('skills/vault/') and not p.startswith('skills/upstream/noodle/skills/') \
+                    and not p.startswith('skills/upstream/brainmaxxing/') and not p.startswith('skills/upstream/how/') \
+                    and not p.startswith('skills/upstream/devflow/') \
                     and p not in out:
                 out.append(p)
     return sorted(set(out))
 
 def desc(p):
-    for fn in ('SKILL.md', 'PROMPT.md'):
+    for fn in ('SKILL.md',):
         f = os.path.join(ROOT, p, fn)
         if os.path.isfile(f):
             t = open(f, encoding='utf-8').read(1400)
             mt = re.search(r'^description:\s*["\'>]?\s*(.+?)(?:\n|$)', t, re.M)
             if mt:
                 return mt.group(1).strip(' "\'>').replace('|', '/')[:110]
-            if fn == 'PROMPT.md':
-                return t.split('\n')[0].lstrip('# ').strip()[:100] or os.path.basename(p)
             return os.path.basename(p)
     if os.path.isfile(os.path.join(ROOT, p)):
         return os.path.basename(p)
@@ -85,7 +83,7 @@ def gen_routing():
 
 > 本仓库 **每一个 Skill / 提示词包都有明确归属**：分配给至少一个 Bot，或按 `docs/PROMPT-CANON.md` 标注为正本去重后的「不分配参考副本」。
 > 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成；`scripts/verify-repo.sh` 强制校验零遗漏。
-> 「核心」= 该角色默认加载；「按需」= 已安装到该 Bot 的 `prompts/` 目录，命中触发条件时使用。
+> 「核心」= 该角色默认加载；「按需」= 已安装到该 Bot 的 `skills/` 目录，命中触发条件时使用。
 
 ## 全量分配对照
 
@@ -107,12 +105,12 @@ def gen_routing():
 ## 安装位置
 
 ```bash
-./scripts/install-prompts.sh --check    # 预演
-./scripts/install-prompts.sh            # 全量安装到 ~/.orca/bots/<dir>/prompts/
+./scripts/install-skills.sh --check    # 预演
+./scripts/install-skills.sh            # 全量安装到 ~/.orca/bots/<dir>/skills/
 ./scripts/verify-repo.sh                # 校验零遗漏、正本去重、独立验证者分离
 ```
 """)
-    open(os.path.join(ROOT, 'prompts/ROUTING.md'), 'w').write('\n'.join(lines))
+    open(os.path.join(ROOT, 'skills/ROUTING.md'), 'w').write('\n'.join(lines))
     return skills, asg
 
 def gen_cards():
@@ -144,13 +142,13 @@ def gen_cards():
 
 ## 回报格式
 
-`PASS` / `ISSUES` / `BLOCKED` + 证据路径 + 复跑命令。绿 CI 不自动授权合并；同一类纠正第二次出现走 `prompts/core/correct-loop/PROMPT.md`。
+`PASS` / `ISSUES` / `BLOCKED` + 证据路径 + 复跑命令。绿 CI 不自动授权合并；同一类纠正第二次出现走 `skills/core/correct-loop/SKILL.md`。
 """)
 
 def gen_index():
     idx = ["""# Prompt 总目录
 
-> 全部提示词资产的逐项索引。角色分配见 `docs/BOT-ALLOCATION.md`，**全量归属路由表**见 `prompts/ROUTING.md`，正本去重规则见 `docs/PROMPT-CANON.md`，机器可读清单见 `bots/manifest.json`。
+> 全部提示词资产的逐项索引。角色分配见 `docs/BOT-ALLOCATION.md`，**全量归属路由表**见 `skills/ROUTING.md`，正本去重规则见 `docs/PROMPT-CANON.md`，机器可读清单见 `bots/manifest.json`。
 
 ## 统计
 
@@ -170,22 +168,22 @@ def gen_index():
 
 ### 24 条原则
 """]
-    pdir = os.path.join(ROOT, 'prompts/pstack/skills')
+    pdir = os.path.join(ROOT, 'skills/pstack/skills')
     for p in sorted(x for x in os.listdir(pdir) if x.startswith('principle-')):
         idx.append(f'- [`{p}`](pstack/skills/{p}/SKILL.md)')
     idx.append('\n### 36 个技能\n')
     for p in sorted(x for x in os.listdir(pdir) if not x.startswith('principle-')):
         idx.append(f'- [`{p}`](pstack/skills/{p}/SKILL.md)')
     idx.append('\n## upstream/noodle 29 个执行期 Skill\n')
-    for p in sorted(os.listdir(os.path.join(ROOT, 'prompts/upstream/noodle/skills'))):
+    for p in sorted(os.listdir(os.path.join(ROOT, 'skills/upstream/noodle/skills'))):
         idx.append(f'- [`{p}`](upstream/noodle/skills/{p}/SKILL.md)')
     idx.append('\n## 其它 Prompt 资产\n')
-    for base in ['prompts/core', 'prompts/upstream/devflow', 'prompts/upstream/brainmaxxing',
-                 'prompts/upstream/how', 'prompts/upstream/kylin-autodev', 'prompts/upstream/verification-skill-example',
-                 'prompts/vault']:
+    for base in ['skills/core', 'skills/upstream/devflow', 'skills/upstream/brainmaxxing',
+                 'skills/upstream/how', 'skills/upstream/kylin-autodev', 'skills/upstream/verification-skill-example',
+                 'skills/vault']:
         d = os.path.join(ROOT, base)
         for root, dirs, files in os.walk(d):
-            if base == 'prompts/upstream/devflow' and ('/skills/' in root):
+            if base == 'skills/upstream/devflow' and ('/skills/' in root):
                 continue
             for f in sorted(files):
                 if f.endswith('.md') and f not in ('INDEX.md', 'ROUTING.md'):
@@ -194,7 +192,7 @@ def gen_index():
     for root, dirs, files in os.walk(os.path.join(ROOT, 'references/obsidian')):
         for f in sorted(files):
             idx.append('- `' + os.path.relpath(os.path.join(root, f), ROOT) + '`')
-    open(os.path.join(ROOT, 'prompts/INDEX.md'), 'w').write('\n'.join(idx) + '\n')
+    open(os.path.join(ROOT, 'skills/INDEX.md'), 'w').write('\n'.join(idx) + '\n')
 
 if __name__ == '__main__':
     skills, asg = gen_routing()

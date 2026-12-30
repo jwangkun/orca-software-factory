@@ -1,6 +1,6 @@
 # 子代理派工单（briefing）模板
 
-> 来源：整合 Kylin 派工单实践（`prompts/upstream/kylin-autodev/source/automation/tapd-autodev/briefing-example.md`）。主代理写给子代理的最小充分契约。
+> 来源：整合 Kylin 派工单实践（`skills/upstream/kylin-autodev/source/automation/tapd-autodev/briefing-example.md`）。主代理写给子代理的最小充分契约。
 
 ```markdown
 # Briefing · <工单 id> · <标题>

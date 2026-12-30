@@ -1,6 +1,11 @@
+---
+name: autonomy-loop
+description: "基于 Kylin 无人值守流水线（`skills/upstream/kylin-autodev/`）与 `core/overnight/` 整合。归属：Chief、运维管家。"
+---
+
 # 无人值守循环契约（Autonomy Loop）
 
-> 基于 Kylin 无人值守流水线（`prompts/upstream/kylin-autodev/`）与 `core/overnight/` 整合。归属：Chief、运维管家。
+> 基于 Kylin 无人值守流水线（`skills/upstream/kylin-autodev/`）与 `core/overnight/` 整合。归属：Chief、运维管家。
 
 ## 1. 触发与防重入
 
@@ -49,7 +54,7 @@
 | L3 部署并线上验证 | 后端容器 healthy + 前端静态目录已更新 + 线上 URL 真 200 | `docker compose ps`、`curl -L` 结果、前端目录 mtime |
 | L4 工单回写与通知 | 状态 resolved + 完成评论 + 通知 | 工单评论链接、通知返回 |
 
-## 6. 24 类异常（摘要，完整表见 `prompts/upstream/kylin-autodev/source/automation/tapd-autodev/SKILL.md` §8）
+## 6. 24 类异常（摘要，完整表见 `skills/upstream/kylin-autodev/source/automation/tapd-autodev/SKILL.md` §8）
 
 Docker 不可用（记 `L3=conditional`，**不得**自动 `done`）· 端口冲突 · 构建失败 · 前端依赖缺失 · rebase 冲突 · push 被拒（≤3 次，禁 force）· 凭据失效（停轮 + 通知）· 任务源接口报错（重试 1 次）· 状态流转被拒 · 评论/commit-msg 失败 · 通知失败（不阻塞）· 子代理卡死/上下文满 · 主代理上下文快满（断点写入后派新子代理）· 需求不明（回退）· 条目被他人改动 · 网络超时 · 无待办（静默）· 未提交残留 · 示例条目（跳过）· 未装 Docker · cron 重叠（flock 跳过）· **前端未发版/产物不一致**。
 

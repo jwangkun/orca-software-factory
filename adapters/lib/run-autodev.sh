@@ -82,7 +82,7 @@ while IFS= read -r ID; do
   fi
   [ -n "$AGENT" ] || { log "未检测到 Agent CLI，请设置 ORCA_AGENT_CMD"; notify "Orca-自动化配置错误" "未检测到 Agent CLI"; exit 1; }
 
-  PROMPT="请按 $ROOT/templates/dispatch-card.md 与 $ROOT/prompts/core/autonomy-loop/PROMPT.md 执行任务 ${ID}（来源=${SOURCE}，类型=${TYPE}）。详情：${DETAIL}。仓库=${REPO_DIR}，主分支=${BASE}。写路径隔离、独立验证、L1-L4 完成判据；禁止 force push 与绕过库主对外发布。"
+  PROMPT="请按 $ROOT/templates/dispatch-card.md 与 $ROOT/skills/core/autonomy-loop/SKILL.md 执行任务 ${ID}（来源=${SOURCE}，类型=${TYPE}）。详情：${DETAIL}。仓库=${REPO_DIR}，主分支=${BASE}。写路径隔离、独立验证、L1-L4 完成判据；禁止 force push 与绕过库主对外发布。"
 
   MAX_RETRIES="${ORCA_MAX_RATE_RETRIES:-3}"
   BACKOFFS=(60 120 240)

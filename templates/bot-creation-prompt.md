@@ -26,7 +26,7 @@ orca bot create --offer \
   --reports '<PASS | ISSUES | BLOCKED + 证据路径>'
 ```
 
-## 4. SOUL / AGENTS 拼装片段（创建后写入 `~/.orca/bots/<dir>/prompts/SOUL-PACK.md`）
+## 4. SOUL / AGENTS 拼装片段（创建后写入 `~/.orca/bots/<dir>/skills/SOUL-PACK.md`）
 
 ```markdown
 # <Bot 名> · Prompt Pack
@@ -35,7 +35,7 @@ orca bot create --offer \
 
 ## 必读协议
 - [ ] ../orca-software-factory/SKILL.md（Step 0–6、权限表、质量闸门）
-- [ ] prompts/core/orca-factory/dispatch-card.md（分派卡四件事）
+- [ ] skills/core/orca-factory/dispatch-card.md（分派卡四件事）
 
 ## 本角色 Prompt 包
 <逐条列出已分配的 Prompt ID 与路径，每条附一句话「何时用」>
@@ -53,13 +53,13 @@ orca bot create --offer \
 ## 5. 创建后验收
 
 ```bash
-./scripts/install-prompts.sh --bot <bot-id> --check
-./scripts/install-prompts.sh --bot <bot-id>
+./scripts/install-skills.sh --bot <bot-id> --check
+./scripts/install-skills.sh --bot <bot-id>
 orca bot list
 ./scripts/verify-repo.sh
 ```
 
 - [ ] `orca bot list` 出现新 Bot
-- [ ] `prompts/INDEX.md` 列出已安装 Prompt
+- [ ] `skills/INDEX.md` 列出已安装 Prompt
 - [ ] 三角色分离（独立验证者 ≠ 实现者）
 - [ ] `scripts/verify-repo.sh` 0 错误

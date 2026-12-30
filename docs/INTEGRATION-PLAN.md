@@ -33,7 +33,7 @@ poteto 那套流程的四个部件，Orca 体系都有对应物，且有几处�
 
 ## 四、skills 怎么整合（不把 200+ 个 skill 全部搬进主上下文）
 
-- pstack 60 个全量 vendored 在 `prompts/pstack/`，当「原则词表 + playbook 库」，用 `/pstack:setup-pstack` 选 `medium` 预算（默认 `large` 几乎全走 xhigh，成本高）；只把 6 个高频的接到协议里：`prove-it-works`、`encode-lessons-in-structure`、`never-block-on-the-human`、`create-verification-skill`、`maintain-verification-skill`、`/correct`。
+- pstack 60 个全量 vendored 在 `skills/pstack/`，当「原则词表 + playbook 库」，用 `/pstack:setup-pstack` 选 `medium` 预算（默认 `large` 几乎全走 xhigh，成本高）；只把 6 个高频的接到协议里：`prove-it-works`、`encode-lessons-in-structure`、`never-block-on-the-human`、`create-verification-skill`、`maintain-verification-skill`、`/correct`。
 - 已有的 `tapd-autodev` 作为「TAPD 来源适配」，和 `tender-master` 的 Linear 适配并列；`helix:*` 负责初始化/单测，`ai-shipping:*` 负责发布前门禁，全部挂到同一份完成证据格式上。
 - 哪些不做：不把 noodle 当作必备调度层（会比现有 Orca 调度多一层，且官方最后推送是 2026-03、示例模型还是 `claude-opus-4-6`）；不新建 Matcha 那样的主管 bot（Chief 已经是）；不开「无人值守直接合生产」——库规和 SOUL 都不允许绕过库主授权。
 

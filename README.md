@@ -238,8 +238,8 @@ git clone https://github.com/jwangkun/orca-software-factory.git
 cd orca-software-factory
 
 ./scripts/verify-repo.sh          # 完整性、分配、权限分离、敏感信息校验
-./scripts/install-prompts.sh --check
-./scripts/install-prompts.sh      # 安装到 ~/.orca/bots/<bot>/prompts/ 与 ~/.claude/skills/orca-software-factory/
+./scripts/install-skills.sh --check
+./scripts/install-skills.sh      # 安装到 ~/.orca/bots/<bot>/skills/ 与 ~/.claude/skills/orca-software-factory/
 ```
 
 ### 3.2 配置适配器（按需启用）
@@ -320,7 +320,7 @@ orca orchestration worker-start \
 */10 * * * * ORCA_REPO_DIR=/path/to/repo bash /path/to/orca-software-factory/adapters/deploy/drift.sh --check >> ~/.orca-software-factory/drift.log 2>&1
 ```
 
-编排规则见 `prompts/core/autonomy-loop/PROMPT.md`：flock 防重入、限流退避、断点续跑、认领即评论、需求不清回退、L1–L4 收口、静默无待办。
+编排规则见 `skills/core/autonomy-loop/SKILL.md`：flock 防重入、限流退避、断点续跑、认领即评论、需求不清回退、L1–L4 收口、静默无待办。
 
 ### 3.5 新建 Bot 时分配提示词
 
@@ -331,7 +331,7 @@ orca bot create --offer \
   --watches '<输入信号>' --does '<写入边界>' \
   --reports 'PASS | ISSUES | BLOCKED + 证据路径'
 # 库主点「Create bot」后：
-./scripts/install-prompts.sh --bot <bot-id>
+./scripts/install-skills.sh --bot <bot-id>
 ```
 
 必须同步 `bots/manifest.json` 并重跑 `scripts/generate-routing.py` + `scripts/verify-repo.sh`，否则「零无归属」闸门会拦住漏分配的 Skill。
@@ -481,15 +481,15 @@ flowchart LR
 
 | 目录 | 内容 |
 |---|---|
-| `prompts/core/` | 主协议、分派卡、验证铁律、Correct 阶梯、记忆回流、夜班契约、无人值守循环 |
-| `prompts/` 其余分区 | 原则与工作流技能、执行期技能、记忆方法、多智能体规则、无人值守参考与脱敏脚本；逐项索引见 `prompts/INDEX.md` |
-| `prompts/vault/`、`references/obsidian/` | 知识库方法 Skill、规则、记忆工厂 SOP / policy、模板、校验脚本与三篇专题笔记 |
+| `skills/` | **110 个标准 `SKILL.md` 技能包**（含 60 个基础 Skill），按 Bot 分配；入口见 `skills/README.md`，全量索引见 `skills/INDEX.md`，归属表见 `skills/ROUTING.md` |
+| `skills/core/` | 7 个 Orca 原生控制包：主协议、复杂度分流、验证铁律、Correct 阶梯、记忆回流、夜班契约、无人值守循环 |
+| `skills/vault/`、`references/obsidian/` | 知识库方法 Skill、规则、记忆工厂 SOP / policy、模板、校验脚本与三篇专题笔记 |
 | `bots/` | 9 个 Bot 的分配卡 + `manifest.json` |
 | `templates/` | 分派卡、派工单、验证骨架、决策轨迹、Bot 创建装配模板、部署规格 |
 | `adapters/` | 任务源 / 代码仓 / 通知 / 部署与证据适配器 |
-| `scripts/` | `install-prompts.sh`、`verify-repo.sh`、`generate-routing.py`、`sync-upstream.sh` |
+| `scripts/` | `install-skills.sh`、`verify-repo.sh`、`generate-routing.py`、`sync-upstream.sh` |
 
-逐项索引见 `prompts/INDEX.md`；全量归属表见 `prompts/ROUTING.md`（125 项：118 项已分配 + 7 项正本去重参考副本，0 无归属）；正本去重规则见 `docs/PROMPT-CANON.md`；角色分配矩阵见 `docs/BOT-ALLOCATION.md`；适配器细节见 `adapters/README.md`。
+逐项索引见 `skills/INDEX.md`；全量归属表见 `skills/ROUTING.md`（126 项：119 项已分配 + 7 项正本去重参考副本，0 无归属）；正本去重规则见 `docs/PROMPT-CANON.md`；角色分配矩阵见 `docs/BOT-ALLOCATION.md`；适配器细节见 `adapters/README.md`。
 
 ---
 
@@ -511,4 +511,4 @@ flowchart LR
 ORCA_ADAPTER_DRY_RUN=1 ./adapters/tasks/manual.sh list
 ```
 
-许可见 `LICENSE`；第三方 vendored 内容按各自原许可（见 `prompts/INDEX.md`）。复用时保留来源说明，不要把密钥、令牌、口令或内网 IP 写入产物。
+许可见 `LICENSE`；第三方 vendored 内容按各自原许可（见 `skills/INDEX.md`）。复用时保留来源说明，不要把密钥、令牌、口令或内网 IP 写入产物。

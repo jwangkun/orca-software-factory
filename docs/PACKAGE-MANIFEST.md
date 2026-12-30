@@ -20,9 +20,9 @@
 | `docs/BOT-ALLOCATION.md` + `bots/manifest.json` | 9 个 Bot × Prompt 分配矩阵与机器清单 | 给 Bot 发提示词 |
 | `docs/INTEGRATION-PLAN.md` | 资产盘点、三个断口与三阶段落地顺序 | 看整合来龙去脉 |
 | `docs/UPSTREAM-REPOS.md` | 网传七步与真实开源仓库逐条核对 | 核查外部说法 |
-| `prompts/INDEX.md` | 全部提示词逐项索引（60 pstack Skill + poteto 全套 + vault 方法） | 找具体提示词 |
+| `skills/INDEX.md` | 全部提示词逐项索引（60 pstack Skill + poteto 全套 + vault 方法） | 找具体提示词 |
 | `references/obsidian/notes/` | Obsidian 软件工厂三篇笔记 | 看原始整理成果 |
-| `scripts/install-prompts.sh` / `verify-repo.sh` / `sync-upstream.sh` | 安装 / 校验 / 刷新上游 Prompt | 落地到本机 |
+| `scripts/install-skills.sh` / `verify-repo.sh` / `sync-upstream.sh` | 安装 / 校验 / 刷新上游 Prompt | 落地到本机 |
 
 ## 四步上手
 
@@ -40,8 +40,8 @@
 ## 安装 Prompt 基础设施
 
 ```bash
-./scripts/install-prompts.sh --check    # 预演
-./scripts/install-prompts.sh            # 按 bots/manifest.json 安装到 ~/.orca/bots/<bot>/prompts/
+./scripts/install-skills.sh --check    # 预演
+./scripts/install-skills.sh            # 按 bots/manifest.json 安装到 ~/.orca/bots/<bot>/skills/
 ./scripts/verify-repo.sh                # 路径、独立验证规则、60 Skill 数量、密钥扫描
 ```
 

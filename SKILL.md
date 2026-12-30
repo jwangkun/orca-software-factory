@@ -16,13 +16,13 @@ when_to_use: "用户说『派给团队做』『多 bot 并行』『无人值守�
 - 模板：`templates/bootstrap-roles.md`、`templates/dispatch-card.md`、`templates/decisions.tsv`、`templates/verify-app-index.md`、`templates/bot-creation-prompt.md`、`templates/bot-prompt-card.md`
 - 首轮真跑样本：`examples/首轮实跑-2026-12-30.md`、`examples/decisions-首轮实跑.tsv`
 - 协议原版快照：`references/SKILL-protocol-v1.md`
-- Prompt 基础设施：`prompts/INDEX.md`（60 个 pstack Skill + 上游 poteto 提示词 + vault 方法 Skill + Orca 核心提示词）
-- Bot 分配：`docs/BOT-ALLOCATION.md`、`bots/manifest.json`、`bots/*.md`；安装 `scripts/install-prompts.sh`，校验 `scripts/verify-repo.sh`
+- Prompt 基础设施：`skills/INDEX.md`（60 个 pstack Skill + 上游 poteto 提示词 + vault 方法 Skill + Orca 核心提示词）
+- Bot 分配：`docs/BOT-ALLOCATION.md`、`bots/manifest.json`、`bots/*.md`；安装 `scripts/install-skills.sh`，校验 `scripts/verify-repo.sh`
 - 上游核查与整合方案：`docs/UPSTREAM-REPOS.md`、`docs/INTEGRATION-PLAN.md`、`docs/PROMPT-ARCHITECTURE.md`
 - Obsidian 笔记：`references/obsidian/notes/`（3 篇）与 `references/obsidian/`（规则 / SOP / 模板 / 脚本）
 - 适配器：`adapters/`（任务源 TAPD/GitHub/Jira/Linear/GitLab、代码仓 GitHub/GitLab/私有、通知通道与能力矩阵、部署漂移与证据落盘）
-- 复杂度分流：`prompts/core/size-routing/PROMPT.md`（Phase 0 判 `small/medium/large`，按档位拉角色，solo 溢出回滚升级；小需求不拉重型角色，独立验证不降级）
-- 无人值守循环：`prompts/core/autonomy-loop/PROMPT.md`、`adapters/lib/run-autodev.sh`、`templates/briefing.md`、`templates/deploy.spec.json`
+- 复杂度分流：`skills/core/size-routing/SKILL.md`（Phase 0 判 `small/medium/large`，按档位拉角色，solo 溢出回滚升级；小需求不拉重型角色，独立验证不降级）
+- 无人值守循环：`skills/core/autonomy-loop/SKILL.md`、`adapters/lib/run-autodev.sh`、`templates/briefing.md`、`templates/deploy.spec.json`
 
 适用边界：代码仓、自动化流程、知识库批量整理、跨 bot 交付。不适用：单 bot 一次能做完的小改、纯问答、需人工拍板的对外动作。
 
@@ -45,7 +45,7 @@ when_to_use: "用户说『派给团队做』『多 bot 并行』『无人值守�
 - 只需一次性执行 → 用 `orca orchestration worker-start` 起独立 worker，不必常驻 Bot。
 - 最小可运行集合：**协调者 + 实现者 + 独立验证者**，三者必须分离；独立验证者无降级，不得由实现者兼任。
 - 无 Orca 宿主 → 在所用平台指派三个独立角色/会话，保持写路径隔离、独立验证、串行合并三条不变。
-- **新建或改造 Bot 必须分配 Prompt**：按 `docs/BOT-ALLOCATION.md` 与 `bots/manifest.json` 领取 `prompt_ids`，用 `templates/bot-creation-prompt.md` 生成 `--offer` 命令；库主确认后跑 `scripts/install-prompts.sh --bot <bot-id>`，并在 `<bot>/prompts/INDEX.md` 留安装清单。独立验证者持有 `create-verification-skill` / `maintain-verification-skill` / `core/verify-gate`，实现者不得持有判通过权。
+- **新建或改造 Bot 必须分配 Prompt**：按 `docs/BOT-ALLOCATION.md` 与 `bots/manifest.json` 领取 `prompt_ids`，用 `templates/bot-creation-prompt.md` 生成 `--offer` 命令；库主确认后跑 `scripts/install-skills.sh --bot <bot-id>`，并在 `<bot>/skills/INDEX.md` 留安装清单。独立验证者持有 `create-verification-skill` / `maintain-verification-skill` / `core/verify-gate`，实现者不得持有判通过权。
 
 角色未就绪前不启动 worker；未确认的 Bot 创建、未安装 Prompt 包的 Bot 均不视为角色已就绪。
 

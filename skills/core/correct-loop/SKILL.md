@@ -1,3 +1,8 @@
+---
+name: correct-loop
+description: "归属：全体 Bot（发现与提议）、Chief（落闸门）、库主（改规则/画像确认）。"
+---
+
 # Correct 阶梯：把重复纠正固化成结构
 
 > 归属：全体 Bot（发现与提议）、Chief（落闸门）、库主（改规则/画像确认）。

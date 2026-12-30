@@ -28,11 +28,11 @@
 | 土豆姐公开的做法 | 公开出处 | Orca 中的整合方式 |
 |---|---|---|
 | 不写代码的调度者读 backlog 写 orders，`mode = supervised`，串行合并默认要人批 | `poteto/noodle` v0.1.5 `INSTALL.md`、`.noodle.toml` | Chief 承担调度与串行合并；`noodle` 保留为**可选执行后端**，不新增一层主管 |
-| 60 个 Skill（24 原则 + 36 技能）、`/poteto-mode` 22 套 playbook、`/setup-pstack`、`/make-bot-ui` | `cursor/plugins/pstack` v0.15.51 `README.md` | 全量 vendored 到 `prompts/pstack/`，按 `prompts/ROUTING.md` 分配到 9 个 Bot |
-| 读项目生成 `verify-<app>`（Launch/Doctor/Drive/Evidence/Cleanup）+ 功能地图；生成器先端到端证明一次 | `pstack/skills/create-verification-skill`、`poteto/verification-skill-example`（虚构形状示例） | Test&Verifier 独占；「无证不合」写入 Step 3 与 `core/verify-gate/PROMPT.md` |
+| 60 个 Skill（24 原则 + 36 技能）、`/poteto-mode` 22 套 playbook、`/setup-pstack`、`/make-bot-ui` | `cursor/plugins/pstack` v0.15.51 `README.md` | 全量 vendored 到 `skills/pstack/`，按 `skills/ROUTING.md` 分配到 9 个 Bot |
+| 读项目生成 `verify-<app>`（Launch/Doctor/Drive/Evidence/Cleanup）+ 功能地图；生成器先端到端证明一次 | `pstack/skills/create-verification-skill`、`poteto/verification-skill-example`（虚构形状示例） | Test&Verifier 独占；「无证不合」写入 Step 3 与 `core/verify-gate/SKILL.md` |
 | 修 Bug 后删除错误示例、写规则、把经验落到能生效的最高层；`reflect`/`ruminate`/`meditate` 处理写不成静态规则的经验 | `pstack/skills/correct`、`principle-encode-lessons-in-structure`、`poteto/brainmaxxing` | Step 5 Correct 阶梯；记忆以 Obsidian 记忆工厂 `signal → proposal → review → canonical` 为准，brainmaxxing 仅作方法对照 |
 | 老代码先用 `how` 搞清逻辑再改 | `poteto/how` README 与 4 个 reference prompt | FullStack / Bug 调查的 `on_demand`，与 `pstack/skills/how` 正本一致 |
-| 夜班指令与「A loop that can't verify its own work only makes unchecked work faster.」 | `pstack/docs/guide/07-overnight.md`、pstack README | `core/overnight/PROMPT.md` 四道信任门槛 + 过夜契约；不跳过 Step 3 |
+| 夜班指令与「A loop that can't verify its own work only makes unchecked work faster.」 | `pstack/docs/guide/07-overnight.md`、pstack README | `core/overnight/SKILL.md` 四道信任门槛 + 过夜契约；不跳过 Step 3 |
 | 浏览器驱动与属性测试 |  | `upstream/tools/` 两张用法卡；注意  是属性测试，不是「破坏性测试」 |
 
 **不采用的说法**：`poteto/verific`（404 不存在）、「主管 Bot 叫 Matcha」（查无此仓库）、网传 809→10,926 PR 等战绩数字（未见公开原文，原帖 402 且链接截断）。逐项核查见 `references/obsidian/notes/poteto软件工厂网传说法核查表.md` 与 `docs/UPSTREAM-REPOS.md`。
@@ -46,5 +46,5 @@
 
 ## 复杂度分流（Phase 0 → 路由）
 
-- `prompts/core/size-routing/PROMPT.md`：按改动量 / 影响模块 / 风险判 `small / medium / large`；small 走 SOLO 旁路（Chief + 实现者 + Test&Verifier，≤5 文件，不拉 PM / Architect / PR 评审），medium/large 走 multi + 库主审批节点；SOLO 溢出回滚并强制重判。
+- `skills/core/size-routing/SKILL.md`：按改动量 / 影响模块 / 风险判 `small / medium / large`；small 走 SOLO 旁路（Chief + 实现者 + Test&Verifier，≤5 文件，不拉 PM / Architect / PR 评审），medium/large 走 multi + 库主审批节点；SOLO 溢出回滚并强制重判。
 - 保守规则：拿不准判大；登录、支付、迁移、权限、对外接口不得判 small；独立验证不随档位降级。

@@ -2,7 +2,7 @@
 
 本目录是**建 Bot 时分配提示词的唯一入口**：
 
-- [`manifest.json`](manifest.json) — 机器可读：`bot_id → core / on_demand / 权限边界`，供 `scripts/install-prompts.sh` 与校验脚本读取。
+- [`manifest.json`](manifest.json) — 机器可读：`bot_id → core / on_demand / 权限边界`，供 `scripts/install-skills.sh` 与校验脚本读取。
 - `<bot-id>.md` — 每个 Bot 一张分配卡，由 manifest 生成，列出 Prompt 路径、何时用、权限三栏。
 - 角色矩阵与新建流程见 [`../docs/BOT-ALLOCATION.md`](../docs/BOT-ALLOCATION.md)，装配模板见 [`../templates/bot-creation-prompt.md`](../templates/bot-creation-prompt.md)。
 
@@ -25,7 +25,7 @@
 ## 安装
 
 ```bash
-./scripts/install-prompts.sh --check
-./scripts/install-prompts.sh
+./scripts/install-skills.sh --check
+./scripts/install-skills.sh
 ./scripts/verify-repo.sh
 ```

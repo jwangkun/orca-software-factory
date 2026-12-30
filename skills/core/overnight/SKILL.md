@@ -1,3 +1,8 @@
+---
+name: overnight
+description: "归属：Chief、运维管家。先过四道信任门槛，才允许开循环。"
+---
+
 # Overnight / 无人值守契约
 
 > 归属：Chief、运维管家。先过四道信任门槛，才允许开循环。

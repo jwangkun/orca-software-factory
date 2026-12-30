@@ -1,3 +1,8 @@
+---
+name: size-routing
+description: "归属：Chief（判定与路由）、FullStack 工程师（执行与溢出上报）、Test&Verifier（按档位验证）。"
+---
+
 # Phase 0 · 复杂度分流（Size Routing）
 
 > 归属：Chief（判定与路由）、FullStack 工程师（执行与溢出上报）、Test&Verifier（按档位验证）。  

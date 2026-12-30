@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install-prompts.sh — 按 bots/manifest.json 把 Prompt 包安装到本机 Orca Bot / Claude Code skills
+# install-skills.sh — 按 bots/manifest.json 把 Skill 包安装到本机 Orca Bot / Claude Code skills
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -10,7 +10,7 @@ ONLY_BOT=""
 
 usage() {
   cat <<'EOF'
-用法: ./scripts/install-prompts.sh [--check] [--bot <bot-id>]
+用法: ./scripts/install-skills.sh [--check] [--bot <bot-id>]
   --check   只打印将要复制的条目，不写盘
   --bot     只安装指定 bot_id（见 bots/manifest.json）
 环境变量:
@@ -53,7 +53,7 @@ declare -A BOT_PATHS=(
 
 copy_item() {
   local src="$1" dst="$2"
-  [[ -e "$src" ]] || { echo "缺失 Prompt: $src" >&2; return 1; }
+  [[ -e "$src" ]] || { echo "缺失 Skill: $src" >&2; return 1; }
   if [[ "$CHECK_ONLY" -eq 1 ]]; then echo "  [check] $src -> $dst"; return 0; fi
   mkdir -p "$(dirname "$dst")"
   if [[ -d "$src" ]]; then
@@ -68,7 +68,7 @@ copy_item() {
 for bot in $BOT_IDS; do
   name=$(jq -r --arg b "$bot" '.bots[$b].orca_name' "$MANIFEST")
   bot_dir="${BOT_PATHS[$bot]:-$bot}"
-  target="$BOTS_DIR/$bot_dir/prompts"
+  target="$BOTS_DIR/$bot_dir/skills"
   echo "=== $name ($bot) -> $target ==="
   mkdir -p "$target"
   # 写分配卡与清单
@@ -78,17 +78,17 @@ for bot in $BOT_IDS; do
   fi
   while IFS= read -r item; do
     [[ -z "$item" ]] && continue
-    rel="${item#prompts/}"
+    rel="${item#skills/}"
     copy_item "$ROOT/$item" "$target/$rel"
   done < <(jq -r --arg b "$bot" '.bots[$b].core[], .bots[$b].on_demand[]' "$MANIFEST")
   if [[ "$CHECK_ONLY" -eq 0 ]]; then
-    cp "$ROOT/prompts/INDEX.md" "$target/INDEX.md"
+    cp "$ROOT/skills/INDEX.md" "$target/INDEX.md"
   fi
 done
 
 echo "=== 主协议 -> $CLAUDE_SKILLS_DIR/orca-software-factory ==="
 copy_item "$ROOT/SKILL.md" "$CLAUDE_SKILLS_DIR/orca-software-factory/SKILL.md"
 copy_item "$ROOT/templates" "$CLAUDE_SKILLS_DIR/orca-software-factory/templates"
-copy_item "$ROOT/prompts/core" "$CLAUDE_SKILLS_DIR/orca-software-factory/prompts/core"
+copy_item "$ROOT/skills/core" "$CLAUDE_SKILLS_DIR/orca-software-factory/skills/core"
 
 echo "完成。$( [[ $CHECK_ONLY -eq 1 ]] && echo '（仅检查，未写盘）' || echo '（已写入）' )"

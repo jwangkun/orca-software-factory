@@ -1,3 +1,8 @@
+---
+name: memory-loop
+description: "归属：Chief（curator）→ 库主审批。任何 Bot 不得直改 canonical。"
+---
+
 # 记忆回流（Memory Loop）
 
 > 归属：Chief（curator）→ 库主审批。任何 Bot 不得直改 canonical。

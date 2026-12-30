@@ -1,3 +1,8 @@
+---
+name: verify-gate
+description: "归属：Test&Verifier / PR 评审。任何时候都不得由写这段代码的人判通过。"
+---
+
 # 验证铁律（Verify Gate）
 
 > 归属：Test&Verifier / PR 评审。任何时候都不得由写这段代码的人判通过。
