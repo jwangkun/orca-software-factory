@@ -3,13 +3,12 @@
 > 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 再重跑生成器。
 > 角色层：**coordinator** ｜ 不可兼任：implementer, independent-verifier
 
-## 必装 Prompt（core，20 项）
+## 必装 Prompt（core，18 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
 | `SKILL.md` | `SKILL.md` | SKILL.md |
 | `memory-loop` | `skills/core/memory-loop` | 归属：Chief（curator）→ 库主审批。任何 Bot 不得直改 canonical。 |
-| `orca-factory` | `skills/core/orca-factory` | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决 |
 | `overnight` | `skills/core/overnight` | 归属：Chief、运维管家。先过四道信任门槛，才允许开循环。 |
 | `arena` | `skills/pstack/skills/arena` | Spawn N parallel candidates at the same task, pick a base, graft the strongest p |
 | `ketchup` | `skills/pstack/skills/ketchup` | Catch the user up on what changed in this chat since their last message, in plai |
@@ -22,7 +21,6 @@
 | `show-me-your-work` | `skills/pstack/skills/show-me-your-work` | Keep a reviewable decision trail for long-running or unattended work: a TSV log  |
 | `reflect` | `skills/upstream/brainmaxxing/reflect` | - |
 | `inbox-triage` | `skills/vault/inbox-triage` | 把一篇待读内容判域、起标题、抽来源，并决定它进 03_知识、留在收件箱、进选题库还是去重归档。管入口，不管内容深度。 |
-| `orca-software-factory` | `skills/vault/orca-software-factory` | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决 |
 | `policy.md` | `references/obsidian/policy.md` | policy.md |
 | `guidance` | `references/obsidian/guidance` | 参考资产 / 规则 |
 | `autonomy-loop` | `skills/core/autonomy-loop` | 基于 Kylin 无人值守流水线（`skills/upstream/kylin-autodev/`）与 `core/overnight/` 整合。归属：Chie |

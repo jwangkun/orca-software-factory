@@ -16,6 +16,7 @@ SUPERSEDED = {
     'skills/upstream/noodle/skills/plan': 'upstream/brainmaxxing/plan',
     'skills/upstream/noodle/skills/review': 'upstream/brainmaxxing/review',
     'skills/upstream/noodle/skills/ruminate': 'upstream/brainmaxxing/ruminate',
+    'skills/pstack/skills/how': 'upstream/how',
 }
 
 def skill_dirs():

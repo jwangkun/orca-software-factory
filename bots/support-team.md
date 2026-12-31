@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | `correct-loop` | `skills/core/correct-loop` | 归属：全体 Bot（发现与提议）、Chief（落闸门）、库主（改规则/画像确认）。 |
 | `memory-loop` | `skills/core/memory-loop` | 归属：Chief（curator）→ 库主审批。任何 Bot 不得直改 canonical。 |
-| `orca-factory` | `skills/core/orca-factory` | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决 |
+| `SKILL.md` | `SKILL.md` | SKILL.md |
 | `ketchup-video` | `skills/pstack/skills/ketchup-video` | Catch the user up like /ketchup, with a short subtitled video of slides for what |
 | `poteto-help` | `skills/pstack/skills/poteto-help` | Guides users through pstack setup, /poteto-mode, and picking the skill, playbook |
 | `reflect` | `skills/pstack/skills/reflect` | Mine the active transcript for durable learnings and route each to a concrete ed |

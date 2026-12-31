@@ -16,6 +16,7 @@ SUPERSEDED=(
   "skills/upstream/noodle/skills/plan"
   "skills/upstream/noodle/skills/review"
   "skills/upstream/noodle/skills/ruminate"
+  "skills/pstack/skills/how"
 )
 is_superseded() {
   local p="$1" s

@@ -9,7 +9,7 @@
 | Skill / 提示词包 | 归属 Bot（加载方式） | 用途 |
 | --- | --- | --- |
 
-| `SKILL.md` | Chief, FullStack 工程师, Test&Verifier（核心） | SKILL.md |
+| `SKILL.md` | Chief, FullStack 工程师, Test&Verifier, Suport Team（核心） | SKILL.md |
 | `adapters/README.md` | Chief, 运维管家（按需） | README.md |
 | `adapters/notify/capabilities.json` | Chief, 运维管家, Suport Team（按需） | capabilities.json |
 | `adapters/tasks/sources.json` | Chief（按需） | sources.json |
@@ -18,7 +18,6 @@
 | `skills/core/autonomy-loop` | Chief, 运维管家（核心） | 基于 Kylin 无人值守流水线（`skills/upstream/kylin-autodev/`）与 `core/overnight/` 整合。归属：Chief、运维管家。 |
 | `skills/core/correct-loop` | FullStack 工程师, Bug 调查, Suport Team（核心） | 归属：全体 Bot（发现与提议）、Chief（落闸门）、库主（改规则/画像确认）。 |
 | `skills/core/memory-loop` | Chief, Suport Team（核心） | 归属：Chief（curator）→ 库主审批。任何 Bot 不得直改 canonical。 |
-| `skills/core/orca-factory` | Chief, FullStack 工程师, Suport Team（核心） | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决策轨迹、验证证据与 signal/proposal。 |
 | `skills/core/overnight` | Chief, 运维管家（核心） | 归属：Chief、运维管家。先过四道信任门槛，才允许开循环。 |
 | `skills/core/size-routing` | Chief, FullStack 工程师, Test&Verifier, Architect, PM&Design（核心） | 归属：Chief（判定与路由）、FullStack 工程师（执行与溢出上报）、Test&Verifier（按档位验证）。 |
 | `skills/core/verify-gate` | Test&Verifier, PR 评审（核心） | 归属：Test&Verifier / PR 评审。任何时候都不得由写这段代码的人判通过。 |
@@ -33,7 +32,7 @@
 | `skills/pstack/skills/create-formal-verification-skill` | Test&Verifier（核心） | Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the  |
 | `skills/pstack/skills/create-verification-skill` | Test&Verifier（核心） | Generate a project-local verification skill that drives your app the way a user does — any language, framework |
 | `skills/pstack/skills/figure-it-out` | FullStack 工程师, Bug 调查（核心） | Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or  |
-| `skills/pstack/skills/how` | FullStack 工程师, Bug 调查（核心） | Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering |
+| `skills/pstack/skills/how` | 不分配（正本：`upstream/how`） | Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering |
 | `skills/pstack/skills/in-your-own-words` | PR 评审（核心） | Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use fo |
 | `skills/pstack/skills/interrogate` | PR 评审（核心） | Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test thi |
 | `skills/pstack/skills/ketchup` | Chief, Bug 调查, 运维管家, Suport Team（核心） | Catch the user up on what changed in this chat since their last message, in plain words and small visuals. Lis |
@@ -139,17 +138,16 @@
 | `skills/upstream/verification-skill-example/.cursor/skills/verify-atlas` | Test&Verifier（按需） | Drive the Atlas workspace UI in a running Harbor Labs desktop build via CDP. Use for screenshots, clicks, send |
 | `skills/vault/design-buddy` | PM&Design（核心） | 给封面、配图、图表定尺寸、图型、字号与配色，出图后归档到素材库并做可读性验收。管『图能不能用』，不管『图好不好看』。 |
 | `skills/vault/inbox-triage` | Chief, Suport Team（核心） | 把一篇待读内容判域、起标题、抽来源，并决定它进 03_知识、留在收件箱、进选题库还是去重归档。管入口，不管内容深度。 |
-| `skills/vault/orca-software-factory` | Chief（核心） | Orca 多 bot 软件工厂协议：把一项多人/多 bot 的活从分派、实现、独立验证、串行合并到记忆回流走完整闭环；产出分派卡、decisions.tsv 决策轨迹、验证证据与 signal/proposal。 |
 | `skills/vault/read-buddy` | Suport Team（核心） | 把长文、播客转写、RSS 全文整理成『可检索 + 可写作』的结构化笔记：原文留存一层，结构化摘录一层，可复用素材一层。 |
 | `skills/vault/vault-lint` | Test&Verifier（核心） | 知识库体检：先跑 kb_lint.py 拿机器结论，再补脚本不查的三项（矛盾、敏感信息、存量域错放），最后收敛成本周该修的 5 件。 |
 
 ## 统计
 
-- 条目总数：**133**
-- 已分配给 9 个 Bot：**126**
-- 正本去重后的参考副本（不分配）：**7**
+- 条目总数：**131**
+- 已分配给 9 个 Bot：**124**
+- 正本去重后的参考副本（不分配）：**8**
 - 无归属：**0**
-- 每 Bot 核心包数：Chief 20、FullStack 工程师 20、Test&Verifier 18、PR 评审 7、Bug 调查 7、Architect 9、PM&Design 7、运维管家 7、Suport Team 6
+- 每 Bot 核心包数：Chief 18、FullStack 工程师 19、Test&Verifier 18、PR 评审 7、Bug 调查 7、Architect 9、PM&Design 7、运维管家 7、Suport Team 6
 
 ## 安装位置
 

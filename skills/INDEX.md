@@ -119,12 +119,9 @@
 ## 其它 Prompt 资产
 
 - `skills/core/verify-gate/SKILL.md`
-- `skills/core/verify-gate/verify-app-index.md`
 - `skills/core/memory-loop/SKILL.md`
 - `skills/core/autonomy-loop/SKILL.md`
 - `skills/core/size-routing/SKILL.md`
-- `skills/core/orca-factory/SKILL.md`
-- `skills/core/orca-factory/dispatch-card.md`
 - `skills/core/overnight/SKILL.md`
 - `skills/core/correct-loop/SKILL.md`
 - `skills/upstream/brainmaxxing/CLAUDE.md`
@@ -216,13 +213,6 @@
 - `skills/upstream/verification-skill-example/.cursor/skills/verify-atlas/references/features/workspace-chrome.md`
 - `skills/upstream/verification-skill-example/.cursor/skills/verify-atlas/references/features/workspace-groups.md`
 - `skills/vault/inbox-triage/SKILL.md`
-- `skills/vault/orca-software-factory/README.md`
-- `skills/vault/orca-software-factory/SKILL.md`
-- `skills/vault/orca-software-factory/references/SKILL-protocol-v1.md`
-- `skills/vault/orca-software-factory/examples/首轮实跑-2026-12-30.md`
-- `skills/vault/orca-software-factory/templates/bootstrap-roles.md`
-- `skills/vault/orca-software-factory/templates/dispatch-card.md`
-- `skills/vault/orca-software-factory/templates/verify-app-index.md`
 - `skills/vault/read-buddy/SKILL.md`
 - `skills/vault/vault-lint/SKILL.md`
 - `skills/vault/design-buddy/SKILL.md`

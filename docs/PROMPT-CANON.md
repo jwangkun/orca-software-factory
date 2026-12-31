@@ -27,8 +27,9 @@
 | `plan` | `skills/upstream/brainmaxxing/plan` | `noodle/skills/plan` | 同上 |
 | `review` | `skills/upstream/brainmaxxing/review` | `noodle/skills/review` | 同上 |
 | `ruminate` | `skills/upstream/brainmaxxing/ruminate` | `noodle/skills/ruminate` | 同上 |
+| `how` | `skills/upstream/how`（140 行） | `pstack/skills/how`（23 行） | 完整版含 explainer / explorer / critic / critique-rubric |
 
-`scripts/verify-repo.sh` 用 `SUPERSEDED` 白名单放行这 7 个「保留但不分配」的副本；除此以外任何 `SKILL.md` 没有归属即校验失败。
+`scripts/verify-repo.sh` 用 `SUPERSEDED` 白名单放行这 8 个「保留但不分配」的副本；除此以外任何 `SKILL.md` 没有归属即校验失败。
 
 ## 反堆砌规则
 

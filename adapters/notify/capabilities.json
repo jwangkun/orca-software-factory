@@ -1,43 +1,44 @@
-{
-  "version": "1.0",
-  "channels": {
-    "juhe": {
-      "description": "聚合云推（Kylin 默认通道）",
-      "supports": ["text", "markdown", "html", "json"],
-      "rejects": ["video", "image"],
-      "rate_limit": "50/hour",
-      "adapter": "adapters/notify/juhe.sh"
-    },
-    "feishu": {
-      "description": "飞书自定义机器人 webhook",
-      "supports": ["text", "markdown", "card"],
-      "rejects": ["video"],
-      "adapter": "adapters/notify/feishu.sh"
-    },
-    "slack": {
-      "description": "Slack Incoming Webhook",
-      "supports": ["text", "markdown", "blocks"],
-      "rejects": ["video"],
-      "adapter": "adapters/notify/slack.sh"
-    },
-    "wecom": {
-      "description": "企业微信机器人 webhook",
-      "supports": ["text", "markdown"],
-      "rejects": ["video"],
-      "adapter": "adapters/notify/wecom.sh"
-    },
-    "doubao": {
-      "description": "豆包（Doubao）消息通道：仅纯文本；不支持图片/视频/卡片/文件",
-      "supports": ["text"],
-      "rejects": ["video", "image", "file", "card", "markdown"],
-      "policy": "只发送短文本摘要与链接；不得把录屏/截图/视频作为通知载荷。视频证据落 artifacts/verify-<date>/ 并只发路径+链接。",
-      "adapter": "adapters/notify/doubao.sh"
-    },
-    "stdout": {
-      "description": "本地 stdout / 日志（默认 dry-run 通道，无外部依赖）",
-      "supports": ["text", "markdown"],
-      "rejects": [],
-      "adapter": "adapters/notify/stdout.sh"
-    }
-  }
-}
+# Skill 库（按 Bot 分配）
+
+本目录是仓库的 **Skill 正本库**，共 120 个 `SKILL.md` 标准技能包（另加根目录主协议 `SKILL.md`）（另有 `bots/manifest.json` 中的核心规则、适配器与参考资产条目，合计 143 项资产：135 项分配 + 8 项正本去重参考副本）。所有目录均符合 Agent Skills 约定（`SKILL.md` + YAML `name` / `description` frontmatter），可被 Claude Code、Cursor、Orca Bot 直接加载。
+
+## 目录
+
+| 分区 | 内容 |
+|---|---|
+| `core/` | 7 个 Orca 原生控制包（主协议、复杂度分流、验证铁律、Correct 阶梯、记忆回流、夜班契约、无人值守循环） |
+| `pstack/skills/` | **60 个基础 Skill**：24 条工程原则 + 36 个可执行技能；附 2 个 subagent、10 篇 Guide、MIT LICENSE |
+| `upstream/noodle/skills/` | 29 个执行期 Skill（调度、执行、验收与工程辅助） |
+| `upstream/devflow/` | 多智能体规则包：7 角色、12 命令、9 规则、5 技能、状态机与检查单 |
+| `upstream/kylin-autodev/` | 无人值守自动研发参考：8 阶段规程、12 篇专题、脱敏脚本 |
+| `upstream/brainmaxxing/`、`upstream/how/`、`upstream/verification-skill-example/` | 记忆方法、老代码解释、验证技能形状示例 |
+| `upstream/ponytail/skills/` | **7 个技能**：最懒资深开发规则集（lite/full/ultra）、任务转 PR、循环评审、仓库审计、债务台账、收益展示、帮助 | `DietrichGebert/ponytail`，MIT |
+| `vault/` | 知识库方法 Skill |
+
+## 怎么分配
+
+`bots/manifest.json` 是**唯一分配清单**：每个 Bot 有 `core`（默认加载）和 `on_demand`（已安装、命中触发时用）两栏。分配结果：
+
+- **每个 Bot 都有独有 Skill 与共享 Skill**，Chief 也一样；`core` 默认加载，`on_demand` 命中触发时用。
+- 143 条分配关系中 **91 项独有**（仅归属一个 Bot）、**52 项共享**（多角色共同遵循，如验证铁律、复杂度分流）。
+- 独立验证权（`create-verification-skill`、`maintain-verification-skill`、`core/verify-gate`）只给 Test&Verifier / PR 评审，实现者不得持有。
+
+| Bot | 总数 | 独有 | 核心职责独占示例 |
+|---|---:|---:|---|
+| Chief | 49 | 18 | 21 |
+| FullStack 工程师 | 55 | 19 | 27 |
+| Test&Verifier | 33 | 18 | 15 |
+| Architect | 25 | 9 | 8 |
+| PR 评审 | 19 | 7 | 5 |
+| PM&Design | 17 | 7 | 6 |
+| 运维管家 | 22 | 7 | 7 |
+| Bug 调查 | 15 | 7 | 1 |
+| Suport Team | 14 | 6 | 1 |
+
+## 索引与安装
+
+- 逐项说明：[`INDEX.md`](INDEX.md)（含 60 个基础 Skill 全清单）
+- 全量归属表：[`ROUTING.md`](ROUTING.md)
+- 分配规则与正本去重：`docs/BOT-ALLOCATION.md`、`docs/PROMPT-CANON.md`
+- 安装到本机 Bot：`./scripts/install-skills.sh`（写入 `~/.orca/bots/<bot>/skills/`）
+- 校验零无归属：`./scripts/verify-repo.sh`
