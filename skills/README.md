@@ -1,6 +1,6 @@
 # Skill 库（按 Bot 分配）
 
-本目录是仓库的 **Skill 正本库**，共 110 个 `SKILL.md` 标准技能包（另有 `bots/manifest.json` 中的核心规则、适配器与参考资产条目，合计 126 项可分配资产）。所有目录均符合 Agent Skills 约定（`SKILL.md` + YAML `name` / `description` frontmatter），可被 Claude Code、Cursor、Orca Bot 直接加载。
+本目录是仓库的 **Skill 正本库**，共 117 个 `SKILL.md` 标准技能包（另有 `bots/manifest.json` 中的核心规则、适配器与参考资产条目，合计 126 项可分配资产）。所有目录均符合 Agent Skills 约定（`SKILL.md` + YAML `name` / `description` frontmatter），可被 Claude Code、Cursor、Orca Bot 直接加载。
 
 ## 目录
 
@@ -12,6 +12,7 @@
 | `upstream/devflow/` | 多智能体规则包：7 角色、12 命令、9 规则、5 技能、状态机与检查单 |
 | `upstream/kylin-autodev/` | 无人值守自动研发参考：8 阶段规程、12 篇专题、脱敏脚本 |
 | `upstream/brainmaxxing/`、`upstream/how/`、`upstream/verification-skill-example/` | 记忆方法、老代码解释、验证技能形状示例 |
+| `upstream/ponytail/skills/` | **7 个技能**：最懒资深开发规则集（lite/full/ultra）、任务转 PR、循环评审、仓库审计、债务台账、收益展示、帮助 | `DietrichGebert/ponytail`，MIT |
 | `vault/` | 知识库方法 Skill |
 
 ## 怎么分配

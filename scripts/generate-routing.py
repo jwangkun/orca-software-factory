@@ -27,7 +27,7 @@ def skill_dirs():
             continue
         # devflow skills live at skills/<name>/SKILL.md
         walk_root = d
-        if base.endswith('devflow'):
+        if base.endswith('devflow') or base.endswith('ponytail/skills'):
             walk_root = os.path.join(d, 'skills')
         for x in sorted(os.listdir(walk_root)) if os.path.isdir(walk_root) else []:
             p = base + ('/skills/' if base.endswith('devflow') else '/') + x

@@ -128,6 +128,13 @@
 | `skills/upstream/noodle/skills/ts-best-practices` | FullStack 工程师（按需） | TypeScript type safety guidelines for writing maximally type-safe code. Apply these patterns |
 | `skills/upstream/noodle/skills/unslop` | 不分配（正本：`pstack/skills/unslop`） | - |
 | `skills/upstream/noodle/skills/worktree` | FullStack 工程师（按需） | - |
+| `skills/upstream/ponytail/skills/ponytail` | FullStack 工程师, Architect（核心） | Lazy senior dev mode: the smallest change that fully solves the task, and a |
+| `skills/upstream/ponytail/skills/ponytail-audit` | 运维管家（按需） | Quality audit of a whole repo: bugs, security holes, what breaks under real |
+| `skills/upstream/ponytail/skills/ponytail-debt` | FullStack 工程师（按需） | List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. One-shot report, |
+| `skills/upstream/ponytail/skills/ponytail-gain` | Chief（按需） | Show ponytail's measured savings (code, cost, speed) from the benchmark. |
+| `skills/upstream/ponytail/skills/ponytail-help` | FullStack 工程师（按需） | Quick reference for ponytail levels, skills and commands. One-shot display. |
+| `skills/upstream/ponytail/skills/ponytail-review` | Test&Verifier, PR 评审（核心） | Quality review of a change: is the logic right, is it safe, does it hold |
+| `skills/upstream/ponytail/skills/ponytail-task-to-pr` | Chief（按需） | Turns a task into a GitHub PR, then reviews and fixes it until nothing is |
 | `skills/upstream/verification-skill-example` | Test&Verifier（按需） | 参考资产 / 规则 |
 | `skills/upstream/verification-skill-example/.cursor/skills/verify-atlas` | Test&Verifier（按需） | Drive the Atlas workspace UI in a running Harbor Labs desktop build via CDP. Use for screenshots, clicks, send |
 | `skills/vault/design-buddy` | PM&Design（核心） | 给封面、配图、图表定尺寸、图型、字号与配色，出图后归档到素材库并做可读性验收。管『图能不能用』，不管『图好不好看』。 |
@@ -138,11 +145,11 @@
 
 ## 统计
 
-- 条目总数：**126**
-- 已分配给 9 个 Bot：**119**
+- 条目总数：**133**
+- 已分配给 9 个 Bot：**126**
 - 正本去重后的参考副本（不分配）：**7**
 - 无归属：**0**
-- 每 Bot 核心包数：Chief 20、FullStack 工程师 19、Test&Verifier 17、PR 评审 7、Bug 调查 7、Architect 9、PM&Design 7、运维管家 7、Suport Team 6
+- 每 Bot 核心包数：Chief 20、FullStack 工程师 20、Test&Verifier 18、PR 评审 7、Bug 调查 7、Architect 9、PM&Design 7、运维管家 7、Suport Team 6
 
 ## 安装位置
 

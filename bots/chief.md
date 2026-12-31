@@ -28,7 +28,7 @@
 | `autonomy-loop` | `skills/core/autonomy-loop` | 基于 Kylin 无人值守流水线（`skills/upstream/kylin-autodev/`）与 `core/overnight/` 整合。归属：Chie |
 | `size-routing` | `skills/core/size-routing` | 归属：Chief（判定与路由）、FullStack 工程师（执行与溢出上报）、Test&Verifier（按档位验证）。 |
 
-## 按需 Prompt（on_demand，29 项）
+## 按需 Prompt（on_demand，31 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -61,6 +61,8 @@
 | `workflow-state-template.json` | `skills/upstream/devflow/assets/workflow-state-template.json` | workflow-state-template.json |
 | `sub-developer-prompt.md` | `skills/upstream/devflow/assets/sub-developer-prompt.md` | sub-developer-prompt.md |
 | `knowledge-distillation` | `skills/upstream/devflow/skills/knowledge-distillation` | 通用知识沉淀能力 - 提供从项目交付过程中提炼可复用经验、教训和模式的标准化方法论，包括信息收集、精简提炼、结构化输出。不绑定任何特定工作流或存储方式。当用户说 |
+| `ponytail-task-to-pr` | `skills/upstream/ponytail/skills/ponytail-task-to-pr` | Turns a task into a GitHub PR, then reviews and fixes it until nothing is |
+| `ponytail-gain` | `skills/upstream/ponytail/skills/ponytail-gain` | Show ponytail's measured savings (code, cost, speed) from the benchmark. |
 
 ## 权限边界
 

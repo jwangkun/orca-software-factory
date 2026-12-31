@@ -33,3 +33,5 @@
 - 夜班：「A loop that can't verify its own work only makes unchecked work faster.」
 
 逐条 24 项核查见 [`references/obsidian/notes/poteto软件工厂网传说法核查表.md`](../references/obsidian/notes/poteto软件工厂网传说法核查表.md)，完整复现手册见同目录 `poteto软件工厂可复现手册.md`。
+
+| `DietrichGebert/ponytail`（MIT） | 最懒资深开发技能集：最少代码完成任务（lite/full/ultra）、task-to-pr（最多 10 轮 fresh review）、review/audit/debt/gain/help | `skills/upstream/ponytail/`（7 Skill） |

@@ -15,7 +15,7 @@
 | `principle-model-the-domain` | `skills/pstack/skills/principle-model-the-domain` | Apply when writing stateful logic, or when code branches a lot or repeats a shap |
 | `sharpen` | `skills/pstack/skills/sharpen` | Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen. |
 
-## 按需 Prompt（on_demand，11 项）
+## 按需 Prompt（on_demand，12 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -30,6 +30,7 @@
 | `devflow.defaults.yaml` | `skills/upstream/devflow/assets/devflow.defaults.yaml` | devflow.defaults.yaml |
 | `workflow-state-template.json` | `skills/upstream/devflow/assets/workflow-state-template.json` | workflow-state-template.json |
 | `sub-developer-prompt.md` | `skills/upstream/devflow/assets/sub-developer-prompt.md` | sub-developer-prompt.md |
+| `ponytail-review` | `skills/upstream/ponytail/skills/ponytail-review` | Quality review of a change: is the logic right, is it safe, does it hold |
 
 ## 权限边界
 

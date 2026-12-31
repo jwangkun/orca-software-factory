@@ -3,7 +3,7 @@
 > 由 `scripts/generate-routing.py` 从 `bots/manifest.json` 生成，勿手改；改分配先改 manifest 再重跑生成器。
 > 角色层：**implementer** ｜ 不可兼任：independent-verifier
 
-## 必装 Prompt（core，19 项）
+## 必装 Prompt（core，20 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -26,8 +26,9 @@
 | `how` | `skills/upstream/how` | Explain how something works in this codebase by exploring code and producing a c |
 | `execute` | `skills/upstream/noodle/skills/execute` | - |
 | `size-routing` | `skills/core/size-routing` | 归属：Chief（判定与路由）、FullStack 工程师（执行与溢出上报）、Test&Verifier（按档位验证）。 |
+| `ponytail` | `skills/upstream/ponytail/skills/ponytail` | Lazy senior dev mode: the smallest change that fully solves the task, and a |
 
-## 按需 Prompt（on_demand，34 项）
+## 按需 Prompt（on_demand，36 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -65,6 +66,8 @@
 | `workflow-state-template.json` | `skills/upstream/devflow/assets/workflow-state-template.json` | workflow-state-template.json |
 | `sub-developer-prompt.md` | `skills/upstream/devflow/assets/sub-developer-prompt.md` | sub-developer-prompt.md |
 | `writing-plans` | `skills/upstream/devflow/skills/writing-plans` | Use when you have a spec or requirements for a multi-step task, before touching  |
+| `ponytail-debt` | `skills/upstream/ponytail/skills/ponytail-debt` | List every `shortcut:` comment (and older `ponytail:` ones) as a debt ledger. On |
+| `ponytail-help` | `skills/upstream/ponytail/skills/ponytail-help` | Quick reference for ponytail levels, skills and commands. One-shot display. |
 
 ## 权限边界
 

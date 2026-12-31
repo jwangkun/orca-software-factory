@@ -68,7 +68,9 @@
         "skills/upstream/devflow/assets/devflow.defaults.yaml",
         "skills/upstream/devflow/assets/workflow-state-template.json",
         "skills/upstream/devflow/assets/sub-developer-prompt.md",
-        "skills/upstream/devflow/skills/knowledge-distillation"
+        "skills/upstream/devflow/skills/knowledge-distillation",
+        "skills/upstream/ponytail/skills/ponytail-task-to-pr",
+        "skills/upstream/ponytail/skills/ponytail-gain"
       ],
       "auto": [
         "只读检查",
@@ -112,7 +114,8 @@
         "skills/pstack/skills/typescript-best-practices",
         "skills/upstream/how",
         "skills/upstream/noodle/skills/execute",
-        "skills/core/size-routing"
+        "skills/core/size-routing",
+        "skills/upstream/ponytail/skills/ponytail"
       ],
       "on_demand": [
         "skills/pstack/skills/arena",
@@ -148,7 +151,9 @@
         "skills/upstream/devflow/assets/devflow.defaults.yaml",
         "skills/upstream/devflow/assets/workflow-state-template.json",
         "skills/upstream/devflow/assets/sub-developer-prompt.md",
-        "skills/upstream/devflow/skills/writing-plans"
+        "skills/upstream/devflow/skills/writing-plans",
+        "skills/upstream/ponytail/skills/ponytail-debt",
+        "skills/upstream/ponytail/skills/ponytail-help"
       ],
       "auto": [
         "独立 worktree 写入",
@@ -188,7 +193,8 @@
         "skills/upstream/noodle/skills/adversarial-review",
         "skills/upstream/noodle/skills/quality",
         "skills/upstream/noodle/skills/testing",
-        "skills/core/size-routing"
+        "skills/core/size-routing",
+        "skills/upstream/ponytail/skills/ponytail-review"
       ],
       "on_demand": [
         "skills/pstack/docs/guide/06-verify-and-ship.md",
@@ -246,7 +252,8 @@
         "skills/upstream/devflow/rules/global.md",
         "skills/upstream/devflow/assets/devflow.defaults.yaml",
         "skills/upstream/devflow/assets/workflow-state-template.json",
-        "skills/upstream/devflow/assets/sub-developer-prompt.md"
+        "skills/upstream/devflow/assets/sub-developer-prompt.md",
+        "skills/upstream/ponytail/skills/ponytail-review"
       ],
       "auto": [
         "只读评审与风险清单"
@@ -326,7 +333,8 @@
         "skills/upstream/devflow/assets/sub-developer-prompt.md",
         "skills/upstream/devflow/skills/brainstorming",
         "skills/upstream/devflow/skills/tech-design",
-        "skills/core/size-routing"
+        "skills/core/size-routing",
+        "skills/upstream/ponytail/skills/ponytail"
       ],
       "auto": [
         "方案评审与边界判断"
@@ -404,7 +412,8 @@
         "skills/upstream/kylin-autodev/README.md",
         "skills/upstream/kylin-autodev/source/automation/tapd-autodev",
         "skills/upstream/kylin-autodev/docs/10-部署与漂移对账.md",
-        "skills/upstream/kylin-autodev/docs/08-通知协议.md"
+        "skills/upstream/kylin-autodev/docs/08-通知协议.md",
+        "skills/upstream/ponytail/skills/ponytail-audit"
       ],
       "auto": [
         "只读巡检、worktree 管理、环境对账"

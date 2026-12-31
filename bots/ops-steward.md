@@ -15,7 +15,7 @@
 | `show-me-your-work` | `skills/pstack/skills/show-me-your-work` | Keep a reviewable decision trail for long-running or unattended work: a TSV log  |
 | `autonomy-loop` | `skills/core/autonomy-loop` | 基于 Kylin 无人值守流水线（`skills/upstream/kylin-autodev/`）与 `core/overnight/` 整合。归属：Chie |
 
-## 按需 Prompt（on_demand，14 项）
+## 按需 Prompt（on_demand，15 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -33,6 +33,7 @@
 | `tapd-autodev` | `skills/upstream/kylin-autodev/source/automation/tapd-autodev` | 从 TAPD 自动领取并实现分配给当前用户的需求/Bug 的完整开发闭环，由服务器 cron 每小时触发 Agent 执行。仓库目录 /home/ai/kyli |
 | `10-部署与漂移对账.md` | `skills/upstream/kylin-autodev/docs/10-部署与漂移对账.md` | 10-部署与漂移对账.md |
 | `08-通知协议.md` | `skills/upstream/kylin-autodev/docs/08-通知协议.md` | 08-通知协议.md |
+| `ponytail-audit` | `skills/upstream/ponytail/skills/ponytail-audit` | Quality audit of a whole repo: bugs, security holes, what breaks under real |
 
 ## 权限边界
 
