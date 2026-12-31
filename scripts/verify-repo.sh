@@ -60,6 +60,8 @@ NCOUNT=$(find skills/upstream/noodle/skills -maxdepth 2 -name SKILL.md | wc -l |
 [[ "$NCOUNT" -eq 29 ]] || fail "noodle skills 应为 29，实为 $NCOUNT"
 PCOUNT=$(find skills/upstream/ponytail/skills -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
 [[ "$PCOUNT" -eq 7 ]] || fail "ponytail skills 应为 7，实为 $PCOUNT"
+TCOUNT=$(find skills/upstream/tools -maxdepth 2 -name SKILL.md | wc -l | tr -d ' ')
+[[ "$TCOUNT" -eq 2 ]] || fail "验证工具 Skill 应为 2，实为 $TCOUNT"
 
 # 5. 所有 Skill / 提示词包都必须有归属（正本去重表除外）
 while IFS= read -r sk; do
@@ -106,5 +108,5 @@ for s in scripts/*.sh; do
   [[ -x "$s" ]] || fail "不可执行: $s"
 done
 
-say OK "pstack=$COUNT noodle=$NCOUNT ponytail=$PCOUNT bots=$(jq '.bots|length' bots/manifest.json) skills=$(find skills -type f|wc -l|tr -d ' ') vault=$(find references/obsidian -type f|wc -l|tr -d ' ') superseded=${#SUPERSEDED[@]}"
+say OK "pstack=$COUNT noodle=$NCOUNT ponytail=$PCOUNT tools=$TCOUNT bots=$(jq '.bots|length' bots/manifest.json) skills=$(find skills -type f|wc -l|tr -d ' ') vault=$(find references/obsidian -type f|wc -l|tr -d ' ') superseded=${#SUPERSEDED[@]}"
 if [[ "$ERR" -gt 0 ]]; then echo "总错误: $ERR" >&2; exit 1; fi

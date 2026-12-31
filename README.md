@@ -489,7 +489,7 @@ flowchart LR
 | `adapters/` | 任务源 / 代码仓 / 通知 / 部署与证据适配器 |
 | `scripts/` | `install-skills.sh`、`verify-repo.sh`、`generate-routing.py`、`sync-upstream.sh` |
 
-逐项索引见 `skills/INDEX.md`；全量归属表见 `skills/ROUTING.md`（143 项：135 项已分配 + 8 项正本去重参考副本，0 无归属）；正本去重规则见 `docs/PROMPT-CANON.md`；角色分配矩阵见 `docs/BOT-ALLOCATION.md`；适配器细节见 `adapters/README.md`。
+逐项索引见 `skills/INDEX.md`；全量归属表见 `skills/ROUTING.md`（145 项：137 项已分配 + 8 项正本去重参考副本，0 无归属）；正本去重规则见 `docs/PROMPT-CANON.md`；角色分配矩阵见 `docs/BOT-ALLOCATION.md`；适配器细节见 `adapters/README.md`。
 
 ---
 

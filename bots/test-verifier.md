@@ -26,7 +26,7 @@
 | `size-routing` | `skills/core/size-routing` | 归属：Chief（判定与路由）、FullStack 工程师（执行与溢出上报）、Test&Verifier（按档位验证）。 |
 | `ponytail-review` | `skills/upstream/ponytail/skills/ponytail-review` | Quality review of a change: is the logic right, is it safe, does it hold |
 
-## 按需 Prompt（on_demand，15 项）
+## 按需 Prompt（on_demand，17 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -45,6 +45,8 @@
 | `workflow-state-template.json` | `skills/upstream/devflow/assets/workflow-state-template.json` | workflow-state-template.json |
 | `sub-developer-prompt.md` | `skills/upstream/devflow/assets/sub-developer-prompt.md` | sub-developer-prompt.md |
 | `agent-observability` | `skills/upstream/devflow/skills/agent-observability` | Add or maintain CodeBuddy hook observability for projects that need local metric |
+| `playwright` | `skills/upstream/tools/playwright` | 驱动真实浏览器执行用户路径并留下截图、录屏、响应体与日志证据；用于 Orca 的 verify-<app> 独立验证环节，禁止用编译通过或 mock 结果替代。 |
+| `bombadil` | `skills/upstream/tools/bombadil` | 对 Web UI / 终端 UI 做属性测试（property-based testing），用大量生成输入验证不变量；与 Playwright 的用户路径取证 |
 
 ## 权限边界
 

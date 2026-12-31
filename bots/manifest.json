@@ -208,7 +208,9 @@
         "skills/upstream/devflow/assets/devflow.defaults.yaml",
         "skills/upstream/devflow/assets/workflow-state-template.json",
         "skills/upstream/devflow/assets/sub-developer-prompt.md",
-        "skills/upstream/devflow/skills/agent-observability"
+        "skills/upstream/devflow/skills/agent-observability",
+        "skills/upstream/tools/playwright",
+        "skills/upstream/tools/bombadil"
       ],
       "auto": [
         "只读复核",
@@ -250,7 +252,8 @@
         "skills/upstream/devflow/assets/devflow.defaults.yaml",
         "skills/upstream/devflow/assets/workflow-state-template.json",
         "skills/upstream/devflow/assets/sub-developer-prompt.md",
-        "skills/upstream/ponytail/skills/ponytail-review"
+        "skills/upstream/ponytail/skills/ponytail-review",
+        "skills/upstream/tools/playwright"
       ],
       "auto": [
         "只读评审与风险清单"

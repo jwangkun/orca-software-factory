@@ -15,7 +15,7 @@
 | `principle-model-the-domain` | `skills/pstack/skills/principle-model-the-domain` | Apply when writing stateful logic, or when code branches a lot or repeats a shap |
 | `sharpen` | `skills/pstack/skills/sharpen` | Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen. |
 
-## 按需 Prompt（on_demand，12 项）
+## 按需 Prompt（on_demand，13 项）
 
 | Prompt | 路径 | 何时用 |
 | --- | --- | --- |
@@ -31,6 +31,7 @@
 | `workflow-state-template.json` | `skills/upstream/devflow/assets/workflow-state-template.json` | workflow-state-template.json |
 | `sub-developer-prompt.md` | `skills/upstream/devflow/assets/sub-developer-prompt.md` | sub-developer-prompt.md |
 | `ponytail-review` | `skills/upstream/ponytail/skills/ponytail-review` | Quality review of a change: is the logic right, is it safe, does it hold |
+| `playwright` | `skills/upstream/tools/playwright` | 驱动真实浏览器执行用户路径并留下截图、录屏、响应体与日志证据；用于 Orca 的 verify-<app> 独立验证环节，禁止用编译通过或 mock 结果替代。 |
 
 ## 权限边界
 

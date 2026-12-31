@@ -35,3 +35,6 @@
 逐条 24 项核查见 [`references/obsidian/notes/poteto软件工厂网传说法核查表.md`](../references/obsidian/notes/poteto软件工厂网传说法核查表.md)，完整复现手册见同目录 `poteto软件工厂可复现手册.md`。
 
 | `DietrichGebert/ponytail`（MIT） | 最懒资深开发技能集：最少代码完成任务（lite/full/ultra）、task-to-pr（最多 10 轮 fresh review）、review/audit/debt/gain/help | `skills/upstream/ponytail/`（7 Skill） |
+
+| `microsoft/playwright`（Apache-2.0） | 真实浏览器驱动、截图/录屏、trace 回放 | `skills/upstream/tools/playwright/`，Test&Verifier / PR 评审按需 |
+| `antithesishq/bombadil`（MIT） | Web/终端 UI 属性测试（非破坏性测试），fuzz / shrink / trace | `skills/upstream/tools/bombadil/`，Test&Verifier 按需 |

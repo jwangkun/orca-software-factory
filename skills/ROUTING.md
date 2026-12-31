@@ -134,6 +134,8 @@
 | `skills/upstream/ponytail/skills/ponytail-help` | FullStack 工程师（按需） | Quick reference for ponytail levels, skills and commands. One-shot display. |
 | `skills/upstream/ponytail/skills/ponytail-review` | Test&Verifier, PR 评审（核心） | Quality review of a change: is the logic right, is it safe, does it hold |
 | `skills/upstream/ponytail/skills/ponytail-task-to-pr` | Chief（按需） | Turns a task into a GitHub PR, then reviews and fixes it until nothing is |
+| `skills/upstream/tools/bombadil` | Test&Verifier（按需） | 对 Web UI / 终端 UI 做属性测试（property-based testing），用大量生成输入验证不变量；与 Playwright 的用户路径取证互补。不是「破坏性测试」。归属 Test&Verifier  |
+| `skills/upstream/tools/playwright` | Test&Verifier, PR 评审（按需） | 驱动真实浏览器执行用户路径并留下截图、录屏、响应体与日志证据；用于 Orca 的 verify-<app> 独立验证环节，禁止用编译通过或 mock 结果替代。依赖本机 Playwright CLI 与 Chromium |
 | `skills/upstream/verification-skill-example` | Test&Verifier（按需） | 参考资产 / 规则 |
 | `skills/upstream/verification-skill-example/.cursor/skills/verify-atlas` | Test&Verifier（按需） | Drive the Atlas workspace UI in a running Harbor Labs desktop build via CDP. Use for screenshots, clicks, send |
 | `skills/vault/design-buddy` | PM&Design（核心） | 给封面、配图、图表定尺寸、图型、字号与配色，出图后归档到素材库并做可读性验收。管『图能不能用』，不管『图好不好看』。 |
@@ -143,8 +145,8 @@
 
 ## 统计
 
-- 条目总数：**131**
-- 已分配给 9 个 Bot：**124**
+- 条目总数：**133**
+- 已分配给 9 个 Bot：**126**
 - 正本去重后的参考副本（不分配）：**8**
 - 无归属：**0**
 - 每 Bot 核心包数：Chief 18、FullStack 工程师 19、Test&Verifier 18、PR 评审 7、Bug 调查 7、Architect 9、PM&Design 7、运维管家 7、Suport Team 6
